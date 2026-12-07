@@ -35,6 +35,7 @@ Choices are saved to `~/.config/dotfiles/local.env`, so later runs do not ask ag
 |---|---|
 | [Modules](modules.md) | Every module and preset |
 | [Themes](themes.md) | Palettes, roles, `switch-theme.sh` |
+| [Design language](design-language.md) | The rule every screen follows, UI and copy smells, ship checklist |
 | [Conky widgets](conky.md) | The wings, decks and cards |
 | [Rofi](rofi.md) | Launcher modes: apps, calc, bots, emoji, time, grab |
 | [GNOME extensions](gnome-extensions.md) | Top bar, music pill, clipboard, system monitor |

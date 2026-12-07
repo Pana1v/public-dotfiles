@@ -21,6 +21,7 @@ nav:
   - Home: index.md
   - Modules: modules.md
   - Themes: themes.md
+  - Design language: design-language.md
   - Conky widgets: conky.md
   - Rofi: rofi.md
   - GNOME extensions: gnome-extensions.md

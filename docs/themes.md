@@ -47,6 +47,8 @@ Colour rules for every palette:
 - Red is for accents, borders and state only. Never for body text.
 - Text contrast is at least 4.5:1 against its background.
 
+The wider rules for layout, motion and copy are in [Design language](design-language.md).
+
 ## Switching
 
 ```bash
