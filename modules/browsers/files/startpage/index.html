@@ -11,8 +11,8 @@
     --bg2: #15171b;
     --cell: #202328;
     --surface: #2a2d33;
-    --dim: #565b64;
-    --dim2: #8a8f98;
+    --dim: #858a93;
+    --dim2: #9ca1aa;
     --fg: #e6e8eb;
     --green: #8fbf7f;
     --select: #3a3e46;
@@ -37,8 +37,7 @@
 
   .head { display: flex; justify-content: space-between; align-items: baseline;
           border-bottom: 1px solid var(--surface); padding-bottom: 12px; margin-bottom: 18px; }
-  .title { font: 700 11px "Space Mono", "JetBrains Mono", monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--accent, var(--fg)); }
-  .status { color: var(--dim); letter-spacing: .5px; text-transform: uppercase; font-size: 11px; }
+  .title { font: 700 12px "Space Mono", "JetBrains Mono", monospace; color: var(--fg); }
 
   .clock { font-feature-settings: "tnum"; font-size: 64px; font-weight: 300; letter-spacing: -2px; line-height: 1; }
   .date  { color: var(--dim2); margin-top: 8px; }
@@ -72,7 +71,7 @@
 <body>
 <main>
   <section class="hud">
-    <div class="head"><span class="title" id="greet">Hello</span><span class="status" id="week"></span></div>
+    <div class="head"><span class="title" id="greet">Hello</span></div>
     <div class="clock" id="clock">--:--</div>
     <div class="date" id="date"></div>
   </section>

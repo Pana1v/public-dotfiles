@@ -22,6 +22,7 @@ if [ "$TARGET" != "$CURRENT" ]; then
     # Files that carry palette hexes. Theme-specific files (btop/*.theme) stay out.
     FILES=(
         "$MOD"/files/claude/rice.json
+        "$DOTFILES"/modules/claude/files/mods/blackhole-theme/hooks/register.tsx
         "$MOD"/files/kitty/current-theme.conf
         "$MOD"/files/starship.toml
         "$MOD"/files/fzf.sh
@@ -45,6 +46,7 @@ if [ "$TARGET" != "$CURRENT" ]; then
         "$DOTFILES"/modules/gnome-extensions/files/sysmon-flair@pan.local/stylesheet.css
         "$DOTFILES"/modules/gnome-extensions/files/sysmon-flair@pan.local/brackets-sm.svg
         "$DOTFILES"/modules/gnome-extensions/files/clip-deck@pan.local/stylesheet.css
+        "$DOTFILES"/modules/gnome-extensions/files/spotify-deck@pan.local/stylesheet.css
         "$DOTFILES"/modules/cli-tools/files/yazi/theme.toml
         "$DOTFILES"/modules/cli-tools/files/bat/themes/Ares.tmTheme
         "$DOTFILES"/modules/cli-tools/files/delta.gitconfig

@@ -3,35 +3,34 @@ import type { Register, ThemeSetArgs } from 'claude-code'
 import { EMBER } from './ember.js'
 import { makeColors } from './make-colors.js'
 
-// Ares rice (modules/rice/themes/ares.palette): black and red program glow,
-// cyan kept for "good" states, with the ember black hole moving behind it.
+// Blood rice (modules/rice/themes/blood.palette): black and blood red,
+// white text, with the ember black hole moving behind it.
 const P = {
-  bg: '#0a0506',
-  bg3: '#120809',
-  card: '#1a0b0d',
-  menu: '#1f0c0f',
-  fg: '#ffe9eb',
-  fg2: '#f2c4c8',
-  dim2: '#b86a72',
-  accent: '#ff1f3d',
-  orange: '#ff7a29',
-  red: '#ff3b1f',
-  cyan: '#52e5ff',
-  yellow: '#ffc14d',
-  magenta: '#ff4f8b',
+  bg: '#0a0303',
+  bg3: '#120506',
+  card: '#180708',
+  surface: '#2a0c0e',
+  fg: '#f5f5f5',
+  fg2: '#d4d4d4',
+  dim2: '#a0a0a0',
+  dim: '#8e8e8e',
+  accent: '#ec0b12',
+  red: '#ff1a1a',
+  yellow: '#ffb84a',
+  success: '#5fd38d',
 }
 
 const { theme, problems } = makeColors({
-  label: 'Ares black hole',
+  label: 'Blood black hole',
   only: 'dark',
-  roles: { accent: P.accent, danger: P.red, success: P.cyan, warning: P.yellow, pro: P.magenta },
+  roles: { accent: P.accent, danger: P.red, success: P.success, warning: P.yellow, pro: P.fg2 },
   dark: {
     gray: {
       anchors: {
         'surface-0': P.bg,
         'surface-1': P.bg3,
         'surface-2': P.card,
-        'surface-3': P.menu,
+        'surface-3': P.surface,
         'text-primary': P.fg,
         'text-secondary': P.fg2,
         'text-muted': P.dim2,

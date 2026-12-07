@@ -8,7 +8,7 @@ const PALETTE_PATH = GLib.build_filenamev([GLib.get_user_config_dir(), 'rice', '
 
 // Used when no rice palette exists: the original grey / yellow / red look.
 const FALLBACK = {
-    fg2: '#e6e8eb', dim: '#565b64', accent: '#e6e8eb', yellow: '#ffe14d', red: '#e06c75',
+    fg2: '#e6e8eb', dim: '#858a93', accent: '#e6e8eb', yellow: '#ffe14d', red: '#e06c75',
 };
 
 function hexToRgb(hex) {

@@ -130,9 +130,8 @@ export class Deck {
         this._card.connect('button-press-event', () => Clutter.EVENT_STOP);
         this._backdrop.add_child(this._card);
 
-        // Header: 01 CLIPBOARD ............ status
+        // Header: CLIPBOARD ............ status
         const header = new St.BoxLayout({style_class: 'cd-header'});
-        header.add_child(label('01', 'cd-no'));
         header.add_child(label('CLIPBOARD', 'cd-title', {x_expand: true}));
         this._status = label('', 'cd-status');
         header.add_child(this._status);

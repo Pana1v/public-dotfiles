@@ -39,6 +39,41 @@ OVERRIDES = {
     "list.activeSelectionForeground": "fg",
     "menu.selectionForeground": "fg",
     "quickInputList.focusForeground": "fg",
+    "tab.activeForeground": "fg",
+    "textLink.foreground": "fg",
+    "textLink.activeForeground": "fg",
+    "editorLink.activeForeground": "fg",
+}
+
+# Token groups pinned to a palette role after mapping, keyed by the group's
+# first scope. The offset swap drifts these off-palette; accent and red stay
+# out of text except for errors. Groups not listed keep their swapped colour.
+TOKEN_ROLES = {
+    "keyword": "fg2",
+    "meta.preprocessor": "fg2",
+    "variable.language": "fg2",
+    "entity.name.type": "dim2",
+    "entity.name.function": "fg",
+    "entity.name.function.decorator": "yellow",
+    "variable.parameter": "fg2",
+    "entity.name.tag": "fg2",
+    "entity.name.tag.yaml": "fg2",
+    "entity.other.attribute-name.class.css": "dim2",
+    "support.type.property-name.css": "fg",
+    "support.type.property-name.json": "fg",
+    "entity.name.section.markdown": "fg",
+    "markup.bold": "fg",
+    "markup.underline.link": "fg",
+    "constant.numeric": "orange",
+}
+SEMANTIC_ROLES = {
+    "namespace": "dim2", "type": "dim2", "class": "dim2", "enum": "dim2",
+    "interface": "dim2", "struct": "dim2", "typeParameter": "dim2",
+    "class.defaultLibrary": "dim2", "type.defaultLibrary": "dim2",
+    "function": "fg", "method": "fg", "function.defaultLibrary": "fg",
+    "macro": "fg2", "keyword": "fg2", "variable.defaultLibrary": "fg2",
+    "parameter": "fg2", "decorator": "yellow",
+    "number": "orange", "enumMember": "orange", "variable.readonly": "orange",
 }
 
 
@@ -109,6 +144,14 @@ def main():
     for key, role in OVERRIDES.items():
         if role in dst:
             theme["colors"][key] = dst[role]
+    for group in theme["tokenColors"]:
+        scopes = group["scope"]
+        first = scopes if isinstance(scopes, str) else scopes[0]
+        if TOKEN_ROLES.get(first) in dst:
+            group["settings"]["foreground"] = dst[TOKEN_ROLES[first]]
+    for key, role in SEMANTIC_ROLES.items():
+        if role in dst:
+            theme["semanticTokenColors"][key] = dst[role]
     theme["name"] = "Rice"
     header = open(target_path).readline()
     blurb = re.sub(r"^#\s*role\s+hex\s*", "", header).strip()

@@ -29,5 +29,5 @@ style = "bg:#120506"
 format = '[[  $duration ](fg:#ffb84a bg:#120506)]($style)'
 
 [character]
-success_symbol = "[❯](bold #ff3d6b)"
+success_symbol = "[❯](bold #f5f5f5)"
 error_symbol = "[❯](bold #ff1a1a)"

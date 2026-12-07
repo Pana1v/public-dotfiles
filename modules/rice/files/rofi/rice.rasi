@@ -16,7 +16,7 @@
     plate:     #180708;
     unlit:     #4a0f12;
     fg:        #f5f5f5;
-    soft:      #fff4f5;
+    soft:      #d4d4d4;
     faint:     #b6b6b6;
     dim:       #8e8e8e;
     accent:    #ec0b12;
@@ -46,20 +46,13 @@ mainbox {
     spacing:  0;
 }
 
-/* ── Header: 01 MODE ................................ 12 / 240 ── */
+/* ── Header: MODE ................................... 12 / 240 ── */
 header {
     orientation: horizontal;
     expand:      false;
-    children:    [ textbox-no, prompt, textbox-fill, num-filtered-rows, textbox-sep, num-rows ];
+    children:    [ prompt, textbox-fill, num-filtered-rows, textbox-sep, num-rows ];
     spacing:     9px;
     padding:     0 0 10px 0;
-}
-textbox-no {
-    str:            "01";
-    expand:         false;
-    vertical-align: 1.0;
-    font:           "Space Mono 12";
-    text-color:     @accent;
 }
 prompt {
     vertical-align: 1.0;
@@ -151,7 +144,7 @@ element-icon {
 }
 element-text {
     vertical-align: 0.5;
-    highlight:      bold #ec0b12;
+    highlight:      bold underline #f5f5f5;
     text-color:     inherit;
 }
 element normal.normal,
@@ -198,7 +191,9 @@ button {
     text-color: @dim;
 }
 button selected {
-    text-color: @accent;
+    text-color:   @fg;
+    border:       0 0 2px 0;
+    border-color: @accent;
 }
 textbox-hint {
     str:            "TAB  MODE    ESC  CLOSE";

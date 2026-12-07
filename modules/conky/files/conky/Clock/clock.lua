@@ -133,11 +133,11 @@ local function draw(cr, w, h)
     local day = (t.hour * 3600 + t.min * 60 + t.sec) / 86400
     cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT)
     cairo_set_line_width(cr, 12)
-    flat.set_color(cr, "#ffffff", 0.12)
+    flat.set_color(cr, theme.text, 0.12)
     cairo_new_sub_path(cr)
     cairo_arc(cr, cx, cy, R_DAY, 0, 2 * math.pi)
     cairo_stroke(cr)
-    flat.set_color(cr, "#ffffff", 0.92)
+    flat.set_color(cr, theme.text, 0.92)
     cairo_new_sub_path(cr)
     cairo_arc(cr, cx, cy, R_DAY, -math.pi / 2, -math.pi / 2 + 2 * math.pi * day)
     cairo_stroke(cr)
@@ -149,7 +149,7 @@ local function draw(cr, w, h)
     -- Time and seconds
     local zone, cet_time, cet_off = cet(now)
     local hhmm = os.date("%H:%M", now)
-    centred(cr, "JetBrains Mono", 11, cx, cy - 110, string.format("%s AHEAD OF %s", gap_label(cet_off), zone), theme.yellow)
+    centred(cr, "JetBrains Mono", 11, cx, cy - 110, string.format("%s AHEAD OF %s", gap_label(cet_off), zone), theme.faint)
     -- HH:MM centred on the dial; seconds hang off its right edge, small enough
     -- to stay inside the day ring
     local ss = string.format("%02d", sec)

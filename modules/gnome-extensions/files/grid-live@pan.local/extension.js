@@ -88,7 +88,7 @@ class GridEffect extends Shell.GLSLEffect {
 
 // accent/bg/fg from the rice palette, as 0..1 floats.
 function readPalette() {
-    const cols = {accent: '#ff1f3d', bg: '#0a0506', fg: '#ffe9eb'};
+    const cols = {accent: '#ec0b12', bg: '#0a0303', fg: '#f5f5f5'};
     try {
         const path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
         const [, bytes] = GLib.file_get_contents(path);

@@ -91,7 +91,7 @@ class EmberEffect extends Shell.GLSLEffect {
 
 // Accent from the rice palette as 0..1 floats.
 function readAccent() {
-    let accent = '#ff1f3d';
+    let accent = '#ec0b12';
     try {
         const path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
         const [, bytes] = GLib.file_get_contents(path);

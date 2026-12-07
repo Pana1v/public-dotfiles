@@ -35,7 +35,7 @@ themed files use.
 | `dim` | Dimmest readable text |
 | `tab_fg` | Inactive tab text |
 | `bright_black` | Borders and separators |
-| `accent` | Main highlight: focus outline, links, active marks |
+| `accent` | Main highlight: focus outline, link underlines, active marks |
 | `red` | Errors and destructive state |
 | `yellow` | Warnings |
 | `green` | Success and good state |

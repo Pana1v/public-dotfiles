@@ -3,7 +3,7 @@ import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
-import {Sparkline, loadColor, cssColor, tempFraction} from './graph.js';
+import {Sparkline, loadColor, loadTextColor, cssColor, tempFraction} from './graph.js';
 
 // 60 samples at one per second gives a minute of visible history.
 export const HISTORY_LENGTH = 60;
@@ -152,7 +152,7 @@ class StatChip extends St.Widget {
         this._spark.push(load);
 
         this._value.text = text;
-        this._value.set_style(`color: ${cssColor(loadColor(load))};`);
+        this._value.set_style(`color: ${cssColor(loadTextColor(load))};`);
     }
 
     /**
@@ -171,6 +171,6 @@ class StatChip extends St.Widget {
 
         this._temp.text = `${Math.round(celsius)}\u00b0`;
         this._temp.set_style(
-            `color: ${cssColor(loadColor(tempFraction(celsius)))};`);
+            `color: ${cssColor(loadTextColor(tempFraction(celsius)))};`);
     }
 });

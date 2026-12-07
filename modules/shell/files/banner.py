@@ -13,7 +13,8 @@ W, H = shutil.get_terminal_size((80, 24))
 COLOR = TTY and not os.environ.get("NO_COLOR") and os.environ.get("TERM") != "dumb"
 TRUE = COLOR and os.environ.get("COLORTERM") in ("truecolor", "24bit")
 
-# palette: (rgb, xterm-256 fallback). One muted green accent like the desktop HUD.
+# palette: (rgb, xterm-256 fallback), read from ~/.config/rice/palette so the
+# banner follows the theme. The tuples below are the fallback when it is missing.
 ACCENT = ((125, 174, 110), 108)
 DIM = ((61, 90, 61), 65)
 TRACK = ((42, 47, 42), 238)
@@ -21,6 +22,44 @@ TEXT = ((154, 165, 154), 247)
 BRIGHT = ((205, 215, 200), 252)
 WARN = ((226, 168, 70), 214)
 CRIT = ((224, 108, 96), 203)
+
+CUBE = (0, 95, 135, 175, 215, 255)
+
+
+def xterm256(rgb):
+    """Nearest of the 6x6x6 cube and the 24-step grey ramp."""
+    def near(v):
+        return min(range(6), key=lambda i: abs(CUBE[i] - v))
+    ci = [near(v) for v in rgb]
+    cube = tuple(CUBE[i] for i in ci)
+    grey_i = min(23, max(0, round((sum(rgb) / 3 - 8) / 10)))
+    grey = (8 + 10 * grey_i,) * 3
+    d = lambda c: sum((x - y) ** 2 for x, y in zip(c, rgb))
+    if d(grey) < d(cube):
+        return 232 + grey_i
+    return 16 + 36 * ci[0] + 6 * ci[1] + ci[2]
+
+
+def load_palette():
+    roles = {}
+    try:
+        for line in open(os.path.expanduser("~/.config/rice/palette")):
+            f = line.split()
+            if len(f) >= 2 and f[0][0] not in "#@" and len(f[1]) == 7 and f[1][0] == "#":
+                roles[f[0]] = tuple(int(f[1][i:i + 2], 16) for i in (1, 3, 5))
+    except (OSError, ValueError):
+        return {}
+    return roles
+
+
+_P = load_palette()
+if all(r in _P for r in ("fg", "fg2", "dim", "surface", "yellow", "red")):
+    ACCENT = TEXT = (_P["fg2"], xterm256(_P["fg2"]))
+    DIM = (_P["dim"], xterm256(_P["dim"]))
+    TRACK = (_P["surface"], xterm256(_P["surface"]))
+    BRIGHT = (_P["fg"], xterm256(_P["fg"]))
+    WARN = (_P["yellow"], xterm256(_P["yellow"]))
+    CRIT = (_P["red"], xterm256(_P["red"]))
 
 RST = "\033[0m" if COLOR else ""
 

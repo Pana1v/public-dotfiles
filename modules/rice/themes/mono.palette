@@ -8,8 +8,8 @@ surface          #2a2d33
 select           #3a3e46
 bright_black     #474b54
 tab_fg           #4f535b
-dim              #565b64
-dim2             #8a8f98
+dim              #858a93
+dim2             #9ca1aa
 fg2              #b4b8bf
 fg               #e6e8eb
 accent           #f4f5f7

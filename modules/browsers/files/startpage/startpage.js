@@ -20,8 +20,6 @@
     $("clock").textContent = pad(h) + ":" + pad(d.getMinutes());
     $("date").textContent = d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
     $("greet").textContent = h < 5 ? "Late night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-    const start = new Date(d.getFullYear(), 0, 1);
-    $("week").textContent = "day " + (Math.floor((d - start) / 864e5) + 1);
   }
   tick(); setInterval(tick, 10000);
 

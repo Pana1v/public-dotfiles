@@ -64,7 +64,7 @@ local function gauge(cr, cx, cy, r, pct, title, value, colour)
         if on and i == lit - 1 then
             flat.set_color(cr, theme.text)          -- white cursor dot at the tip
         elseif on then
-            flat.set_color(cr, colour == theme.text and theme.accent or colour)
+            flat.set_color(cr, colour)
         else
             flat.set_color(cr, theme.bar_bg)
         end

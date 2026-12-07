@@ -9,7 +9,7 @@
   --md-primary-fg-color: #120506;
   --md-primary-bg-color: #f5f5f5;
   --md-accent-fg-color: #ec0b12;
-  --md-typeset-a-color: #ec0b12;
+  --md-typeset-a-color: #f5f5f5;
   --md-code-bg-color: #180708;
   --md-code-fg-color: #f5f5f5;
   --md-footer-bg-color: #060101;
@@ -21,4 +21,6 @@
 .md-typeset h1, .md-typeset h2 { color: #f5f5f5; }
 .md-typeset h2 { border-bottom: 1px solid #2a0c0e; padding-bottom: .2em; }
 .md-typeset code { color: #f5f5f5; }
-.md-nav__link--active, .md-nav__link:hover { color: #ec0b12 !important; }
+.md-typeset a { color: #f5f5f5; text-decoration: underline; text-decoration-color: #ec0b12; }
+.md-typeset a:hover { color: #f5f5f5; }
+.md-nav__link--active, .md-nav__link:hover { color: #f5f5f5 !important; box-shadow: inset 2px 0 #ec0b12; }

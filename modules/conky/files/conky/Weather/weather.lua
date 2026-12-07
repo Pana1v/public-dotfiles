@@ -64,7 +64,7 @@ local function draw(cr, w, h)
     -- Now: big temperature, description and details to its right
     local _, temp, feels, desc, humidity, wind, rain = table.unpack(d.N)
     local x = PAD + 2 + flat.dm(cr, PAD + 2, 92, temp, 35, theme.text, 0.06) + 6
-    flat.dm(cr, x, 67, "°", 10, theme.accent)
+    flat.dm(cr, x, 67, "°", 10, theme.text)
     x = x + 20
 
     flat.font(cr, "Exo 2", 14)

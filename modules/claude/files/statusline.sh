@@ -10,7 +10,7 @@ sep="${dim} │ ${reset}"
 
 # ── 1. Model ────────────────────────────────────────────────────────────────
 model=$(echo "$payload" | jq -r '.model.display_name // .model.id // .model // "Claude"')
-part_model="${magenta}${model}${reset}"
+part_model="${bold}${model}${reset}"
 
 # ── 2. Context window ───────────────────────────────────────────────────────
 ctx_pct=$(echo "$payload" | jq -r '.context_window.used_percentage // 0')
@@ -21,7 +21,7 @@ for ((i=0;i<filled;i++)); do bar+="█"; done
 for ((i=0;i<empty;i++)); do bar+="░"; done
 if   (( ctx_int >= 80 )); then ctx_color="$red"
 elif (( ctx_int >= 50 )); then ctx_color="$yellow"
-else                           ctx_color="$green"; fi
+else                           ctx_color="$dim"; fi
 part_ctx="${ctx_color}${bar} ${ctx_int}%${reset}"
 
 # ── 3. Git branch ───────────────────────────────────────────────────────────
@@ -39,7 +39,7 @@ rate_color() {
   local p; p=$(printf "%.0f" "$1")
   if   (( p >= 80 )); then printf "%s" "$red"
   elif (( p >= 50 )); then printf "%s" "$yellow"
-  else                     printf "%s" "$green"; fi
+  else                     printf "%s" "$dim"; fi
 }
 r5=$(echo "$payload" | jq -r '.rate_limits.five_hour.used_percentage // 0')
 r7=$(echo "$payload" | jq -r '.rate_limits.seven_day.used_percentage // 0')

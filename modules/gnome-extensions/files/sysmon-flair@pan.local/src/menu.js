@@ -6,7 +6,7 @@ import St from 'gi://St';
 
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-import {Sparkline, LoadBar, loadColor, cssColor, tempFraction} from './graph.js';
+import {Sparkline, LoadBar, loadColor, loadTextColor, cssColor, tempFraction} from './graph.js';
 import {HISTORY_LENGTH, formatBytes, formatRate, formatUptime, percentFmt} from './panel.js';
 
 const DETAIL_GRAPH_WIDTH = 248;
@@ -58,7 +58,7 @@ class SectionHeader extends St.BoxLayout {
         this._value.text = text;
 
         if (colorFraction !== undefined)
-            this._value.set_style(`color: ${cssColor(loadColor(colorFraction))};`);
+            this._value.set_style(`color: ${cssColor(loadTextColor(colorFraction))};`);
     }
 
     /** celsius of null hides the reading entirely. */
@@ -70,7 +70,7 @@ class SectionHeader extends St.BoxLayout {
 
         this._temp.text = `${Math.round(celsius)}\u00b0C`;
         this._temp.set_style(
-            `color: ${cssColor(loadColor(tempFraction(celsius)))};`);
+            `color: ${cssColor(loadTextColor(tempFraction(celsius)))};`);
     }
 });
 
@@ -105,7 +105,7 @@ class ProcessRow extends St.BoxLayout {
         this.visible = true;
         this._name.text = proc.name || `pid ${proc.pid}`;
         this._metric.text = metricText;
-        this._metric.set_style(`color: ${cssColor(loadColor(colorFraction))};`);
+        this._metric.set_style(`color: ${cssColor(loadTextColor(colorFraction))};`);
     }
 });
 

@@ -195,38 +195,18 @@ def chromium_newtab(root, prof, prefs, name, data):
     return True
 
 
-FRAME_WIDTH = 512        # a multiple of GRID_CELL: the browser tiles the image sideways
+FRAME_WIDTH = 512        # the browser tiles the image sideways
 FRAME_HEIGHT = 48
-GRID_CELL = 32
-HORIZON_ROW = 40         # tab strip is ~40px tall, so the glow sits on its bottom edge
-GRID_ALPHA = 0.07
-GLOW_ALPHA = 0.22
-LINE_ALPHA = 0.35
+HORIZON_ROW = 40         # tab strip is ~40px tall, so the line sits on its bottom edge
 CHROMIUM_EPOCH = 11644473600  # seconds from 1601 to 1970
 
 
-def mix(base, over, alpha):
-    return tuple(round(b + (o - b) * alpha) for b, o in zip(base, over))
-
-
-def frame_png(base_hex, accent_hex, strength=1.0):
-    """Tab strip texture: faint grid plus a red horizon glow, like the wallpaper.
-         ...........   top: plain base colour
-         ...glow....   rising toward the horizon
-         ===========   horizon line
-         grid floor    below it, dimmer
-    strength scales every accent mix (the inactive window is dimmer)."""
-    base, accent = rgb(base_hex), rgb(accent_hex)
+def frame_png(base_hex, line_hex):
+    """Tab strip texture: flat base colour with a 1px line on its bottom edge."""
+    base, line = rgb(base_hex), rgb(line_hex)
 
     def pixel(x, y):
-        alpha = GRID_ALPHA if x % GRID_CELL == 0 or y % (GRID_CELL // 2) == 0 else 0
-        if y < HORIZON_ROW:
-            alpha += GLOW_ALPHA * (y / HORIZON_ROW) ** 3
-        elif y == HORIZON_ROW:
-            alpha = LINE_ALPHA
-        else:
-            alpha = alpha * 0.5 + GLOW_ALPHA * 0.25
-        return mix(base, accent, min(alpha * strength, 1))
+        return line if y == HORIZON_ROW else base
 
     return rgb_png(FRAME_WIDTH, FRAME_HEIGHT, pixel)
 
@@ -241,9 +221,9 @@ def selfcheck():
     png = solid_png("#102030", 4)
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", png[16:24]) == (4, 4)
-    frame = frame_png("#020000", "#ec0b12")
+    frame = frame_png("#020000", "#af232a")
     assert struct.unpack(">II", frame[16:24]) == (FRAME_WIDTH, FRAME_HEIGHT)
-    assert frame != frame_png("#020000", "#ec0b12", 0.5)
+    assert frame != frame_png("#060101", "#af232a")
     # id Edge reported for this path after Load unpacked
     assert ext_id(b"/home/panav/.config/chrome-rice-theme") == "mapllalbidpoghmeobcldlplkmgeejka"
     print("selfcheck ok")
@@ -267,9 +247,9 @@ def theme(pal_path, pal, out):
         "tab_background_text_incognito": r["tab_fg"],
         "tab_background_text_incognito_inactive": r["tab_fg"],
         "bookmark_text": r["fg2"],
-        "ntp_background": r["bg"], "ntp_text": r["fg"], "ntp_link": r["accent"],
-        "ntp_header": r["accent"], "ntp_section": r["card"],
-        "ntp_section_text": r["fg"], "ntp_section_link": r["accent"],
+        "ntp_background": r["bg"], "ntp_text": r["fg"], "ntp_link": r["fg"],
+        "ntp_header": r["fg"], "ntp_section": r["card"],
+        "ntp_section_text": r["fg"], "ntp_section_link": r["fg"],
         "button_background": r["surface"],
         "omnibox_background": r["card"], "omnibox_text": r["fg"],
     }
@@ -284,9 +264,9 @@ def theme(pal_path, pal, out):
         },
     }
     images = {}
-    for key, base, strength in (("theme_frame", "black", 1.0), ("theme_frame_inactive", "bg2", 0.5)):
+    for key, base in (("theme_frame", "black"), ("theme_frame_inactive", "bg2")):
         (out / "images").mkdir(exist_ok=True)
-        (out / "images" / f"{key}.png").write_bytes(frame_png(pal[base], pal["accent"], strength))
+        (out / "images" / f"{key}.png").write_bytes(frame_png(pal[base], pal["bright_black"]))
         images[key] = f"images/{key}.png"
         images[key.replace("frame", "frame_incognito")] = f"images/{key}.png"
     manifest["theme"]["images"] = images
@@ -523,7 +503,7 @@ def thunderbird(profile, pal_path, pal):
   --layout-border-0: {c['surface']} !important;
   --layout-border-1: {c['surface']} !important;
   --layout-border-2: {c['bright_black']} !important;
-  --selected-item-color: {c['accent']} !important;
+  --selected-item-color: {c['select']} !important;
   --selected-item-text-color: {c['fg']} !important;
   --tree-pane-background: {c['bg2']} !important;
   --tree-view-bg: {c['bg']} !important;
@@ -599,9 +579,9 @@ def stylus(pal, out):
         "bgColor-emphasis": "bright_black", "bgColor-neutral-muted": "surface",
         "bgColor-accent-emphasis": "accent", "bgColor-accent-muted": "select",
         "bgColor-success-emphasis": "teal", "bgColor-danger-emphasis": "red",
-        "fgColor-default": "fg", "fgColor-muted": "dim2", "fgColor-accent": "cyan",
+        "fgColor-default": "fg", "fgColor-muted": "dim2", "fgColor-accent": "fg",
         "fgColor-success": "green", "fgColor-danger": "red", "fgColor-attention": "yellow",
-        "fgColor-done": "magenta", "fgColor-severe": "orange",
+        "fgColor-done": "fg2", "fgColor-severe": "orange",
         "borderColor-default": "surface", "borderColor-muted": "card",
         "borderColor-emphasis": "bright_black", "borderColor-accent-emphasis": "accent",
         "borderColor-accent-muted": "select",
@@ -614,7 +594,7 @@ def stylus(pal, out):
         "button-default-bgColor-active": "select", "button-default-borderColor-rest": "surface",
         "button-default-fgColor-rest": "fg",
         "button-primary-bgColor-rest": "accent", "button-primary-bgColor-hover": "red",
-        "button-primary-bgColor-active": "teal", "button-primary-fgColor-rest": "fg",
+        "button-primary-bgColor-active": "teal", "button-primary-fgColor-rest": "bg2",
         "diffBlob-additionLine-bgColor": "diff_add", "diffBlob-additionNum-bgColor": "diff_add_word",
         "diffBlob-additionWord-bgColor": "diff_add_word",
         "diffBlob-deletionLine-bgColor": "diff_del", "diffBlob-deletionNum-bgColor": "diff_del_word",

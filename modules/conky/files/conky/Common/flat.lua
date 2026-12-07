@@ -28,8 +28,9 @@ M.theme = {
     yellow = "#ffb84a",
     -- Secondary tones stay light: over a red wallpaper through a red tint,
     -- mid pinks vanish. Hierarchy comes from size and weight instead.
-    dim    = "#fff4f5",   -- secondary text, near white
-    faint  = "#b6b6b6",   -- tertiary text (palette purple2, a light pink)
+    dim    = "#d4d4d4",   -- secondary text, light grey
+    faint  = "#b6b6b6",   -- tertiary text (palette purple2, light grey)
+    muted  = "#8e8e8e",   -- quiet labels (palette dim)
 }
 -- Highlight colour for chrome (section icons, dividers, glow). switch-theme.sh
 -- rewrites this line from the palette's @conky_accent (green for most palettes).
@@ -275,7 +276,7 @@ function M.header(cr, w, title, status, status_colour, icon)
     M.font(cr, "Space Mono", 12)
     if M.section then
         local no = string.format("%02d", M.section)
-        M.text(cr, x0, 28, no, M.theme.accent)
+        M.text(cr, x0, 28, no, M.theme.muted)
         x0 = x0 + M.width(cr, no) + 9
     end
     M.font(cr, "Space Mono", 12, true)
@@ -300,8 +301,6 @@ function M.ticks(cr, x, y, w, h, frac, colour)
     local lit = math.floor(n * math.max(0, math.min(frac, 1)) + 0.5)
     local cy = y + h / 2
     local r = math.min(1.7, h / 2 + 0.4)
-    -- plain white bars light in the accent; warning colours keep their own
-    if colour == M.theme.text then colour = M.theme.accent end
     M.set_color(cr, M.theme.bar_bg)
     for i = lit, n - 1 do M.dot(cr, x + i * DOT_PITCH + DOT_PITCH / 2, cy, r * 0.8) end
     cairo_fill(cr)

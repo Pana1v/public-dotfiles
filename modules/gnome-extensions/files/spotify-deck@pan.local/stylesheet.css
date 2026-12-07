@@ -18,7 +18,7 @@
 }
 
 .spotify-deck-strip:hover {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: #120506;
 }
 
 .spotify-deck-art {
@@ -26,7 +26,6 @@
   background-size: cover;
   /* No background-position: St only takes lengths here, and "center" logged a
      warning on every progress tick. St already centres the image when unset. */
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 /* Fixed width is what makes the marquee meaningful: without a bound the label
@@ -52,11 +51,11 @@
 }
 
 .spotify-deck-button:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: #180708;
 }
 
 .spotify-deck-button:active {
-  background-color: rgba(255, 255, 255, 0.24);
+  background-color: #2a0c0e;
 }
 
 .spotify-deck-button-icon {

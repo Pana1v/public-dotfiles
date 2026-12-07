@@ -20,6 +20,12 @@ export function loadColor(t) {
     return ramp([[0, p.fg2], [0.3, p.fg2], [0.6, p.accent], [0.8, p.yellow], [1, p.red]], t);
 }
 
+/** Text ramp: stays neutral until it warns, never mixes fg2 with the accent. */
+export function loadTextColor(t) {
+    const p = palette();
+    return ramp([[0, p.fg2], [0.6, p.fg2], [0.8, p.yellow], [1, p.red]], t);
+}
+
 /** Same ramp for glowing edges: starts at the dim role so idle stays quiet. */
 export function edgeColor(t) {
     const p = palette();

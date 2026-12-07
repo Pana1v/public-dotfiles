@@ -19,7 +19,7 @@ local theme = {
     red    = "#ff1a1a",
     green  = "#f5f5f5",   -- fine is plain fg
     orange = "#ffb84a",   -- warn state, clear yellow despite the name
-    dim    = "#fff4f5",
+    dim    = "#d4d4d4",
     faint  = "#b6b6b6",
 }
 
@@ -177,7 +177,7 @@ local function draw_limit(cr, x, w, label, pct, elapsed, remaining)
     flat.text(cr, x, 62, label, theme.dim)
     local colour = pct >= 50 and pct_color(pct) or theme.text
     local sw = flat.dm(cr, x, 106, string.format("%d", pct), 35, colour, 0.06)
-    flat.dm(cr, x + sw + 8, 106, "%", 18, pct >= 50 and colour or flat.theme.accent)
+    flat.dm(cr, x + sw + 8, 106, "%", 18, pct >= 50 and colour or theme.text)
     flat.ticks(cr, x, 122, w, 4, pct / 100, colour)
     flat.ticks(cr, x, 132, w, 2, (elapsed or 0) / 100, theme.faint)
     flat.font(cr, "Space Mono", 10)

@@ -141,7 +141,7 @@ class EmberAsciiEffect extends Shell.GLSLEffect {
 
 // Rice palette roles as 0..1 floats.
 function readPalette() {
-    const hex = {accent: '#ff1f3d', bg: '#0a0506'};
+    const hex = {accent: '#ec0b12', bg: '#0a0303'};
     try {
         const path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
         const [, bytes] = GLib.file_get_contents(path);

@@ -40,7 +40,7 @@ GENERAL = {
     "highlight.color": "select", "inactive.highlight.color": "surface",
     "text.color": "fg", "window.text.color": "fg", "button.text.color": "fg",
     "disabled.text.color": "dim", "tooltip.text.color": "fg",
-    "highlight.text.color": "fg", "link.color": "cyan", "link.visited.color": "teal",
+    "highlight.text.color": "fg", "link.color": "fg2", "link.visited.color": "dim2",
 }
 
 GREY_SATURATION = 0.2
@@ -102,6 +102,8 @@ def build(pal_path, base, out):
         conf, n = re.subn(rf"^{re.escape(key)}=.*$", line, conf, flags=re.M)
         if not n:
             conf = conf.replace("[GeneralColors]\n", f"[GeneralColors]\n{line}\n", 1)
+
+    conf = re.sub(r"^text\.focus\.color=.*$", f"text.focus.color={hexrgb(pal['fg'])}", conf, flags=re.M)
 
     out.mkdir(parents=True, exist_ok=True)
     (out / "Rice.svg").write_text(svg)
