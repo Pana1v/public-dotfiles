@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Startup HUD: short matrix rain, then braille gauges, sparklines and bars.
+"""Startup HUD: braille gauges, sparklines and bars.
 
-Env: BANNER_NO_RAIN=1 skips the rain, NO_COLOR disables color.
+Env: NO_COLOR disables color.
 Stdlib only. Must never raise: this runs on every interactive shell.
 """
-import atexit, glob, math, os, platform, random, shutil, signal, subprocess
+import atexit, glob, math, os, platform, shutil, signal, subprocess
 import sys, threading, time
 
 OUT = sys.stdout
@@ -154,11 +154,6 @@ def uptime():
     return (f"{d}d" if d else "") + (f"{h}h" if h else "") + f"{s // 60}m"
 
 
-# ---------- rain ----------
-RAIN_CHARS = "0123456789:.=*+-<>"
-RAIN_TRAIL = [BRIGHT, ACCENT, ACCENT, DIM, DIM, TRACK]
-
-
 def sample(state):
     """Take one CPU/NET sample into state; returns nothing."""
     now = time.time()
@@ -172,42 +167,11 @@ def sample(state):
     state["c"], state["n"], state["t"] = c, n, now
 
 
-def run_sampling(state, secs, rain_rows=0):
-    cols = W - 1
+def run_sampling(state, secs):
     end = time.time() + secs
-    if not rain_rows:
-        while time.time() < end:
-            sample(state)
-            time.sleep(0.03)
-        return
-    heads = [random.randint(-rain_rows, 0) for _ in range(cols)]
-    speed = [random.choice((1, 1, 2)) for _ in range(cols)]
-    grid = [[" "] * cols for _ in range(rain_rows)]
-    age = [[99] * cols for _ in range(rain_rows)]
-    OUT.write("\n" * rain_rows)
     while time.time() < end:
         sample(state)
-        for c in range(cols):
-            for _ in range(speed[c]):
-                heads[c] += 1
-                r = heads[c]
-                if 0 <= r < rain_rows:
-                    grid[r][c] = random.choice(RAIN_CHARS)
-                    age[r][c] = 0
-            if heads[c] > rain_rows + random.randint(0, 5):
-                heads[c] = random.randint(-rain_rows, 0)
-        buf = [f"\033[{rain_rows}A"]
-        for r in range(rain_rows):
-            line = []
-            for c in range(cols):
-                a = age[r][c]
-                line.append(fg(RAIN_TRAIL[a]) + grid[r][c] if a < len(RAIN_TRAIL) else " ")
-                age[r][c] = a + 1
-            buf.append("".join(line) + RST + "\n")
-        OUT.write("".join(buf))
-        OUT.flush()
         time.sleep(0.03)
-    OUT.write(f"\033[{rain_rows}A\033[J")
 
 
 # ---------- graphics ----------
@@ -396,30 +360,14 @@ def tiny(state):
     return f"{platform.node().split('.')[0]}  cpu {cpu:.0f}%  mem {mp:.0f}%  up {uptime()}"
 
 
-def first_shell():
-    """True if no banner ran in the last 20s (so splits and subshells skip the rain)."""
-    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "banner.stamp")
-    try:
-        recent = time.time() - os.path.getmtime(path) < 20
-    except OSError:
-        recent = False
-    try:
-        open(path, "w").close()
-    except OSError:
-        pass
-    return not recent
-
-
 def main():
     state = {"c": None, "n": None, "t": 0, "cpu": [], "rx": [], "tx": []}
     gpu = []
     th = threading.Thread(target=gpu_query, args=(gpu,), daemon=True)
     th.start()
-    rain = (TTY and H >= 14 and W >= 30 and not os.environ.get("BANNER_NO_RAIN")
-            and first_shell())
     if TTY:
         OUT.write("\033[?25l")
-    run_sampling(state, 0.6 if rain else (0.3 if TTY else 0.1), rain_rows=4 if rain else 0)
+    run_sampling(state, 0.3 if TTY else 0.1)
     th.join(0.5)
     if TTY:
         OUT.write("\033[?25h")
