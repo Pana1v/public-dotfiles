@@ -12,16 +12,16 @@
      APPS  WINDOWS  RUN  CALC  FILES  KEYS  POWER    ESC
 */
 * {
-    card:      #120506ff;
-    plate:     #180708;
-    unlit:     #4a0f12;
-    fg:        #f5f5f5;
-    soft:      #d4d4d4;
-    faint:     #b6b6b6;
-    dim:       #8e8e8e;
-    accent:    #ec0b12;
-    ok:        #e8e8e8;
-    bad:       #ff1a1a;
+    card:      #071007ff;
+    plate:     #0a1a0b;
+    unlit:     #14451a;
+    fg:        #b6ffb6;
+    soft:      #8fdc8f;
+    faint:     #66ff99;
+    dim:       #2e7d32;
+    accent:    #00ff41;
+    ok:        #00e639;
+    bad:       #ff3b3b;
 
     background-color: transparent;
     text-color:       @fg;
@@ -36,7 +36,7 @@ window {
     width:            680px;
     background-color: @card;
     border:           1px;
-    border-color:     #2a0c0e;
+    border-color:     #0f2a12;
     border-radius:    18px;
     padding:          18px 20px 14px 20px;
 }
@@ -144,7 +144,7 @@ element-icon {
 }
 element-text {
     vertical-align: 0.5;
-    highlight:      bold underline #f5f5f5;
+    highlight:      bold underline #b6ffb6;
     text-color:     inherit;
 }
 element normal.normal,

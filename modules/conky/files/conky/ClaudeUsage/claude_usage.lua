@@ -13,14 +13,14 @@ local flat = dofile(os.getenv("HOME") .. "/.config/conky/Common/flat.lua")
 -- =====================================================
 
 local theme = {
-    bg     = "#0a0303",
-    bar_bg = "#4a0f12",
-    text   = "#f5f5f5",
-    red    = "#ff1a1a",
-    green  = "#f5f5f5",   -- fine is plain fg
-    orange = "#ffb84a",   -- warn state, clear yellow despite the name
-    dim    = "#d4d4d4",
-    faint  = "#b6b6b6",
+    bg     = "#050a05",
+    bar_bg = "#14451a",
+    text   = "#b6ffb6",
+    red    = "#ff3b3b",
+    green  = "#b6ffb6",   -- fine is plain fg
+    orange = "#c6ff00",   -- warn state, clear yellow despite the name
+    dim    = "#8fdc8f",
+    faint  = "#66ff99",
 }
 
 local function rgb(colour, alpha)

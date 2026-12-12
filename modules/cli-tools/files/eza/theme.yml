@@ -2,94 +2,94 @@
 colourful: true
 
 filekinds:
-  normal: {foreground: "#d4d4d4"}
-  directory: {foreground: "#ec0b12", is_bold: true}
-  symlink: {foreground: "#ff3b3b"}
-  pipe: {foreground: "#ffb84a"}
-  block_device: {foreground: "#ffb84a", is_bold: true}
-  char_device: {foreground: "#ffb84a", is_bold: true}
-  socket: {foreground: "#ff3d6b", is_bold: true}
-  special: {foreground: "#ff3d6b"}
-  executable: {foreground: "#e8e8e8", is_bold: true}
-  mount_point: {foreground: "#ec0b12", is_bold: true, is_underline: true}
+  normal: {foreground: "#8fdc8f"}
+  directory: {foreground: "#00ff41", is_bold: true}
+  symlink: {foreground: "#7cff9e"}
+  pipe: {foreground: "#c6ff00"}
+  block_device: {foreground: "#c6ff00", is_bold: true}
+  char_device: {foreground: "#c6ff00", is_bold: true}
+  socket: {foreground: "#39d353", is_bold: true}
+  special: {foreground: "#39d353"}
+  executable: {foreground: "#00e639", is_bold: true}
+  mount_point: {foreground: "#00ff41", is_bold: true, is_underline: true}
 
 perms:
-  user_read: {foreground: "#ffb84a"}
-  user_write: {foreground: "#ff1a1a"}
-  user_execute_file: {foreground: "#e8e8e8"}
-  user_execute_other: {foreground: "#e8e8e8"}
-  group_read: {foreground: "#a0a0a0"}
-  group_write: {foreground: "#a0a0a0"}
-  group_execute: {foreground: "#a0a0a0"}
-  other_read: {foreground: "#8e8e8e"}
-  other_write: {foreground: "#8e8e8e"}
-  other_execute: {foreground: "#8e8e8e"}
-  special_user_file: {foreground: "#ff3d6b"}
-  special_other: {foreground: "#ff3d6b"}
-  attribute: {foreground: "#8e8e8e"}
+  user_read: {foreground: "#c6ff00"}
+  user_write: {foreground: "#ff3b3b"}
+  user_execute_file: {foreground: "#00e639"}
+  user_execute_other: {foreground: "#00e639"}
+  group_read: {foreground: "#4caf50"}
+  group_write: {foreground: "#4caf50"}
+  group_execute: {foreground: "#4caf50"}
+  other_read: {foreground: "#2e7d32"}
+  other_write: {foreground: "#2e7d32"}
+  other_execute: {foreground: "#2e7d32"}
+  special_user_file: {foreground: "#39d353"}
+  special_other: {foreground: "#39d353"}
+  attribute: {foreground: "#2e7d32"}
 
 size:
-  major: {foreground: "#a0a0a0"}
-  minor: {foreground: "#a0a0a0"}
-  number_byte: {foreground: "#d4d4d4"}
-  number_kilo: {foreground: "#d4d4d4"}
-  number_mega: {foreground: "#b6b6b6"}
-  number_giga: {foreground: "#ff3b3b"}
-  number_huge: {foreground: "#ec0b12"}
-  unit_byte: {foreground: "#8e8e8e"}
-  unit_kilo: {foreground: "#8e8e8e"}
-  unit_mega: {foreground: "#a0a0a0"}
-  unit_giga: {foreground: "#ff3b3b"}
-  unit_huge: {foreground: "#ec0b12"}
+  major: {foreground: "#4caf50"}
+  minor: {foreground: "#4caf50"}
+  number_byte: {foreground: "#8fdc8f"}
+  number_kilo: {foreground: "#8fdc8f"}
+  number_mega: {foreground: "#66ff99"}
+  number_giga: {foreground: "#7cff9e"}
+  number_huge: {foreground: "#00ff41"}
+  unit_byte: {foreground: "#2e7d32"}
+  unit_kilo: {foreground: "#2e7d32"}
+  unit_mega: {foreground: "#4caf50"}
+  unit_giga: {foreground: "#7cff9e"}
+  unit_huge: {foreground: "#00ff41"}
 
 users:
-  user_you: {foreground: "#d4d4d4"}
-  user_root: {foreground: "#ff1a1a"}
-  user_other: {foreground: "#ffb84a"}
-  group_yours: {foreground: "#a0a0a0"}
-  group_other: {foreground: "#8e8e8e"}
-  group_root: {foreground: "#ff1a1a"}
+  user_you: {foreground: "#8fdc8f"}
+  user_root: {foreground: "#ff3b3b"}
+  user_other: {foreground: "#c6ff00"}
+  group_yours: {foreground: "#4caf50"}
+  group_other: {foreground: "#2e7d32"}
+  group_root: {foreground: "#ff3b3b"}
 
 links:
-  normal: {foreground: "#a0a0a0"}
-  multi_link_file: {foreground: "#ffb84a"}
+  normal: {foreground: "#4caf50"}
+  multi_link_file: {foreground: "#c6ff00"}
 
 git:
-  new: {foreground: "#e8e8e8"}
-  modified: {foreground: "#ffb84a"}
-  deleted: {foreground: "#ff1a1a"}
-  renamed: {foreground: "#ff3b3b"}
-  typechange: {foreground: "#ff3d6b"}
-  ignored: {foreground: "#af232a"}
-  conflicted: {foreground: "#ff1a1a", is_bold: true}
+  new: {foreground: "#00e639"}
+  modified: {foreground: "#c6ff00"}
+  deleted: {foreground: "#ff3b3b"}
+  renamed: {foreground: "#7cff9e"}
+  typechange: {foreground: "#39d353"}
+  ignored: {foreground: "#1f5c25"}
+  conflicted: {foreground: "#ff3b3b", is_bold: true}
 
 git_repo:
-  branch_main: {foreground: "#ec0b12"}
-  branch_other: {foreground: "#ff3d6b"}
-  git_clean: {foreground: "#e8e8e8"}
-  git_dirty: {foreground: "#ffb84a"}
+  branch_main: {foreground: "#00ff41"}
+  branch_other: {foreground: "#39d353"}
+  git_clean: {foreground: "#00e639"}
+  git_dirty: {foreground: "#c6ff00"}
 
 file_type:
-  image: {foreground: "#ffb84a"}
-  video: {foreground: "#ff3d6b"}
-  music: {foreground: "#ff3d6b"}
-  lossless: {foreground: "#ff3d6b"}
-  crypto: {foreground: "#ff1a1a"}
-  document: {foreground: "#b6b6b6"}
-  compressed: {foreground: "#ff7a3d"}
-  temp: {foreground: "#af232a"}
-  compiled: {foreground: "#8e8e8e"}
-  build: {foreground: "#ffb84a", is_underline: true}
-  source: {foreground: "#f5f5f5"}
+  image: {foreground: "#c6ff00"}
+  video: {foreground: "#39d353"}
+  music: {foreground: "#39d353"}
+  lossless: {foreground: "#39d353"}
+  crypto: {foreground: "#ff3b3b"}
+  document: {foreground: "#66ff99"}
+  compressed: {foreground: "#76ff03"}
+  temp: {foreground: "#1f5c25"}
+  compiled: {foreground: "#2e7d32"}
+  build: {foreground: "#c6ff00", is_underline: true}
+  source: {foreground: "#b6ffb6"}
 
-punctuation: {foreground: "#af232a"}
-date: {foreground: "#a0a0a0"}
-inode: {foreground: "#8e8e8e"}
-blocks: {foreground: "#8e8e8e"}
-header: {foreground: "#ec0b12", is_underline: true}
-octal: {foreground: "#ff3b3b"}
-flags: {foreground: "#8e8e8e"}
-symlink_path: {foreground: "#ff3b3b"}
-control_char: {foreground: "#ff1a1a"}
-broken_symlink: {foreground: "#ff1a1a"}
+punctuation: {foreground: "#1f5c25"}
+date: {foreground: "#4caf50"}
+inode: {foreground: "#2e7d32"}
+blocks: {foreground: "#2e7d32"}
+header: {foreground: "#00ff41", is_underline: true}
+octal: {foreground: "#7cff9e"}
+flags: {foreground: "#2e7d32"}
+symlink_path: {foreground: "#7cff9e"}
+control_char: {foreground: "#ff3b3b"}
+broken_symlink: {foreground: "#ff3b3b"}
 broken_path_overlay: {is_underline: true}

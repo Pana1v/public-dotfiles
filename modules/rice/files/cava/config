@@ -6,9 +6,9 @@ bar_spacing = 1
 [color]
 gradient = 1
 gradient_count = 6
-gradient_color_1 = '#ec0b12'
-gradient_color_2 = '#ff3b3b'
-gradient_color_3 = '#b00008'
-gradient_color_4 = '#ff3d6b'
-gradient_color_5 = '#b6b6b6'
-gradient_color_6 = '#ff1a1a'
+gradient_color_1 = '#00ff41'
+gradient_color_2 = '#7cff9e'
+gradient_color_3 = '#5effa0'
+gradient_color_4 = '#39d353'
+gradient_color_5 = '#66ff99'
+gradient_color_6 = '#ff3b3b'

@@ -1,64 +1,64 @@
 /* Rice palette for libadwaita apps. These named colors are libadwaita's
    public recoloring API; libadwaita ignores the gtk-theme setting. */
-@define-color accent_color #ec0b12;
-@define-color accent_bg_color #ec0b12;
-@define-color accent_fg_color #060101;
-@define-color destructive_color #ff1a1a;
-@define-color destructive_bg_color #ff1a1a;
-@define-color destructive_fg_color #060101;
-@define-color success_color #e8e8e8;
-@define-color success_bg_color #e8e8e8;
-@define-color success_fg_color #060101;
-@define-color warning_color #ffb84a;
-@define-color warning_bg_color #ffb84a;
-@define-color warning_fg_color #060101;
-@define-color error_color #ff1a1a;
-@define-color error_bg_color #ff1a1a;
-@define-color error_fg_color #060101;
+@define-color accent_color #00ff41;
+@define-color accent_bg_color #00ff41;
+@define-color accent_fg_color #000000;
+@define-color destructive_color #ff3b3b;
+@define-color destructive_bg_color #ff3b3b;
+@define-color destructive_fg_color #000000;
+@define-color success_color #00e639;
+@define-color success_bg_color #00e639;
+@define-color success_fg_color #000000;
+@define-color warning_color #c6ff00;
+@define-color warning_bg_color #c6ff00;
+@define-color warning_fg_color #000000;
+@define-color error_color #ff3b3b;
+@define-color error_bg_color #ff3b3b;
+@define-color error_fg_color #000000;
 
 /* Frosted glass: the window itself is the only tinted layer, near black at
    80% (cc), and Blur my Shell blurs what is behind it. View, header bar and
    sidebar are transparent so the layers don't stack into an opaque block.
    Apps get the blur only if their window class is in Blur my Shell's
    application whitelist (gnome module, shell.ini). */
-@define-color window_bg_color #060101cc;
-@define-color window_fg_color #f5f5f5;
+@define-color window_bg_color #000000cc;
+@define-color window_fg_color #b6ffb6;
 @define-color view_bg_color transparent;
-@define-color view_fg_color #f5f5f5;
+@define-color view_fg_color #b6ffb6;
 @define-color headerbar_bg_color transparent;
-@define-color headerbar_fg_color #f5f5f5;
-@define-color headerbar_border_color #2a0c0e;
+@define-color headerbar_fg_color #b6ffb6;
+@define-color headerbar_border_color #0f2a12;
 @define-color headerbar_backdrop_color transparent;
 @define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
 @define-color sidebar_bg_color transparent;
-@define-color sidebar_fg_color #d4d4d4;
+@define-color sidebar_fg_color #8fdc8f;
 @define-color sidebar_backdrop_color transparent;
 @define-color sidebar_shade_color rgba(0, 0, 0, 0.36);
 @define-color secondary_sidebar_bg_color transparent;
 @define-color secondary_sidebar_backdrop_color transparent;
-@define-color card_bg_color #180708;
-@define-color card_fg_color #f5f5f5;
+@define-color card_bg_color #0a1a0b;
+@define-color card_fg_color #b6ffb6;
 @define-color card_shade_color rgba(0, 0, 0, 0.36);
-@define-color dialog_bg_color #060101ee;
-@define-color dialog_fg_color #f5f5f5;
-@define-color popover_bg_color #120506e6;
-@define-color popover_fg_color #f5f5f5;
+@define-color dialog_bg_color #000000ee;
+@define-color dialog_fg_color #b6ffb6;
+@define-color popover_bg_color #071007e6;
+@define-color popover_fg_color #b6ffb6;
 @define-color shade_color rgba(0, 0, 0, 0.36);
 @define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
-@define-color thumbnail_bg_color #180708;
-@define-color thumbnail_fg_color #f5f5f5;
+@define-color thumbnail_bg_color #0a1a0b;
+@define-color thumbnail_fg_color #b6ffb6;
 
 /* Titlebars: flat with a hairline under them. Window corners stay at
    libadwaita's default so they match the shell's rounded cards. Also
    styles the frames mutter draws for X11 apps (VS Code, Brave). */
 headerbar,
 .titlebar {
-  box-shadow: inset 0 -1px #2a0c0e;
+  box-shadow: inset 0 -1px #0f2a12;
 }
 
 /* Window controls: round, dim until hovered, close turns red. */
 windowcontrols > button {
-  color: #a0a0a0;
+  color: #4caf50;
 }
 windowcontrols > button > image {
   border-radius: 99px;
@@ -66,14 +66,14 @@ windowcontrols > button > image {
   box-shadow: none;
 }
 windowcontrols > button:hover {
-  color: #f5f5f5;
+  color: #b6ffb6;
 }
 windowcontrols > button:hover > image {
-  background: #2a0c0e;
+  background: #0f2a12;
 }
 windowcontrols > button.close:hover > image {
-  background: #ff1a1a;
-  color: #060101;
+  background: #ff3b3b;
+  color: #000000;
 }
 
 /* ── Files (Nautilus) and other sidebars ─────────────────────────────
@@ -84,24 +84,24 @@ windowcontrols > button.close:hover > image {
   border-radius: 12px;
 }
 .navigation-sidebar > row:hover {
-  background-color: #2a0c0e;
+  background-color: #0f2a12;
 }
 .navigation-sidebar > row:selected {
-  background-color: #4a0f12;
-  color: #f5f5f5;
+  background-color: #14451a;
+  color: #b6ffb6;
 }
 .navigation-sidebar > row:selected image {
-  color: #ec0b12;
+  color: #00ff41;
 }
 .navigation-sidebar .disk-space-used {
-  color: #ec0b12;
+  color: #00ff41;
 }
 
 /* Path bar: a pill with a hairline, mono path, current folder white with an accent underline. */
 .nautilus-pathbar {
   border-radius: 99px;
-  background-color: #180708;
-  box-shadow: inset 0 0 0 1px #2a0c0e;
+  background-color: #0a1a0b;
+  box-shadow: inset 0 0 0 1px #0f2a12;
 }
 .nautilus-pathbar > scrolledwindow undershoot.left,
 .nautilus-pathbar > scrolledwindow undershoot.right {
@@ -112,12 +112,12 @@ windowcontrols > button.close:hover > image {
   font-family: "Space Mono";
 }
 .nautilus-path-button:hover {
-  background-color: #2a0c0e;
+  background-color: #0f2a12;
 }
 .nautilus-path-button.current-dir label {
-  color: #f5f5f5;
+  color: #b6ffb6;
   font-weight: bold;
-  box-shadow: inset 0 -2px #ec0b12;
+  box-shadow: inset 0 -2px #00ff41;
 }
 
 /* Search entry in the header. */
@@ -126,7 +126,7 @@ windowcontrols > button.close:hover > image {
   border-radius: 99px;
 }
 .nautilus-query-editor:focus-within {
-  box-shadow: inset 0 0 0 1px #ec0b12;
+  box-shadow: inset 0 0 0 1px #00ff41;
 }
 
 /* Grid and list views. */
@@ -137,41 +137,41 @@ windowcontrols > button.close:hover > image {
 }
 .nautilus-grid-view gridview > child:hover,
 .nautilus-list-view columnview > listview > row:hover {
-  background-color: #180708;
+  background-color: #0a1a0b;
 }
 .nautilus-grid-view gridview > child:selected,
 .nautilus-list-view columnview > listview > row:selected {
-  background-color: #4a0f12;
-  color: #f5f5f5;
-  box-shadow: inset 0 0 0 1px #ec0b12;
+  background-color: #14451a;
+  color: #b6ffb6;
+  box-shadow: inset 0 0 0 1px #00ff41;
 }
 .nautilus-list-view columnview > header > button {
   font-family: "Space Mono";
-  color: #a0a0a0;
+  color: #4caf50;
 }
 gridview > rubberband,
 columnview > listview > rubberband,
 listview > rubberband {
   border-radius: 12px;
-  border: 1px solid #ec0b12;
-  background-color: #ec0b1233;
+  border: 1px solid #00ff41;
+  background-color: #00ff4133;
 }
 
 /* Status bar that floats over the bottom right of the view. */
 .floating-bar {
   border-radius: 99px;
   font-family: "Space Mono";
-  background-color: #120506e6;
-  box-shadow: inset 0 0 0 1px #2a0c0e;
+  background-color: #071007e6;
+  box-shadow: inset 0 0 0 1px #0f2a12;
 }
 
 /* Starred marker and the free/used disk bars in Properties. */
 .nautilus-view-cell .star.starred,
 .star.starred {
-  color: #ec0b12;
+  color: #00ff41;
 }
 .disk-space-used {
-  color: #ec0b12;
+  color: #00ff41;
 }
 
 /* ── Popovers, menus, tabs, toasts ───────────────────────────────────
@@ -179,10 +179,10 @@ listview > rubberband {
    rows inside at 12px. */
 popover > contents {
   border-radius: 18px;
-  box-shadow: 0 0 0 1px #2a0c0e;
+  box-shadow: 0 0 0 1px #0f2a12;
 }
 popover > arrow {
-  border: 1px solid #2a0c0e;
+  border: 1px solid #0f2a12;
 }
 popover.menu modelbutton,
 popover.menu > contents row {
@@ -190,45 +190,45 @@ popover.menu > contents row {
 }
 popover.menu modelbutton:hover,
 popover.menu modelbutton:selected {
-  background-color: #2a0c0e;
+  background-color: #0f2a12;
 }
 tabbar tab {
   border-radius: 12px;
 }
 tabbar tab:selected {
-  box-shadow: inset 0 -2px #ec0b12;
+  box-shadow: inset 0 -2px #00ff41;
 }
 toast {
   border-radius: 99px;
-  background-color: #120506e6;
-  color: #f5f5f5;
-  box-shadow: 0 0 0 1px #2a0c0e;
+  background-color: #071007e6;
+  color: #b6ffb6;
+  box-shadow: 0 0 0 1px #0f2a12;
 }
 
 /* Selection: dark red fill, light text, like the shell's selected rows. */
 selection,
 text selection,
 label > selection {
-  background-color: #4a0f12;
-  color: #f5f5f5;
+  background-color: #14451a;
+  color: #b6ffb6;
 }
 
 /* Scrollbars: thin round thumbs in the dim role, accent while dragged. */
 scrollbar > range > trough > slider {
-  background-color: #af232a;
+  background-color: #1f5c25;
 }
 scrollbar > range > trough > slider:hover {
-  background-color: #8e8e8e;
+  background-color: #2e7d32;
 }
 scrollbar > range > trough > slider:active {
-  background-color: #ec0b12;
+  background-color: #00ff41;
 }
 
 /* ── Glass windows ───────────────────────────────────────────────────
    libadwaita 1.9 reads CSS variables first; set them too so Ubuntu's
    patched stylesheet can't put its grey sidebar back. */
 :root {
-  --window-bg-color: #060101cc;
+  --window-bg-color: #000000cc;
   --view-bg-color: transparent;
   --headerbar-bg-color: transparent;
   --headerbar-backdrop-color: transparent;
@@ -236,12 +236,12 @@ scrollbar > range > trough > slider:active {
   --sidebar-backdrop-color: transparent;
   --secondary-sidebar-bg-color: transparent;
   --secondary-sidebar-backdrop-color: transparent;
-  --dialog-bg-color: #060101ee;
-  --popover-bg-color: #120506e6;
+  --dialog-bg-color: #000000ee;
+  --popover-bg-color: #071007e6;
 }
 window.background,
 window.view {
-  background-color: #060101cc;
+  background-color: #000000cc;
 }
 .sidebar-pane,
 .sidebar-pane:backdrop,
@@ -261,20 +261,20 @@ columnview {
 }
 /* A hairline instead of a fill marks the sidebar edge. */
 .sidebar-pane:dir(ltr) {
-  border-right: 1px solid #2a0c0e;
+  border-right: 1px solid #0f2a12;
 }
 .sidebar-pane:dir(rtl) {
-  border-left: 1px solid #2a0c0e;
+  border-left: 1px solid #0f2a12;
 }
 /* Preference rows and cards: a faint red-black tint so they still read as
    groups on glass. */
 .boxed-list,
 .card,
 list.boxed-list > row {
-  background-color: #18070899;
+  background-color: #0a1a0b99;
 }
 /* Hairline edge instead of the drop shadow, like the shell cards. */
 .boxed-list,
 .card {
-  box-shadow: 0 0 0 1px #2a0c0e;
+  box-shadow: 0 0 0 1px #0f2a12;
 }

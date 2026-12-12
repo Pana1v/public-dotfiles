@@ -17,42 +17,42 @@
 .osd-window,
 .unlock-dialog .notification-banner,
 .unlock-dialog .message {
-  background-color: #120506 !important;
+  background-color: #071007 !important;
   border-radius: 18px !important;
-  border: 1px solid #2a0c0e !important;
+  border: 1px solid #0f2a12 !important;
   border-image: none !important;
   box-shadow: none !important;
 }
 .popup-menu-content,
 .candidate-popup-content,
 .quick-settings,
-.datemenu-popover { background-color: #120506 !important; }
+.datemenu-popover { background-color: #071007 !important; }
 
 /* Menu rows */
 .popup-menu-item { border-radius: 12px; }
 .popup-menu-item:hover,
 .popup-menu-item:focus,
-.popup-menu-item:selected { background-color: #2a0c0e; }
-.popup-separator-menu-item { height: 1px; background-color: #2a0c0e; }
+.popup-menu-item:selected { background-color: #0f2a12; }
+.popup-separator-menu-item { height: 1px; background-color: #0f2a12; }
 
 /* ── Messages (banner body and list entries) ───────────────────────── */
 .message {
   border-radius: 12px !important;
-  background-color: #180708;
+  background-color: #0a1a0b;
 }
-.message:hover { background-color: #2a0c0e; }
-.message:active, .message:focus { background-color: #4a0f12; }
+.message:hover { background-color: #0f2a12; }
+.message:active, .message:focus { background-color: #14451a; }
 
 .notification-banner .message { background-color: transparent; }
-.notification-banner .message:hover { background-color: #2a0c0e; }
+.notification-banner .message:hover { background-color: #0f2a12; }
 
-.message .message-header { color: #a0a0a0; }
+.message .message-header { color: #4caf50; }
 .message .message-header .message-header-content .event-time {
   font-family: "Space Mono";
-  color: #8e8e8e;
+  color: #2e7d32;
 }
-.message .message-box .message-content .message-title { color: #f5f5f5; }
-.message .message-box .message-content .message-body { color: #d4d4d4; }
+.message .message-box .message-content .message-title { color: #b6ffb6; }
+.message .message-box .message-content .message-body { color: #8fdc8f; }
 .message .message-box .message-icon.message-themed-icon { border-radius: 99px; }
 
 /* Round buttons inside messages and the list controls. */
@@ -63,8 +63,8 @@
 .message-media-control { border-radius: 99px !important; }
 
 /* ── Message list chrome ───────────────────────────────────────────── */
-.message-list { border-color: #2a0c0e; }
-.message-list .message-list-placeholder { color: #8e8e8e; }
+.message-list { border-color: #0f2a12; }
+.message-list .message-list-placeholder { color: #2e7d32; }
 
 /* ── Calendar column ───────────────────────────────────────────────── */
 .datemenu-today-button,
@@ -74,17 +74,17 @@
 
 .events-button,
 .world-clocks-button,
-.weather-button { background-color: #180708; }
+.weather-button { background-color: #0a1a0b; }
 
 .events-button:hover,
 .world-clocks-button:hover,
 .weather-button:hover,
-.datemenu-today-button:hover { background-color: #2a0c0e; }
+.datemenu-today-button:hover { background-color: #0f2a12; }
 
 .datemenu-today-button .date-label {
   font-family: "Space Mono";
   font-weight: 600;
-  color: #f5f5f5;
+  color: #b6ffb6;
 }
 
 /* Section headers: Space Mono 11px bold, dim2 text over a rule. */
@@ -97,12 +97,12 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #a0a0a0;
+  color: #4caf50;
 }
 .events-button .events-box .events-title,
 .world-clocks-button .world-clocks-header,
 .weather-button .weather-box .weather-header-box .weather-header {
-  border-bottom: 1px solid #4a0f12;
+  border-bottom: 1px solid #14451a;
   padding-bottom: 8px;
 }
 
@@ -120,17 +120,17 @@
 }
 .calendar .calendar-month-header .pager-button,
 .calendar .calendar-day { border-radius: 99px; }
-.calendar .calendar-day-heading { color: #8e8e8e; }
+.calendar .calendar-day-heading { color: #2e7d32; }
 .calendar .calendar-day {
   font-family: "Space Mono";
   font-weight: normal;
 }
-.calendar .calendar-day.calendar-weekend { color: #a0a0a0; }
-.calendar .calendar-day.calendar-other-month { color: #8e8e8e; }
+.calendar .calendar-day.calendar-weekend { color: #4caf50; }
+.calendar .calendar-day.calendar-other-month { color: #2e7d32; }
 .calendar .calendar-day.calendar-today,
 .calendar .calendar-day.calendar-today:hover {
-  background-color: #ec0b12 !important;
-  color: #060101 !important;
+  background-color: #00ff41 !important;
+  color: #000000 !important;
   font-weight: bold;
 }
 
@@ -141,8 +141,8 @@
  * dot-matrix clock, then tray icons and the system menu. Buttons have no
  * box; hover lays a card behind them, an open menu lights red. */
 #panel {
-  background-color: #0a0303;
-  box-shadow: inset 0 -1px 0 #180708;
+  background-color: #050a05;
+  box-shadow: inset 0 -1px 0 #0a1a0b;
   font-family: "Space Mono", monospace;
   font-weight: normal;
 }
@@ -162,27 +162,27 @@
   font-family: "Doto", "Space Mono", monospace;
   font-weight: 900;
   font-size: 15px;
-  color: #f5f5f5;
+  color: #b6ffb6;
   border-radius: 12px;
   background-color: transparent;
 }
-#panel .panel-button.clock-display .messages-indicator { color: #ec0b12; }
+#panel .panel-button.clock-display .messages-indicator { color: #00ff41; }
 
 /* Tray icons in the conky "faint" tone so the clock and numbers lead. */
-#panel #panelRight .panel-button { color: #b6b6b6; }
-#panel #panelRight .panel-button:hover { color: #f5f5f5; }
+#panel #panelRight .panel-button { color: #66ff99; }
+#panel #panelRight .panel-button:hover { color: #b6ffb6; }
 
 /* Music strip: a small conky card. */
 #panel .spotify-deck-indicator {
-  background-color: #120506;
-  border: 1px solid #180708;
+  background-color: #071007;
+  border: 1px solid #0a1a0b;
   border-image: none;
   border-radius: 12px;
   box-shadow: none;
   margin: 1px 2px;
 }
 /* It sits in the right box now; keep the track white, not the tray's faint tone. */
-#panel #panelRight .spotify-deck-indicator { color: #f5f5f5; }
+#panel #panelRight .spotify-deck-indicator { color: #b6ffb6; }
 
 /* Hover: a card behind the button. Open menu: card plus a red underline,
  * the conky "lit" state; the icon goes full white. */
@@ -190,15 +190,15 @@
 #panel .panel-button:focus,
 #panel .panel-button.clock-display:hover .clock {
   box-shadow: none;
-  background-color: #120506;
+  background-color: #071007;
 }
 #panel .panel-button:active,
 #panel .panel-button:checked,
 #panel .panel-button:active:hover,
 #panel .panel-button:checked:hover {
-  background-color: #180708;
-  box-shadow: inset 0 -2px 0 #ec0b12;
-  color: #f5f5f5;
+  background-color: #0a1a0b;
+  box-shadow: inset 0 -2px 0 #00ff41;
+  color: #b6ffb6;
 }
 #panel .panel-button.clock-display:checked .clock,
 #panel .panel-button.clock-display:checked .clock:hover {
@@ -210,7 +210,7 @@
 /* Fill, alpha and round corners come from zorin-dash gsettings (inline
  * style); a hairline edge like the cards. */
 #dashtodockContainer #dash .dash-background {
-  border: 1px solid #2a0c0e;
+  border: 1px solid #0f2a12;
   border-image: none;
 }
 
@@ -240,7 +240,7 @@
   font-family: "Doto", "Space Mono", monospace;
   font-weight: 900;
   font-size: 15px;
-  color: #8e8e8e;
+  color: #2e7d32;
 }
 .ws-dot {
   width: 5px;
@@ -248,10 +248,10 @@
   border-radius: 99px;
   background-color: transparent;
 }
-.ws-number:hover { background-color: #120506; }
-.ws-number:hover .ws-label { color: #f5f5f5; }
-.ws-number:checked .ws-label { color: #f5f5f5; }
-.ws-number:checked .ws-dot { background-color: #ec0b12; }
+.ws-number:hover { background-color: #071007; }
+.ws-number:hover .ws-label { color: #b6ffb6; }
+.ws-number:checked .ws-label { color: #b6ffb6; }
+.ws-number:checked .ws-dot { background-color: #00ff41; }
 
 /* Clipboard menu: styled in gnome-clipboard@b00f.github.io/stylesheet.css
  * (gnome-extensions module); extension sheets beat the theme. */
@@ -281,9 +281,9 @@
   font-weight: 700;
   font-feature-settings: "tnum";
   letter-spacing: 4px;
-  color: #f5f5f5;
+  color: #b6ffb6;
   /* program glow */
-  text-shadow: 0 0 24px #ec0b12;
+  text-shadow: 0 0 24px #00ff41;
 }
 .unlock-dialog-clock .unlock-dialog-clock-date {
   font-family: "Space Mono", sans-serif;
@@ -291,12 +291,12 @@
   font-weight: 700;
   letter-spacing: 6px;
   text-transform: uppercase;
-  color: #d4d4d4;
+  color: #8fdc8f;
 }
 .unlock-dialog-clock .unlock-dialog-clock-hint {
   font-family: "Space Mono", monospace;
   font-size: 11px;
-  color: #8e8e8e;
+  color: #2e7d32;
 }
 
 /* Name above the entry, avatar squared off */
@@ -307,15 +307,15 @@
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #f5f5f5;
+  color: #b6ffb6;
 }
 .unlock-dialog .user-icon,
 .login-dialog .user-icon {
   border-radius: 0;
-  border: 1px solid #ec0b12;
+  border: 1px solid #00ff41;
   /* the X avatar runs out of its frame; the glow carries it past the edge */
-  box-shadow: 0 0 28px #ec0b12;
-  background-color: #0a0303;
+  box-shadow: 0 0 28px #00ff41;
+  background-color: #050a05;
 }
 .unlock-dialog .user-widget.vertical,
 .login-dialog .user-widget.vertical {
@@ -340,35 +340,35 @@
   font-size: 13px;
   letter-spacing: 3px;
   border-radius: 99px;
-  background-color: #180708;
-  color: #f5f5f5;
-  border: 1px solid #2a0c0e;
+  background-color: #0a1a0b;
+  color: #b6ffb6;
+  border: 1px solid #0f2a12;
   box-shadow: none;
   padding: 8px 16px;
-  caret-color: #ec0b12;
-  selection-background-color: #4a0f12;
-  selected-color: #f5f5f5;
+  caret-color: #00ff41;
+  selection-background-color: #14451a;
+  selected-color: #b6ffb6;
 }
 .unlock-dialog .login-dialog-prompt-entry:focus,
 .login-dialog .login-dialog-prompt-entry:focus {
-  border-color: #ec0b12;
+  border-color: #00ff41;
 }
 .unlock-dialog .login-dialog-prompt-label,
 .login-dialog .login-dialog-prompt-label {
   font-family: "Space Mono", sans-serif;
-  color: #a0a0a0;
+  color: #4caf50;
 }
 
 /* Status line: wrong password is an error, so red; the rest stays grey */
 .login-dialog-message {
   font-family: "Space Mono", sans-serif;
-  color: #a0a0a0;
+  color: #4caf50;
 }
 .login-dialog-message-warning,
 .login-dialog-message.login-dialog-message-warning {
-  color: #ffb84a;
+  color: #c6ff00;
 }
-.login-dialog-message-error { color: #ff1a1a; }
+.login-dialog-message-error { color: #ff3b3b; }
 
 /* Buttons on the lock screen */
 .unlock-dialog .button,
@@ -376,8 +376,8 @@
 .login-dialog-button.cancel-button,
 .login-dialog-button.switch-user-button {
   border-radius: 99px;
-  background-color: #2a0c0e;
-  color: #f5f5f5;
+  background-color: #0f2a12;
+  color: #b6ffb6;
   box-shadow: none;
   transition-duration: 120ms;
 }
@@ -385,24 +385,24 @@
 .unlock-dialog .icon-button:hover,
 .login-dialog-button.cancel-button:hover,
 .login-dialog-button.switch-user-button:hover {
-  background-color: #4a0f12;
+  background-color: #14451a;
 }
 
 /* ── OSD (brightness, volume, keyboard light) and sliders ──────────── */
 /* Card shape comes from the Cards block at the top. */
 .osd-window {
-  color: #f5f5f5;
+  color: #b6ffb6;
   padding: 14px 18px;
   spacing: 12px;
 }
 .osd-window StIcon,
-.osd-window .osd-monitor-label { color: #ec0b12; }
+.osd-window .osd-monitor-label { color: #00ff41; }
 .osd-window .number-label,
 .osd-window StLabel {
   font-family: "Space Mono", sans-serif;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #f5f5f5;
+  color: #b6ffb6;
 }
 
 /* OSD bar and quick settings sliders: round ends, accent fill, dark track. */
@@ -411,9 +411,9 @@
 .osd-window .level {
   -barlevel-height: 4px;
   -barlevel-border-radius: 99px;
-  -barlevel-background-color: #4a0f12;
-  -barlevel-active-background-color: #ec0b12;
-  -barlevel-overdrive-color: #ffb84a;
+  -barlevel-background-color: #14451a;
+  -barlevel-active-background-color: #00ff41;
+  -barlevel-overdrive-color: #c6ff00;
   -barlevel-overdrive-separator-width: 2px;
   box-shadow: none;
 }
@@ -421,45 +421,45 @@
 .quick-slider .slider {
   -slider-handle-radius: 7px;
   -slider-handle-border-width: 2px;
-  -slider-handle-border-color: #ec0b12;
-  color: #0a0303;
+  -slider-handle-border-color: #00ff41;
+  color: #050a05;
 }
 .slider:hover,
-.slider:focus { -slider-handle-border-color: #f5f5f5; }
+.slider:focus { -slider-handle-border-color: #b6ffb6; }
 
 /* ── Quick settings ────────────────────────────────────────────────── */
 /* Pill toggles (shape from base.css, so split toggles keep their halves).
  * On = deeper fill, light text, accent icon. */
 .quick-toggle,
 .quick-toggle-has-menu .quick-toggle-menu-button {
-  background-color: #180708;
-  color: #d4d4d4;
+  background-color: #0a1a0b;
+  color: #8fdc8f;
   border: none;
   box-shadow: none;
 }
 .quick-toggle:hover,
-.quick-toggle-has-menu .quick-toggle-menu-button:hover { background-color: #2a0c0e; }
+.quick-toggle-has-menu .quick-toggle-menu-button:hover { background-color: #0f2a12; }
 .quick-toggle:checked,
 .quick-toggle:checked:hover,
 .quick-toggle:checked:focus,
 .quick-toggle-has-menu .quick-toggle-menu-button:checked,
 .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
-  background-color: #4a0f12 !important;
-  color: #f5f5f5 !important;
+  background-color: #14451a !important;
+  color: #b6ffb6 !important;
 }
-.quick-toggle:checked .quick-toggle-icon { color: #ec0b12; }
-.quick-toggle-has-menu .quick-toggle-separator { background-color: #2a0c0e; }
-.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: #af232a; }
+.quick-toggle:checked .quick-toggle-icon { color: #00ff41; }
+.quick-toggle-has-menu .quick-toggle-separator { background-color: #0f2a12; }
+.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: #1f5c25; }
 
 /* Expanded toggle menu: an inner card, round header icon. */
 .quick-toggle-menu {
-  background-color: #120506 !important;
+  background-color: #071007 !important;
   border-radius: 18px !important;
 }
 .quick-toggle-menu .header .icon {
   border-radius: 99px !important;
-  background-color: #ec0b12;
-  color: #0a0303;
+  background-color: #00ff41;
+  color: #050a05;
 }
 .quick-settings-system-item .icon-button,
 .quick-settings .icon-button { border-radius: 99px !important; }
@@ -468,7 +468,7 @@
 .power-item .quick-toggle-subtitle {
   font-family: "Space Mono", monospace;
   font-size: 10px;
-  color: #a0a0a0;
+  color: #4caf50;
 }
 
 /* ── App grid, overview and search (the app menu) ──────────────────── */
@@ -479,31 +479,31 @@
 .app-folder-dialog .overview-tile,
 .app-folder-dialog .grid-search-result {
   border-radius: 18px;
-  color: #d4d4d4;
+  color: #8fdc8f;
   transition-duration: 120ms;
 }
 .overview-tile:hover,
 .grid-search-result:hover {
-  background-color: #2a0c0e;
-  color: #f5f5f5;
+  background-color: #0f2a12;
+  color: #b6ffb6;
 }
 .overview-tile:active,
 .grid-search-result:active {
-  background-color: #4a0f12;
+  background-color: #14451a;
 }
 .overview-tile:focus,
 .overview-tile:selected,
 .overview-tile:highlighted,
 .grid-search-result:focus,
 .grid-search-result:selected {
-  background-color: #4a0f12 !important;
-  color: #f5f5f5;
-  box-shadow: inset 0 0 0 1px #ec0b12 !important;
+  background-color: #14451a !important;
+  color: #b6ffb6;
+  box-shadow: inset 0 0 0 1px #00ff41 !important;
 }
 .overview-tile:drop,
 .app-folder:drop {
-  background-color: #4a0f12;
-  box-shadow: inset 0 0 0 1px #ec0b12;
+  background-color: #14451a;
+  box-shadow: inset 0 0 0 1px #00ff41;
 }
 
 .overview-tile .overview-icon.overview-icon-with-label StLabel,
@@ -519,39 +519,39 @@
   width: 10px;
   height: 2px;
   border-radius: 99px;
-  background-color: #ec0b12;
+  background-color: #00ff41;
 }
 
 /* Folder icon in the grid: a card with a hairline. */
 .app-folder {
   border-radius: 18px;
-  background-color: #180708;
-  border: 1px solid #2a0c0e;
+  background-color: #0a1a0b;
+  border: 1px solid #0f2a12;
   border-image: none;
-  color: #d4d4d4;
+  color: #8fdc8f;
 }
-.app-folder:hover { background-color: #2a0c0e; }
+.app-folder:hover { background-color: #0f2a12; }
 .app-folder:focus,
 .app-folder:selected {
-  background-color: #4a0f12 !important;
-  box-shadow: inset 0 0 0 1px #ec0b12 !important;
+  background-color: #14451a !important;
+  box-shadow: inset 0 0 0 1px #00ff41 !important;
 }
 
 /* Open folder: a popup card with a mono title. */
 .app-folder-dialog {
   border-radius: 18px;
-  background-color: #120506;
-  border: 1px solid #2a0c0e;
+  background-color: #071007;
+  border: 1px solid #0f2a12;
   border-image: none;
   box-shadow: none;
-  color: #f5f5f5;
+  color: #b6ffb6;
 }
 .app-folder-dialog .folder-name-container .folder-name-label,
 .app-folder-dialog .folder-name-container .folder-name-entry {
   font-family: "Space Mono", sans-serif;
   font-weight: 700;
   letter-spacing: 3px;
-  color: #f5f5f5;
+  color: #b6ffb6;
 }
 .app-folder-dialog .folder-name-container .folder-name-entry,
 .app-folder-dialog .icon-button,
@@ -562,73 +562,73 @@
   width: 18px;
   height: 3px;
   border-radius: 99px;
-  background-color: #ec0b12;
+  background-color: #00ff41;
 }
 .page-navigation-arrow {
-  background-color: #180708;
-  color: #d4d4d4;
+  background-color: #0a1a0b;
+  color: #8fdc8f;
 }
-.page-navigation-arrow:hover { background-color: #2a0c0e; color: #f5f5f5; }
+.page-navigation-arrow:hover { background-color: #0f2a12; color: #b6ffb6; }
 
 /* Search entry: pill with a hairline, accent edge when focused. */
 .search-entry {
   border-radius: 99px;
-  background-color: #180708;
-  color: #f5f5f5;
-  border: 1px solid #2a0c0e;
+  background-color: #0a1a0b;
+  color: #b6ffb6;
+  border: 1px solid #0f2a12;
   box-shadow: none;
-  caret-color: #ec0b12;
-  selection-background-color: #4a0f12;
-  selected-color: #f5f5f5;
+  caret-color: #00ff41;
+  selection-background-color: #14451a;
+  selected-color: #b6ffb6;
   font-family: "Space Mono", monospace;
 }
-.search-entry:hover { background-color: #2a0c0e; }
+.search-entry:hover { background-color: #0f2a12; }
 .search-entry:focus {
-  border-color: #ec0b12;
+  border-color: #00ff41;
   box-shadow: none;
 }
-.search-entry StIcon { color: #a0a0a0; }
-.search-entry StLabel.hint-text { color: #8e8e8e; }
+.search-entry StIcon { color: #4caf50; }
+.search-entry StLabel.hint-text { color: #2e7d32; }
 
 /* Search results: a card of 12px rows, mono status text. */
 .search-section-content {
   border-radius: 18px;
-  background-color: #120506;
-  border: 1px solid #2a0c0e;
+  background-color: #071007;
+  border: 1px solid #0f2a12;
   border-image: none;
 }
 .list-search-result,
-.search-provider-icon { border-radius: 12px; color: #d4d4d4; }
+.search-provider-icon { border-radius: 12px; color: #8fdc8f; }
 .list-search-result:hover,
-.search-provider-icon:hover { background-color: #2a0c0e; }
+.search-provider-icon:hover { background-color: #0f2a12; }
 .list-search-result:focus,
 .list-search-result:selected,
 .search-provider-icon:focus,
 .search-provider-icon:selected {
-  background-color: #4a0f12 !important;
-  box-shadow: inset 0 0 0 1px #ec0b12 !important;
-  color: #f5f5f5;
+  background-color: #14451a !important;
+  box-shadow: inset 0 0 0 1px #00ff41 !important;
+  color: #b6ffb6;
 }
-.list-search-result .list-search-result-title { color: #f5f5f5; }
-.list-search-result .list-search-result-description { color: #a0a0a0; }
+.list-search-result .list-search-result-title { color: #b6ffb6; }
+.list-search-result .list-search-result-description { color: #4caf50; }
 .search-statustext {
   font-family: "Space Mono", monospace;
-  color: #8e8e8e;
+  color: #2e7d32;
 }
 
 /* Workspace previews and window labels in the overview. */
 .workspace-thumbnail-indicator {
-  border: 2px solid #ec0b12;
+  border: 2px solid #00ff41;
   border-radius: 12px;
 }
 .window-caption,
 .dash-label {
   border-radius: 99px !important;
-  background-color: #120506;
-  color: #f5f5f5;
+  background-color: #071007;
+  color: #b6ffb6;
   font-family: "Space Mono", monospace;
   font-size: 11px;
-  border: 1px solid #2a0c0e;
+  border: 1px solid #0f2a12;
 }
 
 /* Dock tiles and the Show Apps button: rounded, accent underline when open. */
@@ -640,9 +640,9 @@
 }
 #dash .dash-item-container .show-apps:checked .overview-icon,
 #dashtodockContainer .dash-item-container .show-apps:checked .overview-icon {
-  background-color: #4a0f12;
-  box-shadow: inset 0 -2px 0 #ec0b12;
+  background-color: #14451a;
+  box-shadow: inset 0 -2px 0 #00ff41;
 }
 
 /* Unread dot in the accent. */
-#panel .panel-button.clock-display .messages-indicator { color: #ec0b12; }
+#panel .panel-button.clock-display .messages-indicator { color: #00ff41; }
