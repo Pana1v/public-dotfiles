@@ -127,46 +127,14 @@ fi
 for w in "$F"/wallpaper/*; do link_file "$w" "$HOME/.local/share/backgrounds/$(basename "$w")"; done
 
 # ── Avatar and lock screen ─────────────────────────────────────────────────
-# The X avatar (tools/grid.py avatar) and a looping grid video for the
-# live-lockscreen extension, rendered from the same grid as the wallpaper.
+# Avatar, lock video and black hole follow the palette: switch-theme.sh draws them.
 # GDM, Plymouth and the boot entries are root's job: sudo system-rice.sh.
-# Avatar is drawn in the Ares palette; recolour it for this machine's.
-AV_TMP="$(mktemp -d)"
-mkdir "$AV_TMP/src" && cp "$F/avatar/ares-x.png" "$AV_TMP/src/"
-run python3 -I "$MOD/tools/recolor-assets.py" "$MOD/themes/ares.palette" "$PALETTE" "$AV_TMP/src" "$AV_TMP/out"
-run cp "$AV_TMP/out/ares-x.png" "$HOME/.face"
-rm -rf "$AV_TMP"
 # Backdrop is per machine: RICE_BACKDROP in local.env, "grid" (default, the
 # moving Tron grid) or "ember" (the black hole, tools/blackhole.py). It picks
 # the live wallpaper extension, the lock-screen default, and, through
 # system-rice.sh, the GRUB and GDM backgrounds.
 BACKDROP="$(conf_get RICE_BACKDROP || true)"
 BACKDROP="${BACKDROP:-grid}"
-# Lock-screen video, one per palette and style, rendered once each. Style is
-# per machine: RICE_LOCKSCREEN in local.env, "grid", "rain" or "ember"
-# (default: the backdrop). All renderers read ~/.config/rice/palette.
-LOCK_STYLE="$(sed -n "s/^[[:space:]]*RICE_LOCKSCREEN[[:space:]]*=[[:space:]]*[\"']\?\([a-z]*\).*/\1/p" "$LOCAL_ENV" 2>/dev/null | tail -1)"
-LOCK_STYLE="${LOCK_STYLE:-$BACKDROP}"
-LOCK_VIDEO="$HOME/Videos/lockscreen/$THEME-$LOCK_STYLE-loop.mp4"
-if [ ! -f "$LOCK_VIDEO" ] && command -v ffmpeg >/dev/null && [ "$DRY_RUN" != 1 ]; then
-    frames="$(mktemp -d)"
-    case "$LOCK_STYLE" in
-        rain)  python3 -I "$MOD/tools/rain.py" frames "$frames" 1920 1200 240; FPS=24 ;;
-        ember) python3 -I "$MOD/tools/blackhole.py" frames "$frames" 1920 1200 240; FPS=24 ;;
-        *)    python3 "$MOD/tools/grid.py" frames "$frames" 1920 1200 60; FPS=30 ;;
-    esac
-    mkdir -p "$(dirname "$LOCK_VIDEO")"
-    ffmpeg -y -loglevel error -framerate "$FPS" -i "$frames/f%03d.png" -c:v libx264 \
-        -pix_fmt yuv420p -crf 16 -preset slow -tune animation "$LOCK_VIDEO"
-    rm -rf "$frames"
-    log "render  $LOCK_VIDEO"
-fi
-LL=org.gnome.shell.extensions.live-lockscreen
-LL_SCHEMAS="$HOME/.local/share/gnome-shell/extensions/live-lockscreen@nick-redwill/schemas"
-if [ -d "$LL_SCHEMAS" ]; then
-    run gsettings --schemadir "$LL_SCHEMAS" set $LL background-video-path "$LOCK_VIDEO"
-    run gsettings --schemadir "$LL_SCHEMAS" set $LL playlist-fade-enabled false
-fi
 run gsettings set org.gnome.login-screen logo ''
 
 # Live wallpaper: grid-live or blackhole-live, never both. The gnome-extensions

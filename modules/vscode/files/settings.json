@@ -2,6 +2,7 @@
     "github.copilot.nextEditSuggestions.enabled": true,
     "git.autofetch": true,
     "git.enableSmartCommit": true,
+    "workbench.colorTheme": "Rice",
     "editor.fontFamily": "'JetBrains Mono', 'Symbols Nerd Font Mono', monospace",
     "editor.fontLigatures": true,
     "terminal.integrated.fontFamily": "'JetBrains Mono', 'Symbols Nerd Font Mono'",

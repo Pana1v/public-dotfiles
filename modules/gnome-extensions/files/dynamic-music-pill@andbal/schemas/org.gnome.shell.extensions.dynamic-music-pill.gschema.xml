@@ -363,7 +363,7 @@
       <range min="0" max="20"/>
     </key>
     <key name="target-container" type="i">
-      <default>0</default>
+      <default>3</default>
       <range min="0" max="3"/>
     </key>
     <key name="dock-monitors" type="i">

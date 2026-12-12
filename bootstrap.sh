@@ -6,6 +6,7 @@
 #                                  no pickers: that preset's modules, that palette
 #   ./bootstrap.sh --only conky,tmux
 #   ./bootstrap.sh --all
+#   ./bootstrap.sh --all --review  module picker with everything ticked
 #   ./bootstrap.sh --list          modules, presets and themes
 #   ./bootstrap.sh --setup         ask preset, theme and lock screen again
 #   ./bootstrap.sh --lockscreen rain   lock-screen video: grid or rain
@@ -53,7 +54,7 @@ all_modules() {
 list_modules() {
     local m
     for m in $(all_modules); do
-        printf '%-18s %s\n' "$m" "$(module_field "$m" DESC)"
+        printf '%-18s %-12s %s\n' "$m" "$("$DOTFILES/lib/module-changes.sh" --tag "$m")" "$(module_field "$m" DESC)"
     done
 }
 
@@ -149,21 +150,43 @@ resolve() {
     ORDER+=("$m")
 }
 
-# Module checklist. The preset's modules start ticked.
+# Module checklist: $1 (space list) starts ticked. The second column and the
+# preview say what changed in each module since it was last applied here.
 pick_with_fzf() {
     local i=0 m bind="" header='TAB select, ENTER apply'
     ensure_fzf
-    if [ -n "$CHOSEN_PRESET" ]; then
+    if [ -n "$1" ]; then
         for m in $(all_modules); do
             i=$((i + 1))
-            [[ " $(preset_field "$CHOSEN_PRESET" MODULES) " == *" $m "* ]] && bind+="pos($i)+select+"
+            [[ " $1 " == *" $m "* ]] && bind+="pos($i)+select+"
         done
-        header="preset $CHOSEN_PRESET ticked. TAB toggle, ENTER apply"
+        header="${2:-these} ticked. TAB toggle, ENTER apply, ESC cancel"
     fi
-    list_modules | fzf --multi --reverse --height=60% \
-        --prompt='modules> ' --header="$header" \
+    list_modules | fzf --multi --reverse --height=90% \
+        --prompt='modules> ' --header="$header"$'\n''new = never applied here, changed(N) = files changed since last apply' \
+        --preview "'$DOTFILES/lib/module-changes.sh' {1}" --preview-window=right,60%,wrap \
         ${bind:+--bind "load:${bind}first"} |
         awk '{print $1}'
+}
+
+# After the run: one row per module with what it did, its log in the preview.
+# Log lines from lib/common.sh start with a verb; "ok" means already in place.
+show_results() {
+    local m log did ok warns
+    [ -t 0 ] && [ -t 1 ] && command -v fzf >/dev/null || return 0
+    for m in "${ORDER[@]}"; do
+        log="$LOGS/$m.log"
+        did="$(grep -cE '^    (link|backup|copy|install|update|render|set|hook|done|\[dry\]) ' "$log" 2>/dev/null)"
+        ok="$(grep -cE '^    ok ' "$log" 2>/dev/null)"
+        warns="$(grep -c '! ' "$log" 2>/dev/null)"
+        printf '%-18s %-8s %3s changed %3s already ok %3s warnings\n' \
+            "$m" "${STATUS[$m]:-not run}" "${did:-0}" "${ok:-0}" "${warns:-0}"
+    done | fzf --reverse --height=90% --no-sort --prompt='results> ' \
+        --header='What each module did. Preview: changes first, then the full log. ESC closes' \
+        --preview "f='$LOGS/{1}.log'; [ -f \"\$f\" ] || { echo 'no log: module did not run'; exit; }
+            printf '\033[1mchanged\033[0m\n'; grep -E '^    (link|backup|copy|install|update|render|set|hook|done|\[dry\]) ' \"\$f\" | sed 's/^    /  /'
+            printf '\n\033[1mfull log\033[0m\n'; cat \"\$f\"" \
+        --preview-window=right,65%,wrap > /dev/null || true
 }
 
 # Tick the packages to install. Nothing is preselected. The ticked "kind item"
@@ -270,9 +293,9 @@ run_modules() {
             t0[$m]="$SECONDS"
             if [ "$MAX_JOBS" = 1 ]; then
                 printf '\n\033[1m==> %s\033[0m\n' "$m"
-                bash "$DOTFILES/modules/$m/apply.sh" < /dev/null &
+                bash "$DOTFILES/modules/$m/apply.sh" < /dev/null > >(tee "$LOGS/$m.log") 2>&1 &
             else
-                bash "$DOTFILES/modules/$m/apply.sh" < /dev/null > "$WORK/$m.log" 2>&1 &
+                bash "$DOTFILES/modules/$m/apply.sh" < /dev/null > "$LOGS/$m.log" 2>&1 &
             fi
             pid_mod[$!]="$m"
         done
@@ -294,6 +317,7 @@ run_modules() {
         for lock in $(module_field "$m" LOCKS); do unset "held[$lock]"; done
         if [ "$rc" = 0 ]; then
             STATUS[$m]=ok
+            [ "$DRY_RUN" = 1 ] || "$DOTFILES/lib/module-changes.sh" --mark "$m"
         else
             STATUS[$m]=FAILED
             failed=1
@@ -302,7 +326,7 @@ run_modules() {
 
         if [ "$MAX_JOBS" -gt 1 ]; then
             printf '\n\033[1m==> %s\033[0m  %s, %ss\n' "$m" "${STATUS[$m]}" "$((SECONDS - t0[$m]))"
-            cat "$WORK/$m.log"
+            cat "$LOGS/$m.log"
         fi
     done
     [ "$failed" = 0 ]
@@ -328,6 +352,7 @@ PRESET_ARG=""
 THEME_ARG=""
 LOCK_ARG=""
 SETUP=0
+REVIEW=0
 ALL_PACKAGES=0
 KEEP_GOING=0
 MAX_JOBS=8
@@ -340,6 +365,7 @@ while [ $# -gt 0 ]; do
         --theme)        THEME_ARG="$2"; shift ;;
         --lockscreen)   LOCK_ARG="$2"; shift ;;
         --setup)        SETUP=1 ;;
+        --review)       REVIEW=1 ;;
         --all)          mapfile -t SELECTED < <(all_modules) ;;
         --only)         IFS=, read -ra SELECTED <<< "$2"; shift ;;
         --dry-run)      DRY_RUN=1 ;;
@@ -383,8 +409,12 @@ if [ "${#SELECTED[@]}" -eq 0 ]; then
     if [ "$PRESET_FROM_FLAG" = 1 ] || { [ -n "$CHOSEN_PRESET" ] && [ ! -t 0 ]; }; then
         read -ra SELECTED <<< "$(preset_field "$CHOSEN_PRESET" MODULES)"
     else
-        mapfile -t SELECTED < <(pick_with_fzf)
+        TICK=""
+        [ -n "$CHOSEN_PRESET" ] && TICK="$(preset_field "$CHOSEN_PRESET" MODULES)"
+        mapfile -t SELECTED < <(pick_with_fzf "$TICK" "preset $CHOSEN_PRESET")
     fi
+elif [ "$REVIEW" = 1 ] && [ -t 0 ]; then
+    mapfile -t SELECTED < <(pick_with_fzf "${SELECTED[*]}" "all modules")
 fi
 [ "${#SELECTED[@]}" -eq 0 ] && { echo "nothing selected"; exit 0; }
 
@@ -417,6 +447,10 @@ echo "modules: ${ORDER[*]}"
 report_distro
 
 WORK="$(mktemp -d)"
+# Module logs outlive the run, for the results view and the picker's preview.
+LOGS="$HOME/.cache/dotfiles/last-apply"
+mkdir -p "$LOGS"
+for m in "${ORDER[@]}"; do rm -f "$LOGS/$m.log"; done
 SUDO_KEEPALIVE=""
 cleanup() {
     [ -n "$SUDO_KEEPALIVE" ] && kill "$SUDO_KEEPALIVE" 2>/dev/null
@@ -448,7 +482,7 @@ done
 # apt-repos first: the package step needs its sources and apt-get update.
 if [ "${#REST[@]}" -lt "${#ORDER[@]}" ]; then
     MAX_JOBS_SAVED="$MAX_JOBS"; MAX_JOBS=1
-    run_modules apt-repos || { summary; exit 1; }
+    run_modules apt-repos || { summary; show_results; exit 1; }
     MAX_JOBS="$MAX_JOBS_SAVED"
 fi
 
@@ -469,4 +503,5 @@ rc=0
 [ "${#REST[@]}" -eq 0 ] || run_modules "${REST[@]}" || rc=1
 wait_packages || rc=1
 summary
+show_results
 exit "$rc"

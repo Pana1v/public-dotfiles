@@ -5,7 +5,6 @@ volumeBoosr@octane-laurel
 boostvolume@shaquib.dev
 dynamic-music-pill@andbal
 clip-deck@pan.local
-spotify-deck@pan.local
 sysmon-flair@pan.local
 sp-tray@sp-tray.esenliyim.github.com
 live-lockscreen@nick-redwill

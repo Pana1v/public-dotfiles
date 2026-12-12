@@ -9,6 +9,7 @@
 // (or at the bottom of the login dialog group on GDM), 24 fps, paused while a
 // maximised or fullscreen window hides the desktop.
 import Cogl from 'gi://Cogl';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
@@ -89,11 +90,14 @@ class EmberEffect extends Shell.GLSLEffect {
     }
 });
 
-// Accent from the rice palette as 0..1 floats.
-function readAccent() {
+// Accent from the rice palette as 0..1 floats. GDM has no user palette, so it
+// reads the copy system-rice.sh puts beside the extension.
+function readAccent(dir) {
     let accent = '#ec0b12';
     try {
-        const path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
+        let path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
+        if (!GLib.file_test(path, GLib.FileTest.EXISTS))
+            path = GLib.build_filenamev([dir, 'palette']);
         const [, bytes] = GLib.file_get_contents(path);
         for (const line of new TextDecoder().decode(bytes).split('\n')) {
             const [key, val] = line.trim().split(/\s+/);
@@ -101,7 +105,7 @@ function readAccent() {
                 accent = val;
         }
     } catch {
-        // no palette (GDM has no home): keep the Ares accent
+        // no palette: keep the Ares accent
     }
     return [1, 3, 5].map(i => parseInt(accent.slice(i, i + 2), 16) / 255);
 }
@@ -112,8 +116,21 @@ export default class BlackholeLiveExtension extends Extension {
         this._group = this._greeter
             ? Main.screenShield._lockDialogGroup
             : Main.layoutManager._backgroundGroup;
-        this._accent = readAccent();
-        this._image = GLib.build_filenamev([this.path, 'ember.png']);
+        // switch-theme.sh renders this per palette; the bundled one is the fallback.
+        const rendered = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'ember.png']);
+        const load = () => {
+            this._accent = readAccent(this.path);
+            this._image = GLib.file_test(rendered, GLib.FileTest.EXISTS)
+                ? rendered : GLib.build_filenamev([this.path, 'ember.png']);
+        };
+        load();
+        this._monitor = Gio.File.new_for_path(rendered).monitor_file(Gio.FileMonitorFlags.NONE, null);
+        this._monitor.connect('changed', (_m, _f, _o, event) => {
+            if (event === Gio.FileMonitorEvent.CHANGES_DONE_HINT) {
+                load();
+                this._build();
+            }
+        });
         this._holes = [];
         this._start = GLib.get_monotonic_time();
         this._frame = 0;
@@ -144,6 +161,8 @@ export default class BlackholeLiveExtension extends Extension {
             if (id)
                 GLib.source_remove(id);
         this._tickId = this._checkId = 0;
+        this._monitor.cancel();
+        this._monitor = null;
         Main.layoutManager.disconnect(this._monitorsId);
         if (this._childId)
             this._group.disconnect(this._childId);
