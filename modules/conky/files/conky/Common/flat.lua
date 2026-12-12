@@ -18,22 +18,22 @@ local M = {}
 -- dot-matrix type, red for everything that is lit. These are palette hexes,
 -- so switch-theme.sh recolours them with the rest of the rice.
 M.theme = {
-    bg     = "#0a0506",
-    card   = "#120809",
-    bar_bg = "#4a161b",   -- unlit dots
-    grid   = "#1a0b0d",   -- dot-matrix background grid
-    text   = "#ffe9eb",
-    red    = "#ff3b1f",
-    green  = "#ffe9eb",   -- "good" is plain fg, colour is kept for state
-    yellow = "#ffc14d",
+    bg     = "#050a05",
+    card   = "#071007",
+    bar_bg = "#14451a",   -- unlit dots
+    grid   = "#0a1a0b",   -- dot-matrix background grid
+    text   = "#b6ffb6",
+    red    = "#ff3b3b",
+    green  = "#b6ffb6",   -- "good" is plain fg, colour is kept for state
+    yellow = "#c6ff00",
     -- Secondary tones stay light: over a red wallpaper through a red tint,
     -- mid pinks vanish. Hierarchy comes from size and weight instead.
     dim    = "#fff4f5",   -- secondary text, near white
-    faint  = "#ffa3b0",   -- tertiary text (palette purple2, a light pink)
+    faint  = "#66ff99",   -- tertiary text (palette purple2, a light pink)
 }
 -- Highlight colour for chrome (section icons, dividers, glow). switch-theme.sh
 -- rewrites this line from the palette's @conky_accent (green for most palettes).
-M.theme.accent = "#ff1f3d"
+M.theme.accent = "#00e639"
 
 -- "personal" (default) or "professional". Set PROFILE=professional in
 -- ~/.config/dotfiles/local.env (or CONKY_PROFILE in the environment); it is read

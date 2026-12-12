@@ -7,6 +7,7 @@
 // replaces its pixels. It ticks at 30 fps and stops while a maximised or
 // fullscreen window hides the desktop, so it costs nothing under normal work.
 import Cogl from 'gi://Cogl';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
@@ -87,10 +88,13 @@ class GridEffect extends Shell.GLSLEffect {
 });
 
 // accent/bg/fg from the rice palette, as 0..1 floats.
-function readPalette() {
+function readPalette(dir) {
     const cols = {accent: '#ff1f3d', bg: '#0a0506', fg: '#ffe9eb'};
     try {
-        const path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
+        let path = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
+        // GDM has no user palette: system-rice.sh puts one beside the extension.
+        if (!GLib.file_test(path, GLib.FileTest.EXISTS))
+            path = GLib.build_filenamev([dir, 'palette']);
         const [, bytes] = GLib.file_get_contents(path);
         for (const line of new TextDecoder().decode(bytes).split('\n')) {
             const [key, val] = line.trim().split(/\s+/);
@@ -111,7 +115,15 @@ export default class GridLiveExtension extends Extension {
         this._group = this._greeter
             ? Main.screenShield._lockDialogGroup
             : Main.layoutManager._backgroundGroup;
-        this._colours = readPalette();
+        this._colours = readPalette(this.path);
+        const palette = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'palette']);
+        this._monitor = Gio.File.new_for_path(palette).monitor_file(Gio.FileMonitorFlags.NONE, null);
+        this._monitor.connect('changed', (_m, _f, _o, event) => {
+            if (event === Gio.FileMonitorEvent.CHANGES_DONE_HINT) {
+                this._colours = readPalette(this.path);
+                this._build();
+            }
+        });
         this._grids = [];
         this._start = GLib.get_monotonic_time();
 
@@ -141,6 +153,8 @@ export default class GridLiveExtension extends Extension {
             if (id)
                 GLib.source_remove(id);
         this._tickId = this._checkId = 0;
+        this._monitor.cancel();
+        this._monitor = null;
         Main.layoutManager.disconnect(this._monitorsId);
         if (this._childId)
             this._group.disconnect(this._childId);

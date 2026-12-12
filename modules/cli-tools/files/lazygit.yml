@@ -11,14 +11,14 @@ gui:
       - blue
       - bold
     inactiveBorderColor:
-      - "#5e1f25"
+      - "#1f5c25"
     searchingActiveBorderColor:
       - yellow
       - bold
     optionsTextColor:
       - cyan
     selectedLineBgColor:
-      - "#4a161b"
+      - "#14451a"
     inactiveViewSelectedLineBgColor:
       - bold
     cherryPickedCommitFgColor:

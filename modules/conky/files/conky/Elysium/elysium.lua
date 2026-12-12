@@ -11,15 +11,15 @@ local BASE = os.getenv("HOME") .. "/.config/conky/Elysium/modules/"
 
 -- ---- Theme (flat greyscale; color = state only) ----------
 local theme = {
-    bg     = "#0a0506",  -- flat panel fill
-    bar_bg = "#2a1013",  -- tracks, hairlines, empty graph area
-    text   = "#ffe9eb",  -- primary text, values, bar fills, hands
-    dim    = "#b86a72",  -- labels, headers, units
-    faint  = "#8a3a44",  -- tertiary: other-month days, ticks
-    red    = "#ff3b1f",  -- bad state
-    green  = "#52e5ff",  -- highlight: bar fills, today, live states
-    blue   = "#ffe9eb",  -- same as text so legacy blue usages go greyscale
-    orange = "#ffc14d",  -- warn state (yellow despite key name)
+    bg     = "#050a05",  -- flat panel fill
+    bar_bg = "#0f2a12",  -- tracks, hairlines, empty graph area
+    text   = "#b6ffb6",  -- primary text, values, bar fills, hands
+    dim    = "#4caf50",  -- labels, headers, units
+    faint  = "#2e7d32",  -- tertiary: other-month days, ticks
+    red    = "#ff3b3b",  -- bad state
+    green  = "#00e639",  -- highlight: bar fills, today, live states
+    blue   = "#b6ffb6",  -- same as text so legacy blue usages go greyscale
+    orange = "#c6ff00",  -- warn state (yellow despite key name)
 }
 -- CALD module calls theme.get_color("name") as a function
 theme.get_color = function(name) return theme[name] end

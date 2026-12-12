@@ -163,12 +163,60 @@ if [ -d "$PILL_SCHEMAS" ]; then
     pill border-radius 0
     pill popup-follow-radius true
     pill show-pill-border false
+    pill target-container 3
+    pill position-mode 3
+    pill panel-pill-height 28
 fi
 
+# ---- Rendered art: drawn from the palette copied above -------------------
+BACKDROP="$(conf_get RICE_BACKDROP || true)"
 WP="$(setting wallpaper)"
-# The black hole backdrop (RICE_BACKDROP=ember) brings its own still, the
-# frame blackhole-live animates.
-[ "$(conf_get RICE_BACKDROP || true)" = ember ] && WP=image:ares-ember.jpg
+# The black hole (RICE_BACKDROP=ember): "base" is what blackhole-live animates,
+# "still" the wallpaper behind it. Rendered once per palette, then cached.
+if [ "$BACKDROP" = ember ]; then
+    BH="$MOD/tools/blackhole.py"
+    BASE="$HOME/.cache/dotfiles/ember-$TARGET.png"
+    STILL="$HOME/.local/share/backgrounds/rice-ember-$TARGET.png"
+    mkdir -p "$(dirname "$BASE")" "$(dirname "$STILL")"
+    for out in "base $BASE" "still $STILL"; do
+        read -r kind png <<<"$out"
+        if [ ! -f "$png" ] || [ "$BH" -nt "$png" ] || [ "$MOD/themes/$TARGET.palette" -nt "$png" ]; then
+            python3 -I "$BH" "$kind" "$png"
+        fi
+    done
+    cp "$BASE" "$HOME/.config/rice/ember.png"   # blackhole-live watches this
+    WP="image:$(basename "$STILL")"
+fi
+
+# Avatar is drawn in the Ares palette; recolour it for this one.
+AV_TMP="$(mktemp -d)"
+mkdir "$AV_TMP/src" && cp "$MOD/files/avatar/ares-x.png" "$AV_TMP/src/"
+python3 -I "$MOD/tools/recolor-assets.py" "$MOD/themes/ares.palette" "$MOD/themes/$TARGET.palette" "$AV_TMP/src" "$AV_TMP/out"
+cp "$AV_TMP/out/ares-x.png" "$HOME/.face"
+rm -rf "$AV_TMP"
+
+# Lock-screen video, one per palette and style, rendered once each. Style is
+# per machine: RICE_LOCKSCREEN, "grid", "rain" or "ember" (default: the backdrop).
+LOCK_STYLE="$(conf_get RICE_LOCKSCREEN || true)"
+LOCK_STYLE="${LOCK_STYLE:-${BACKDROP:-grid}}"
+LOCK_VIDEO="$HOME/Videos/lockscreen/$TARGET-$LOCK_STYLE-loop.mp4"
+if [ ! -f "$LOCK_VIDEO" ] && command -v ffmpeg >/dev/null; then
+    frames="$(mktemp -d)"
+    case "$LOCK_STYLE" in
+        rain)  python3 -I "$MOD/tools/rain.py" frames "$frames" 1920 1200 240; FPS=24 ;;
+        ember) python3 -I "$MOD/tools/blackhole.py" frames "$frames" 1920 1200 240; FPS=24 ;;
+        *)     python3 "$MOD/tools/grid.py" frames "$frames" 1920 1200 60; FPS=30 ;;
+    esac
+    mkdir -p "$(dirname "$LOCK_VIDEO")"
+    ffmpeg -y -loglevel error -framerate "$FPS" -i "$frames/f%03d.png" -c:v libx264 \
+        -pix_fmt yuv420p -crf 16 -preset slow -tune animation "$LOCK_VIDEO"
+    rm -rf "$frames"
+fi
+LL_SCHEMAS="$HOME/.local/share/gnome-shell/extensions/live-lockscreen@nick-redwill/schemas"
+if [ -d "$LL_SCHEMAS" ]; then
+    gsettings --schemadir "$LL_SCHEMAS" set org.gnome.shell.extensions.live-lockscreen background-video-path "$LOCK_VIDEO"
+fi
+
 case "$WP" in
     image:*)
         uri="file://$HOME/.local/share/backgrounds/${WP#image:}"

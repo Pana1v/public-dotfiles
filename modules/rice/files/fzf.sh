@@ -1,5 +1,5 @@
 # Tokyo Night colors for fzf; sourced from ~/.bashrc.
-export FZF_DEFAULT_OPTS="--color=bg+:#2a1013,bg:-1,spinner:#ff6b7d,hl:#ff4f8b,fg:#f2c4c8,header:#ff1f3d,info:#ffc14d,pointer:#ff6b7d,marker:#52e5ff,fg+:#ffe9eb,prompt:#ff1f3d,hl+:#ff4f8b,border:#2a1013 --border=rounded"
+export FZF_DEFAULT_OPTS="--color=bg+:#0f2a12,bg:-1,spinner:#7cff9e,hl:#39d353,fg:#8fdc8f,header:#00ff41,info:#c6ff00,pointer:#7cff9e,marker:#00e639,fg+:#b6ffb6,prompt:#00ff41,hl+:#39d353,border:#0f2a12 --border=rounded"
 
 # fd respects .gitignore and is much faster than find on ROS workspaces.
 export FZF_DEFAULT_COMMAND="fdfind --type f --hidden --exclude .git"

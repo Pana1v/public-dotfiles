@@ -4,30 +4,30 @@
 format = "$character"
 
 [directory]
-style = "fg:#050203 bg:#ff1f3d"
+style = "fg:#000000 bg:#00ff41"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:#2a1013"
-format = '[[ $symbol $branch ](fg:#ff1f3d bg:#2a1013)]($style)'
+style = "bg:#0f2a12"
+format = '[[ $symbol $branch ](fg:#00ff41 bg:#0f2a12)]($style)'
 
 [git_status]
-style = "bg:#2a1013"
-format = '[[($all_status$ahead_behind )](fg:#ff1f3d bg:#2a1013)]($style)'
+style = "bg:#0f2a12"
+format = '[[($all_status$ahead_behind )](fg:#00ff41 bg:#0f2a12)]($style)'
 
 [python]
 symbol = ""
-style = "bg:#120809"
-format = '[[ $symbol ($version) (\($virtualenv\)) ](fg:#f2c4c8 bg:#120809)]($style)'
+style = "bg:#071007"
+format = '[[ $symbol ($version) (\($virtualenv\)) ](fg:#8fdc8f bg:#071007)]($style)'
 
 [cmd_duration]
 min_time = 2000
-style = "bg:#120809"
-format = '[[  $duration ](fg:#ffc14d bg:#120809)]($style)'
+style = "bg:#071007"
+format = '[[  $duration ](fg:#c6ff00 bg:#071007)]($style)'
 
 [character]
-success_symbol = "[❯](bold #ff4f8b)"
-error_symbol = "[❯](bold #ff3b1f)"
+success_symbol = "[❯](bold #39d353)"
+error_symbol = "[❯](bold #ff3b3b)"

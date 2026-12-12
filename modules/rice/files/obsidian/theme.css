@@ -7,118 +7,118 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --color-base-00: #050203;
-  --color-base-05: #020101;
-  --color-base-10: #0a0506;
-  --color-base-20: #0a0506;
-  --color-base-25: #120809;
-  --color-base-30: #2a1013;
-  --color-base-35: #4a161b;
-  --color-base-40: #5e1f25;
-  --color-base-50: #8a3a44;
-  --color-base-60: #b86a72;
-  --color-base-70: #f2c4c8;
-  --color-base-100: #ffe9eb;
+  --color-base-00: #000000;
+  --color-base-05: #010301;
+  --color-base-10: #050a05;
+  --color-base-20: #050a05;
+  --color-base-25: #071007;
+  --color-base-30: #0f2a12;
+  --color-base-35: #14451a;
+  --color-base-40: #1f5c25;
+  --color-base-50: #2e7d32;
+  --color-base-60: #4caf50;
+  --color-base-70: #8fdc8f;
+  --color-base-100: #b6ffb6;
 
-  --background-primary: #050203;
-  --background-primary-alt: #0a0506;
-  --background-secondary: #0a0506;
-  --background-secondary-alt: #020101;
-  --background-modifier-border: #2a1013;
-  --background-modifier-border-hover: #4a161b;
-  --background-modifier-border-focus: #5e1f25;
-  --background-modifier-hover: #2a101399;
-  --background-modifier-active-hover: #4a161b99;
-  --background-modifier-form-field: #120809;
-  --background-modifier-error: #ff3b1f;
-  --background-modifier-success: #52e5ff;
-  --titlebar-background: #020101;
-  --titlebar-background-focused: #020101;
-  --tab-container-background: #020101;
-  --ribbon-background: #020101;
-  --ribbon-background-collapsed: #020101;
-  --modal-background: #120809;
-  --menu-background: #120809;
-  --dropdown-background: #1a0b0d;
-  --interactive-normal: #1a0b0d;
-  --interactive-hover: #2a1013;
-  --code-background: #120809;
-  --blockquote-background-color: #0a0506;
-  --table-header-background: #0a0506;
-  --table-header-background-hover: #120809;
+  --background-primary: #000000;
+  --background-primary-alt: #050a05;
+  --background-secondary: #050a05;
+  --background-secondary-alt: #010301;
+  --background-modifier-border: #0f2a12;
+  --background-modifier-border-hover: #14451a;
+  --background-modifier-border-focus: #1f5c25;
+  --background-modifier-hover: #0f2a1299;
+  --background-modifier-active-hover: #14451a99;
+  --background-modifier-form-field: #071007;
+  --background-modifier-error: #ff3b3b;
+  --background-modifier-success: #00e639;
+  --titlebar-background: #010301;
+  --titlebar-background-focused: #010301;
+  --tab-container-background: #010301;
+  --ribbon-background: #010301;
+  --ribbon-background-collapsed: #010301;
+  --modal-background: #071007;
+  --menu-background: #071007;
+  --dropdown-background: #0a1a0b;
+  --interactive-normal: #0a1a0b;
+  --interactive-hover: #0f2a12;
+  --code-background: #071007;
+  --blockquote-background-color: #050a05;
+  --table-header-background: #050a05;
+  --table-header-background-hover: #071007;
 
   /* Text */
-  --text-normal: #ffe9eb;
-  --text-muted: #b86a72;
-  --text-faint: #8a3a44;
-  --text-on-accent: #050203;
-  --text-error: #ff3b1f;
-  --text-success: #52e5ff;
-  --text-warning: #ff7a29;
-  --text-highlight-bg: #ffc14d38;
-  --text-selection: #4a161bcc;
+  --text-normal: #b6ffb6;
+  --text-muted: #4caf50;
+  --text-faint: #2e7d32;
+  --text-on-accent: #000000;
+  --text-error: #ff3b3b;
+  --text-success: #00e639;
+  --text-warning: #76ff03;
+  --text-highlight-bg: #c6ff0038;
+  --text-selection: #14451acc;
 
   /* Accent: the palette's accent, drawn as text/lines, not big fills.
      Set as hexes (not --accent-h/s/l) so switch-theme.sh recolours it. */
-  --color-accent: #ff1f3d;
-  --color-accent-1: #ff6b7d;
-  --color-accent-2: #ffa3b0;
-  --interactive-accent: #ff1f3d;
-  --interactive-accent-hover: #e0283f;
-  --text-accent: #ff6b7d;
-  --text-accent-hover: #ff1f3d;
-  --link-color: #ff6b7d;
-  --link-color-hover: #ff1f3d;
-  --link-external-color: #e0283f;
-  --link-unresolved-color: #b86a72;
+  --color-accent: #00ff41;
+  --color-accent-1: #7cff9e;
+  --color-accent-2: #66ff99;
+  --interactive-accent: #00ff41;
+  --interactive-accent-hover: #5effa0;
+  --text-accent: #7cff9e;
+  --text-accent-hover: #00ff41;
+  --link-color: #7cff9e;
+  --link-color-hover: #00ff41;
+  --link-external-color: #5effa0;
+  --link-unresolved-color: #4caf50;
   --link-unresolved-opacity: 1;
-  --checkbox-color: #52e5ff;
-  --checkbox-border-color: #8a3a44;
-  --tag-color: #f2c4c8;
-  --tag-background: #1a0b0d;
-  --tag-background-hover: #2a1013;
-  --nav-item-color-active: #ff1f3d;
-  --nav-item-background-active: #2a1013;
+  --checkbox-color: #00e639;
+  --checkbox-border-color: #2e7d32;
+  --tag-color: #8fdc8f;
+  --tag-background: #0a1a0b;
+  --tag-background-hover: #0f2a12;
+  --nav-item-color-active: #00ff41;
+  --nav-item-background-active: #0f2a12;
 
   /* Headings: brightness steps, colour stays for state */
-  --h1-color: #ff1f3d;
-  --h2-color: #ffe9eb;
-  --h3-color: #ff4f8b;
-  --h4-color: #ff6b7d;
-  --h5-color: #ffa3b0;
-  --h6-color: #e0283f;
+  --h1-color: #00ff41;
+  --h2-color: #b6ffb6;
+  --h3-color: #39d353;
+  --h4-color: #7cff9e;
+  --h5-color: #66ff99;
+  --h6-color: #5effa0;
 
   /* Code */
-  --code-normal: #ffe9eb;
-  --code-comment: #8a3a44;
-  --code-function: #ff1f3d;
-  --code-keyword: #ff4f8b;
-  --code-string: #52e5ff;
-  --code-value: #ff7a29;
-  --code-property: #ff6b7d;
-  --code-tag: #ff3b1f;
-  --code-punctuation: #b86a72;
-  --code-operator: #f2c4c8;
-  --code-important: #ffc14d;
+  --code-normal: #b6ffb6;
+  --code-comment: #2e7d32;
+  --code-function: #00ff41;
+  --code-keyword: #39d353;
+  --code-string: #00e639;
+  --code-value: #76ff03;
+  --code-property: #7cff9e;
+  --code-tag: #ff3b3b;
+  --code-punctuation: #4caf50;
+  --code-operator: #8fdc8f;
+  --code-important: #c6ff00;
 
   /* Graph view */
-  --graph-line: #2a1013;
-  --graph-node: #b86a72;
-  --graph-node-focused: #ff1f3d;
-  --graph-node-tag: #52e5ff;
-  --graph-node-attachment: #ff7a29;
-  --graph-node-unresolved: #5e1f25;
-  --graph-text: #f2c4c8;
+  --graph-line: #0f2a12;
+  --graph-node: #4caf50;
+  --graph-node-focused: #00ff41;
+  --graph-node-tag: #00e639;
+  --graph-node-attachment: #76ff03;
+  --graph-node-unresolved: #1f5c25;
+  --graph-text: #8fdc8f;
 
   /* Status colours used by callouts, tasks and plugins */
-  --color-red: #ff3b1f;
-  --color-orange: #ff7a29;
-  --color-yellow: #ffc14d;
-  --color-green: #52e5ff;
-  --color-cyan: #ff6b7d;
-  --color-blue: #e0283f;
-  --color-purple: #ffa3b0;
-  --color-pink: #ff4f8b;
+  --color-red: #ff3b3b;
+  --color-orange: #76ff03;
+  --color-yellow: #c6ff00;
+  --color-green: #00e639;
+  --color-cyan: #7cff9e;
+  --color-blue: #5effa0;
+  --color-purple: #66ff99;
+  --color-pink: #39d353;
 
   /* Same type as the rest of the rice */
   --font-interface-theme: "Manrope", sans-serif;
@@ -141,11 +141,11 @@
 
 /* Active tab and file stand out by a bright edge, not a fill */
 .workspace-tab-header.is-active {
-  box-shadow: inset 0 -2px 0 #ff1f3d;
+  box-shadow: inset 0 -2px 0 #00ff41;
 }
 .nav-file-title.is-active {
-  background-color: #4a161b;
-  color: #ffe9eb;
+  background-color: #14451a;
+  color: #b6ffb6;
 }
 
 /* Menus and modals: hairline edge, no drop shadow, like the shell cards */
@@ -153,7 +153,7 @@
 .modal,
 .prompt,
 .suggestion-container {
-  border: 1px solid #2a1013;
+  border: 1px solid #0f2a12;
   box-shadow: none;
 }
 

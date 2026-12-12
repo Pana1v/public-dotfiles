@@ -60,6 +60,10 @@ cp -r "$F"/grub "$F"/gdm "$F"/plymouth "$F"/avatar "$ASSETS/src/"
 python3 -I "$HERE/tools/recolor-assets.py" "$HERE/themes/ares.palette" "$HERE/themes/$THEME.palette" \
     "$ASSETS/src" "$ASSETS/out"
 F="$ASSETS/out"
+# The black hole switch-theme.sh rendered for this palette beats a hue rotation.
+EMBER_BASE="$USER_HOME/.cache/dotfiles/ember-$THEME.png"
+EMBER_STILL="$USER_HOME/.local/share/backgrounds/rice-ember-$THEME.png"
+[ -f "$EMBER_STILL" ] && cp "$EMBER_STILL" "$F/grub/ember.png"
 echo "assets: recoloured for the $THEME palette"
 
 # ---- 1. firmware boot entries (--firmware only) -------------------------------
@@ -151,6 +155,8 @@ EOF
 rm -rf /usr/share/gnome-shell/extensions/{grid,blackhole}-live@pan.local
 EXT=/usr/share/gnome-shell/extensions/$LIVE
 cp -r "$HERE/../gnome-extensions/files/$LIVE" "$EXT"
+cp "$HERE/themes/$THEME.palette" "$EXT/palette"
+if [ "$BACKDROP" = ember ] && [ -f "$EMBER_BASE" ]; then cp "$EMBER_BASE" "$EXT/ember.png"; fi
 chmod -R a+rX "$EXT"
 echo "gdm: $LIVE enabled on the login screen"
 dconf compile /var/lib/gdm3/greeter-dconf-defaults /usr/share/gdm/dconf

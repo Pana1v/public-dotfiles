@@ -2,7 +2,7 @@
     "github.copilot.nextEditSuggestions.enabled": true,
     "git.autofetch": true,
     "git.enableSmartCommit": true,
-    "workbench.colorTheme": "Interstellar",
+    "workbench.colorTheme": "Rice",
     "editor.fontFamily": "'JetBrains Mono', 'Symbols Nerd Font Mono', monospace",
     "editor.fontLigatures": true,
     "terminal.integrated.fontFamily": "'JetBrains Mono', 'Symbols Nerd Font Mono'",
@@ -15,5 +15,11 @@
         "kilo-code.new.agentManager.previousTerminal",
         "kilo-code.new.agentManager.nextTerminal"
     ],
-    "gitlens.graph.details.location": "auto"
+    "gitlens.graph.details.location": "auto",
+    "workbench.colorCustomizations": {
+        "terminal.background": "#00000000"
+    },
+    "workbench.settings.applyToAllProfiles": [
+        "workbench.colorCustomizations"
+    ]
 }

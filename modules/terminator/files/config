@@ -5,6 +5,10 @@
   ask_before_closing = never
   cell_height = 1.1
 [keybindings]
+  go_up = <Alt>k
+  go_down = <Alt>j
+  go_left = <Alt>h
+  go_right = <Alt>l
   switch_to_tab_1 = <Alt>1
   switch_to_tab_2 = <Alt>2
   switch_to_tab_3 = <Alt>3
@@ -16,30 +20,31 @@
   switch_to_tab_9 = <Alt>9
   broadcast_off = <Shift><Control>m
   broadcast_all = <Shift><Control>b
+  layout_launcher = ""
 [profiles]
   [[default]]
-    background_color = "#0a0506"
-    background_darkness = 0.9
+    background_color = "#050a05"
+    background_darkness = 0.66
     background_type = transparent
     cursor_blink = False
     cursor_shape = ibeam
-    cursor_fg_color = "#0a0506"
-    cursor_bg_color = "#ffe9eb"
+    cursor_fg_color = "#050a05"
+    cursor_bg_color = "#b6ffb6"
     cursor_color_default = False
     font = JetBrains Mono 11
-    foreground_color = "#ffe9eb"
+    foreground_color = "#b6ffb6"
     scrollbar_position = hidden
     scrollback_lines = 50000
-    palette = "#020101:#ff3b1f:#52e5ff:#ffc14d:#ff1f3d:#ff4f8b:#ff6b7d:#f2c4c8:#5e1f25:#ff3b1f:#52e5ff:#ffc14d:#ff1f3d:#ff4f8b:#ff6b7d:#ffe9eb"
+    palette = "#010301:#ff3b3b:#00e639:#c6ff00:#00ff41:#39d353:#7cff9e:#8fdc8f:#1f5c25:#ff3b3b:#00e639:#c6ff00:#00ff41:#39d353:#7cff9e:#b6ffb6"
     use_system_font = False
     copy_on_selection = True
     title_hide_sizetext = True
-    title_transmit_fg_color = "#050203"
-    title_transmit_bg_color = "#ff1f3d"
-    title_receive_fg_color = "#050203"
-    title_receive_bg_color = "#52e5ff"
-    title_inactive_fg_color = "#73303a"
-    title_inactive_bg_color = "#2a1013"
+    title_transmit_fg_color = "#000000"
+    title_transmit_bg_color = "#00ff41"
+    title_receive_fg_color = "#000000"
+    title_receive_bg_color = "#00e639"
+    title_inactive_fg_color = "#2a6e30"
+    title_inactive_bg_color = "#0f2a12"
     title_use_system_font = False
     title_font = Space Mono 9
 [layouts]
