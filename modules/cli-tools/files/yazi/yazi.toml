@@ -22,8 +22,9 @@ edit = [
 ]
 
 # Markdown: glow renders it with highlighted fenced code blocks. piper runs the
-# command and shows its ANSI output; CLICOLOR_FORCE keeps colour on through the pipe.
+# command and shows its ANSI output. Piped, glow drops to 16 colours and every hex
+# in ares.json becomes one colour, so script gives it a pty to keep truecolor.
 [plugin]
 prepend_previewers = [
-    { url = "*.md", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/glow/ares.json" "$1"' },
+    { url = "*.md", run = '''piper -- F="$1" script -qec 'glow -w="$w" -s="$HOME/.config/glow/ares.json" "$F"' /dev/null | tr -d "\r"''' },
 ]
