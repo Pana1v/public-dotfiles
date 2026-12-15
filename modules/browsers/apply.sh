@@ -24,7 +24,9 @@ log "palette $(sed -n '1s/^# role[[:space:]]*hex[[:space:]]*//p' "$PALETTE" | cu
 # The ember backdrop (RICE_BACKDROP) replaces the palette wallpaper on the
 # desktop, so the browsers show the same black hole.
 if [ "$(conf_get RICE_BACKDROP || true)" = ember ]; then
-    export RICE_WALLPAPER="$DOTFILES/modules/gnome-extensions/files/blackhole-live@pan.local/ember.png"
+    export RICE_WALLPAPER="$HOME/.config/rice/ember.png"
+    # Recoloured by switch-theme.sh; before the first switch, the Ares original.
+    [ -f "$RICE_WALLPAPER" ] || RICE_WALLPAPER="$DOTFILES/modules/gnome-extensions/files/blackhole-live@pan.local/ember.png"
 fi
 
 # Background: BROWSER_BG in local.env, "rain" (animated digital rain in the

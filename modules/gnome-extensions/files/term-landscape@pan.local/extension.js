@@ -165,9 +165,12 @@ function isTerminator(metaWindow) {
 export default class TermLandscapeExtension extends Extension {
     enable() {
         this._colours = readPalette();
-        // One image for wallpaper and terminals: the gnome-extensions module
-        // installs blackhole-live next to this extension.
-        this._image = GLib.build_filenamev([GLib.path_get_dirname(this.path), 'blackhole-live@pan.local', 'ember.png']);
+        // One image for wallpaper and terminals: the palette-recoloured copy
+        // from switch-theme.sh, else blackhole-live's, installed next to this.
+        const recoloured = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'rice', 'ember.png']);
+        this._image = GLib.file_test(recoloured, GLib.FileTest.EXISTS)
+            ? recoloured
+            : GLib.build_filenamev([GLib.path_get_dirname(this.path), 'blackhole-live@pan.local', 'ember.png']);
         const [, iw, ih] = GdkPixbuf.Pixbuf.get_file_info(this._image);
         this._imageSize = [iw || 1920, ih || 1200];
         this._tracked = new Map();
