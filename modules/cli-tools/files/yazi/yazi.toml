@@ -28,3 +28,14 @@ edit = [
 prepend_previewers = [
     { url = "*.md", run = '''piper -- F="$1" script -qec 'glow -w="$w" -s="$HOME/.config/glow/ares.json" "$F"' /dev/null | tr -d "\r"''' },
 ]
+
+# git.yazi: status sign per file (modified, staged, untracked) in the listing.
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"

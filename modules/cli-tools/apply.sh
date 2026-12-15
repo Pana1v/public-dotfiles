@@ -26,6 +26,8 @@ link_file "$F/lazygit.yml" "$HOME/.config/lazygit/config.yml"
 link_file "$F/yazi/yazi.toml" "$HOME/.config/yazi/yazi.toml"
 link_file "$F/yazi/package.toml" "$HOME/.config/yazi/package.toml"
 link_file "$F/yazi/theme.toml" "$HOME/.config/yazi/theme.toml"
+link_file "$F/yazi/keymap.toml" "$HOME/.config/yazi/keymap.toml"
+link_file "$F/yazi/init.lua" "$HOME/.config/yazi/init.lua"
 
 # Ares palette for the TUIs. Hex colours, recoloured by rice/switch-theme.sh.
 link_file "$F/atuin/config.toml" "$HOME/.config/atuin/config.toml"
