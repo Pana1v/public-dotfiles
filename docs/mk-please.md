@@ -1,6 +1,6 @@
 # mk-please
 
-Serve any folder of markdown as a live MkDocs site in the active rice palette. Installed by the `mkdocs` module as `~/.local/bin/mk-please`.
+Serve any folder of markdown as a live MkDocs site in a plain light Material theme. Installed by the `mkdocs` module as `~/.local/bin/mk-please`.
 
 ```bash
 mk-please [DIR=.] [PORT] [TITLE]
@@ -20,7 +20,7 @@ It prints the URL and opens it in the browser when run from a terminal.
 
 | Feature | How |
 |---|---|
-| Rice colours | Read from `~/.config/kitty/current-theme.conf` at start |
+| Plain theme | Light Material, white title bar, system font |
 | GitHub link | Title bar links the repo when `DIR` is in a git repo with a GitHub remote, at every screen width |
 | PDF export | Two buttons per page: one continuous page, or A4 pages that never split a table, diagram, code block or callout |
 | Copy markdown | Button copies the page source |
@@ -33,6 +33,5 @@ It prints the URL and opens it in the browser when run from a terminal.
 Nothing is written into `DIR`: the config and theme overrides live under `$XDG_RUNTIME_DIR/mk-please/`. MkDocs and Material run through `uvx` on demand, pinned to mkdocs 1.6.1 and mkdocs-material 9.8.1.
 
 !!! warning "Traps"
-    - Colours are read once at start: restart it after `switch-theme.sh`.
     - It ignores a `mkdocs.yml` in `DIR` (nav, plugins). For this repo's published layout use `mkdocs serve` instead (see [Docs site](docs-site.md)).
     - The pins move together: the theme override depends on Material internals.

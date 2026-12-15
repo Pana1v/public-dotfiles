@@ -5,7 +5,7 @@ These pages are plain markdown in `docs/`, built with MkDocs Material.
 | Where | How |
 |---|---|
 | Hosted | <https://pana1v.github.io/public-dotfiles/>, rebuilt by `.github/workflows/docs.yml` on every push to `main` that touches `docs/` or `mkdocs.yml` |
-| Local, rice colours | `mk-please docs` (the `mkdocs` module), live reload in the active palette |
+| Local, plain theme | `mk-please docs` (the `mkdocs` module), live reload in a plain light theme |
 | Local, as hosted | `uvx --from mkdocs==1.6.1 --with mkdocs-material==9.8.1 mkdocs serve` from the repo root |
 
 `mk-please` ignores `mkdocs.yml`, so it shows the pages without this site's nav. Use `mkdocs serve` to check the nav and the blood styling exactly as published.
