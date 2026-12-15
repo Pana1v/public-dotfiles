@@ -1,0 +1,4 @@
+# GTK4 + PyGObject for the window, PyYAML for lazygit.yml
+python3-gi
+gir1.2-gtk-4.0
+python3-yaml

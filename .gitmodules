@@ -1,3 +1,6 @@
 [submodule "private"]
 	path = private
 	url = https://github.com/Pana1v/dotfiles-private.git
+[submodule "modules/keyquest/app"]
+	path = modules/keyquest/app
+	url = https://github.com/Pana1v/keyquest.git

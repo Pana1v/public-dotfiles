@@ -17,6 +17,8 @@ Three layers draw the terminal. Each reads hexes from the same palette.
 
 Terminator config: `modules/terminator/files/config`.
 
+To practise these keys, run `keyquest` (the `keyquest` module): missions in mock tools, driven by the bindings in this repo.
+
 - Background is `#0a0303` at 0.85 darkness, transparent.
 - Font is JetBrains Mono 11. Scrollback is 50000 lines.
 - Copy on selection is on. The cursor is an I-beam and does not blink.

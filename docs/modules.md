@@ -34,6 +34,7 @@ DOTFILES=$PWD bash modules/<name>/apply.sh
 | `git` | gitconfig (gh credential helper, lfs) + global gitignore | - |
 | `gnome` | GNOME/Zorin settings via dconf: theme, keybindings, taskbar, extensions prefs, terminal, wallpaper | fonts-cursors |
 | `gnome-extensions` | GNOME Shell extensions (14, incl. spotify-deck, sysmon-flair, stay-up) + enabled list | - |
+| `keyquest` | keyquest shortcut game (submodule Pana1v/keyquest): missions in mock yazi, lazygit, Fresh, tmux, shell, Terminator, Pop Shell, GNOME, rofi, VS Code, Obsidian, keys read from these dotfiles | - |
 | `mkdocs` | mk-please: serve any markdown folder as a live MkDocs site in a plain light theme (PDF, Obsidian edit, Mermaid zoom) | rice apps-dev |
 | `obsidian` | Obsidian (snap, classic) + clone your notes vault (OBSIDIAN_REPO) + fill missing .obsidian config/plugins | - |
 | `rice` | Tokyo Night rice: GTK/shell/icons, pop-shell tiling, kitty, starship, VS Code, Obsidian, Claude theme, rofi, Qt/Dolphin (Kvantum), wallpaper | gnome |
