@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Terminator
+Comment=Multiple terminals in one window, reopening the last session
+TryExec=terminator
+Exec=terminator-session
+Icon=terminator
+Type=Application
+Categories=GNOME;GTK;Utility;TerminalEmulator;System;
+StartupNotify=true
+Keywords=terminal;shell;prompt;command;commandline;

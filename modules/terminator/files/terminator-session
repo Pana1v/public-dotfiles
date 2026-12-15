@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Open Terminator. On a bare launch with none running, reopen the last session.
+#
+#   ~/.tmux/resurrect/last  --resurrect-->  tmux sessions term-<id>
+#   last_session.conf       --terminator -l-->  panes running `tmux new -A -s term-<id>`
+#
+# The pane command is the profile's custom_command in the Terminator config.
+# A restored pane keeps its Terminator uuid, so <id> matches and it reattaches.
+# Closing a pane ends its session (destroy-unattached), like a plain terminal.
+# No pipefail: `grep -q` closing a pipe early would fail the pipeline.
+set -eu
+
+LAYOUT_FILE="$HOME/.local/state/terminator/last_session.conf"   # SessionAutosave plugin
+MAIN_CONFIG="$HOME/.config/terminator/config"
+MERGED_CONFIG="$XDG_RUNTIME_DIR/terminator-session.conf"
+RESURRECT_LAST="$HOME/.tmux/resurrect/last"
+RESURRECT_RESTORE="$HOME/.tmux/plugins/tmux-resurrect/scripts/restore.sh"
+
+# Arguments (xdg-terminal-exec -e cmd) or an instance already up: plain launch.
+if [ $# -gt 0 ] || busctl --user list --no-pager | grep -q '^net\.tenshu\.Terminator2'; then
+    exec terminator "$@"
+fi
+
+# No term-* session alive: they died with the last close or logoff, rebuild them.
+if ! tmux list-sessions -F '#S' 2>/dev/null | grep -q '^term-' && [ -e "$RESURRECT_LAST" ]; then
+    tmux new-session -d -s restore-tmp      # restore.sh needs a running server
+    tmux run-shell "$RESURRECT_RESTORE"
+    tmux kill-session -t restore-tmp
+fi
+
+if [ ! -s "$LAYOUT_FILE" ]; then
+    exec terminator
+fi
+
+# The layout goes into a merged copy; the main config is a public dotfiles symlink.
+python3 - "$MAIN_CONFIG" "$LAYOUT_FILE" "$MERGED_CONFIG" <<'EOF'
+import sys
+from configobj import ConfigObj
+
+main_config, layout_file, merged_config = sys.argv[1:]
+config = ConfigObj(main_config, encoding='utf-8')
+config['layouts']['LastSession'] = ConfigObj(layout_file, encoding='utf-8').dict()
+config.filename = merged_config
+config.write()
+EOF
+exec terminator -g "$MERGED_CONFIG" -l LastSession

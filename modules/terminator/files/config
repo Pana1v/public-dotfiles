@@ -1,7 +1,7 @@
 [global_config]
   handle_size = 2
   inactive_color_offset = 0.88
-  enabled_plugins = ActivityWatch, InactivityWatch, TerminalShot, Logger, CustomCommandsMenu, PyTracebackHandler, PathLineHandler, LinearIssueHandler, RiceSelection
+  enabled_plugins = ActivityWatch, InactivityWatch, TerminalShot, Logger, CustomCommandsMenu, PyTracebackHandler, PathLineHandler, LinearIssueHandler, RiceSelection, SessionAutosave
   ask_before_closing = never
   cell_height = 1.1
 [keybindings]
@@ -47,6 +47,8 @@
     title_inactive_bg_color = "#071007"
     title_use_system_font = False
     title_font = Space Mono 9
+    use_custom_command = True
+    custom_command = exec tmux new-session -A -s term-${TERMINATOR_UUID:9:8} \; set-option -t term-${TERMINATOR_UUID:9:8} destroy-unattached on
 [layouts]
   [[default]]
     [[[window0]]]
