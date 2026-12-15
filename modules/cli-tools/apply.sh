@@ -55,6 +55,35 @@ for f in osc console context_menu; do
     link_file "$MPV/script-opts/$f.conf" "$HOME/.config/mpv/script-opts/$f.conf"
 done
 
+# yazi from the release zip, not the snap: the snap puts its bundled chafa 1.14
+# first on PATH, which rejects the --probe flag yazi passes, so image previews
+# fail. The release uses the system chafa. Bump version and hashes together.
+YAZI_VERSION=v26.9.1
+case "$(uname -m)" in
+    x86_64) YAZI_ARCH=x86_64 YAZI_SHA256=a02fe91d3304294048c681f010f1100856872a4e98ecf6927328e888d40a6ad2 ;;
+    aarch64) YAZI_ARCH=aarch64 YAZI_SHA256=02807f08d6b589b65b7516a4e259d83f5995d7a23bb12b3a155141385b370b3a ;;
+    *) YAZI_ARCH= ;;
+esac
+if [ -x "$HOME/.local/bin/yazi" ]; then
+    log "ok      yazi"
+elif [ -z "$YAZI_ARCH" ]; then
+    log "skip    yazi: no release build wired up for $(uname -m)"
+elif [ "$DRY_RUN" = 1 ]; then
+    log "[dry] install yazi $YAZI_VERSION release zip to ~/.local/bin"
+else
+    YAZI_NAME="yazi-$YAZI_ARCH-unknown-linux-gnu"
+    YAZI_TMP="$(mktemp -d)"
+    (
+        cd "$YAZI_TMP"
+        curl -fsSLO "https://github.com/sxyazi/yazi/releases/download/$YAZI_VERSION/$YAZI_NAME.zip"
+        echo "$YAZI_SHA256  $YAZI_NAME.zip" | sha256sum -c
+        unzip -q "$YAZI_NAME.zip"
+        mkdir -p "$HOME/.local/bin"
+        install -m 0755 "$YAZI_NAME/yazi" "$YAZI_NAME/ya" "$HOME/.local/bin/"
+    ) && log "install yazi -> ~/.local/bin/yazi" || warn "yazi install failed"
+    rm -rf "$YAZI_TMP"
+fi
+
 # Plugins pinned in package.toml (piper: glow-rendered markdown preview).
 command -v ya >/dev/null && run ya pkg install
 
