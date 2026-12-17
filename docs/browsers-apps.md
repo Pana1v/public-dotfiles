@@ -8,7 +8,7 @@ Switching palettes reruns the modules that need it.
 
 | Browser | What gets themed | Manual step |
 |---------|------------------|-------------|
-| Chrome (deb, flatpak) | Theme, dark mode, colour seed, start page, new tab wallpaper | None |
+| Chrome (deb) | Theme, dark mode, colour seed, start page, new tab wallpaper | None |
 | Edge (deb, flatpak) | Theme, dark mode, colour seed, start page | None |
 | Brave (deb, flatpak) | Theme, dark mode, colour seed, start page, new tab wallpaper | Load the Rice theme once |
 | Chromium (deb, flatpak, snap) | Theme, dark mode, colour seed, start page, new tab wallpaper | Load the Rice theme once |

@@ -129,7 +129,6 @@ log "linear  Settings > Preferences > Interface theme > Custom: background $(rol
 # name | user-data dir | process name | flatpak id or snap:<name>
 CHROMIUM=(
     "Chrome|$HOME/.config/google-chrome|chrome|"
-    "Chrome (flatpak)|$HOME/.var/app/com.google.Chrome/config/google-chrome|chrome|com.google.Chrome"
     "Brave|$HOME/.config/BraveSoftware/Brave-Browser|brave|"
     "Brave (flatpak)|$HOME/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser|brave|com.brave.Browser"
     "Chromium|$HOME/.config/chromium|chromium|"
