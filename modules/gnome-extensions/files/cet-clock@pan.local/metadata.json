@@ -1,6 +1,7 @@
 {
   "uuid": "cet-clock@pan.local",
   "name": "CET Clock",
-  "description": "Central European time in the top panel, next to the date.",
-  "shell-version": ["46", "47", "48", "49", "50"]
+  "description": "Local and Central European time as one matching pair in the top panel and on the lock screen.",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "session-modes": ["user", "unlock-dialog"]
 }

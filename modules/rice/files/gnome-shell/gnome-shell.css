@@ -159,7 +159,8 @@
   -minimum-hpadding: 6px;
 }
 
-/* Clock: dot-matrix, like the conky big numerals. */
+/* Clocks: dot-matrix, like the conky big numerals. cet-clock@pan.local draws
+ * the date and both times with one style; -date and -tag colour its small text. */
 #panel .panel-button.clock-display .clock {
   font-family: "Doto";
   font-weight: 900;
@@ -168,6 +169,27 @@
   border-radius: 12px;
   background-color: transparent;
 }
+#panel .zone-clocks { spacing: 22px; }
+#panel .zone-clock {
+  font-family: "Doto";
+  font-weight: 900;
+  font-size: 15px;
+  color: #b6ffb6;
+  -date-color: #8fdc8f;
+  -tag-color: #4caf50;
+}
+/* Hover on the second clock. */
+.cet-card {
+  background-color: #071007;
+  border: 1px solid #0f2a12;
+  border-radius: 18px;
+  padding: 14px 20px;
+  spacing: 6px;
+  font-family: "Space Mono";
+  font-size: 13px;
+}
+.cet-card-time { color: #b6ffb6; }
+.cet-card-diff { color: #4caf50; }
 #panel .panel-button.clock-display .messages-indicator { color: #00ff41; }
 
 /* Tray icons in the conky "faint" tone so the clock and numbers lead. */
