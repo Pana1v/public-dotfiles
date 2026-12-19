@@ -127,5 +127,5 @@ updated   = { fg = "#c6ff00" }
 staged    = { fg = "#00e639" }
 added     = { fg = "#00e639" }
 deleted   = { fg = "#ff3b3b", bold = true }
-untracked = { fg = "#7d8f7d" }
+untracked = { fg = "#4caf50" }
 ignored   = { fg = "#2e7d32" }
