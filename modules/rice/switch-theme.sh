@@ -179,13 +179,14 @@ fi
 BACKDROP="$(conf_get RICE_BACKDROP || true)"
 WP="$(setting wallpaper)"
 # The black hole (RICE_BACKDROP=ember): "base" is what blackhole-live animates,
-# "still" the wallpaper behind it. Rendered once per palette, then cached.
+# "still" the wallpaper behind it, "grub" the boot menu's (system-rice.sh copies
+# it). Rendered once per palette, then cached.
 if [ "$BACKDROP" = ember ]; then
     BH="$MOD/tools/blackhole.py"
     BASE="$HOME/.cache/dotfiles/ember-$TARGET.png"
     STILL="$HOME/.local/share/backgrounds/rice-ember-$TARGET.png"
     mkdir -p "$(dirname "$BASE")" "$(dirname "$STILL")"
-    for out in "base $BASE" "still $STILL"; do
+    for out in "base $BASE" "still $STILL" "grub $HOME/.cache/dotfiles/ember-grub-$TARGET.png"; do
         read -r kind png <<<"$out"
         if [ ! -f "$png" ] || [ "$BH" -nt "$png" ] || [ "$MOD/themes/$TARGET.palette" -nt "$png" ]; then
             python3 -I "$BH" "$kind" "$png"
@@ -207,7 +208,8 @@ rm -rf "$AV_TMP"
 LOCK_STYLE="$(conf_get RICE_LOCKSCREEN || true)"
 LOCK_STYLE="${LOCK_STYLE:-${BACKDROP:-grid}}"
 LOCK_VIDEO="$HOME/Videos/lockscreen/$TARGET-$LOCK_STYLE-loop.mp4"
-if [ ! -f "$LOCK_VIDEO" ] && command -v ffmpeg >/dev/null; then
+case "$LOCK_STYLE" in rain) LOCK_TOOL=rain.py ;; ember) LOCK_TOOL=blackhole.py ;; *) LOCK_TOOL=grid.py ;; esac
+if { [ ! -f "$LOCK_VIDEO" ] || [ "$MOD/tools/$LOCK_TOOL" -nt "$LOCK_VIDEO" ]; } && command -v ffmpeg >/dev/null; then
     frames="$(mktemp -d)"
     case "$LOCK_STYLE" in
         rain)  python3 -I "$MOD/tools/rain.py" frames "$frames" 1920 1200 240; FPS=24 ;;

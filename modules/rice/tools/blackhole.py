@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Ember black hole for the rice: a ray-traced Schwarzschild hole sitting off
-right of centre, light focus blur, fine film grain.
+right of centre, drawn as a dot matrix in the palette's steps.
 
-    blackhole.py base OUT.png [W H]      clean frame, no grain (the shader's input)
-    blackhole.py still OUT.png [W H]     grained frame (wallpaper, GRUB, GDM)
-    blackhole.py frames DIR [W H N]      one 10 s loop for the lock-screen video
+    blackhole.py base OUT.png [W H]      smooth frame (the shaders' input)
+    blackhole.py still OUT.png [W H]     dots (wallpaper)
+    blackhole.py grub OUT.png [W H]      dots, faint (behind the GRUB menu)
+    blackhole.py frames DIR [W H N]      dots, dimmed: one 10 s lock-screen loop
 
 The desktop and login screen run the same motion live in a shader
 (blackhole-live@pan.local). animate() below is that shader written in numpy;
@@ -19,6 +20,7 @@ Colours come from ~/.config/rice/palette when present. Needs numpy and Pillow.
 import math
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -28,10 +30,15 @@ from PIL import Image, ImageFilter
 CENTER = (0.631, 0.570)
 SHADOW_R = 0.240
 LOOP = 10.0
+CELL = 12           # dot pitch in px at 1200 high
+FAINT = 0.16        # dot strength behind the GRUB menu
+LOCK = 0.4          # and behind the lock-screen clock
 
 
 def palette():
-    cols = {"accent": "#ff1f3d", "bg": "#0a0506", "fg": "#ffe9eb", "orange": "#ff7a29"}
+    cols = {"accent": "#ff1f3d", "bg": "#0a0506", "fg": "#ffe9eb", "orange": "#ff7a29",
+            "black": "#020101", "card": "#1a0b0d", "select": "#4a161b",
+            "bright_black": "#5e1f25", "dim": "#8a3a44", "dim2": "#b86a72"}
     path = os.path.expanduser("~/.config/rice/palette")
     if os.path.exists(path):
         for line in open(path):
@@ -157,13 +164,26 @@ def base(W, H):
     return np.asarray(im, np.float32) / 255
 
 
-def grain(col, rng):
-    n = rng.normal(0, 1, col.shape[:2]).astype(np.float32)[..., None]
-    return col * (1 + 0.07 * n) + 0.004 * n
+def dots(col, pal, strength=1.0):
+    """One dot per cell: size and palette step follow the cell's brightness.
+    The shader in blackhole-live@pan.local draws the same dots."""
+    H, W = col.shape[:2]
+    cell = CELL * H / 1200
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32) + 0.5
+    cx, cy = (np.floor(xx / cell) + 0.5) * cell, (np.floor(yy / cell) + 0.5) * cell
+    v = col[np.clip(cy.astype(int), 0, H - 1), np.clip(cx.astype(int), 0, W - 1)].max(-1)
+    v = np.clip(v, 0, 1)
+    rad = np.where(v > 0.06, 0.7 + 3.9 * v ** 0.8, 0.7) * cell / 12
+    ink = np.broadcast_to(pal["card"], col.shape).copy()
+    top = (pal["dim2"] + pal["accent"]) / 2
+    for at, c in ((0.06, pal["select"]), (0.35, pal["bright_black"]), (0.62, pal["dim"]), (0.93, top)):
+        ink += (c - ink) * smooth(at - 0.04, at + 0.04, v)[..., None]
+    lit = np.clip(rad + 0.5 - np.hypot(xx - cx, yy - cy), 0, 1)[..., None]
+    return pal["black"] + (ink - pal["black"]) * lit * strength
 
 
 def animate(b, t, pal):
-    """The shader in blackhole-live@pan.local, minus the grain."""
+    """The motion in blackhole-live@pan.local, before the dots."""
     H, W = b.shape[:2]
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     dx = ((xx + 0.5) / W - CENTER[0]) * (W / H) / SHADOW_R
@@ -193,8 +213,8 @@ def animate(b, t, pal):
     return col * (1 + 0.04 * math.sin(w))
 
 
-def save(col, path):
-    Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)).save(path, optimize=True)
+def save(col, path, optimize=True):
+    Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)).save(path, optimize=optimize)
 
 
 def main():
@@ -204,13 +224,20 @@ def main():
     if cmd == "base":
         save(base(W, H), out)
     elif cmd == "still":
-        save(grain(base(W, H), np.random.default_rng(11)), out)
+        save(dots(base(W, H), palette()), out)
+    elif cmd == "grub":
+        save(dots(base(W, H), palette(), FAINT), out)
     elif cmd == "frames":
         n = int(sys.argv[5]) if len(sys.argv) > 5 else 240
         os.makedirs(out, exist_ok=True)
-        b, pal, rng = base(W, H), palette(), np.random.default_rng(11)
-        for i in range(n):
-            save(grain(animate(b, i * LOOP / n, pal), rng), os.path.join(out, f"f{i:03d}.png"))
+        b, pal = base(W, H), palette()
+
+        def frame(i):
+            save(dots(animate(b, i * LOOP / n, pal), pal, LOCK), os.path.join(out, f"f{i:03d}.png"), optimize=False)
+
+        # numpy and zlib release the GIL, so threads are enough; 4 keeps memory sane.
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(frame, range(n)))
     else:
         sys.exit(__doc__)
 
