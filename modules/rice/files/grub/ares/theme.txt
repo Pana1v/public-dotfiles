@@ -1,55 +1,46 @@
-# Tron: Ares GRUB theme from the dotfiles rice. Palette: bg #0a0506, accent #ff1f3d,
-# fg #ffe9eb, dim #b86a72.
+# GRUB theme from the dotfiles rice: countdown in dots, menu under a dotted rule.
+# Palette: black #020101, accent #ff1f3d, fg #ffe9eb, dim2 #b86a72.
 title-text: ""
 desktop-image: "background.png"
 desktop-image-scale-method: "stretch"
-desktop-color: "#0a0506"
-terminal-font: "JetBrains Mono Regular 18"
+desktop-color: "#020101"
+terminal-font: "JetBrains Mono Regular 20"
 
 + label {
-    top = 12%  left = 0  width = 100%  height = 40
-    text = "T H E   G R I D"
-    font = "Orbitron Regular 32"
-    color = "#ff1f3d"
-    align = "center"
+    id = "__timeout__"
+    left = 12%+10  top = 24%  width = 40%  height = 260
+    text = "%02d"
+    font = "Doto Regular 260"
+    color = "#ffe9eb"
+}
+
++ image {
+    left = 12%+10  top = 46%+8  width = 75%  height = 2
+    file = "rule.png"
 }
 
 + boot_menu {
-    left = 30%  top = 26%  width = 40%  height = 24%
-    item_font = "JetBrains Mono Regular 18"
+    left = 11%+9  top = 50%  width = 37%  height = 34%
+    item_font = "JetBrains Mono Regular 20"
     item_color = "#b86a72"
-    selected_item_font = "JetBrains Mono Regular 18"
     selected_item_color = "#ffe9eb"
-    item_height = 34
-    item_padding = 14
-    item_spacing = 6
-    menu_pixmap_style = "menu_*.png"
+    item_height = 22
+    item_padding = 4
+    item_spacing = 30
+    item_icon_space = 0
+    icon_width = 0
+    icon_height = 0
+    # GRUB adds the slices outside item_height (22 + 12 + 12 = 46). plain_n is
+    # clear: it only gives unselected rows the same 12px top inset.
     selected_item_pixmap_style = "select_*.png"
+    item_pixmap_style = "plain_*.png"
     scrollbar = false
 }
 
-+ progress_bar {
-    id = "__timeout__"
-    left = 30%  top = 52%  width = 40%  height = 4
-    show_text = false
-    fg_color = "#ff1f3d"
-    bg_color = "#2a1013"
-    border_color = "#2a1013"
-}
-
 + label {
-    id = "__timeout__"
-    left = 30%  top = 54%  width = 40%  height = 20
-    text = "AUTO BOOT IN %d s"
-    font = "JetBrains Mono Regular 14"
-    color = "#8a3a44"
-    align = "center"
-}
-
-+ label {
-    top = 94%  left = 0  width = 100%  height = 20
-    text = "ENTER boot   E edit   C console"
-    font = "JetBrains Mono Regular 14"
-    color = "#8a3a44"
-    align = "center"
+    left = 60%  top = 51%+2  width = 27%+10  height = 24
+    text = "Enter boot   E edit   C console"
+    font = "JetBrains Mono Regular 16"
+    color = "#b86a72"
+    align = "right"
 }
