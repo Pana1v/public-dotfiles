@@ -1,6 +1,7 @@
 # Rofi
 
 Rofi is the launcher. Super+R opens it. Press Super+R again to close it.
+Super+/ opens it on the shortcut list.
 
 - Tab or Alt+l moves to the next mode.
 - Shift+Tab or Alt+h moves to the previous mode.
@@ -18,7 +19,7 @@ Super+R toggles rofi with `pkill -x rofi`. The laptop Copilot key (Shift+Super+X
 | calc | CALC | Calculator and unit conversion | Type expression, Enter, Enter again copies |
 | ssh | SSH | Rofi built-in. SSH hosts | Pick a host, Enter. Opens in terminator |
 | filebrowser | FILES | Rofi built-in file browser | Browse and pick |
-| cheatsheet | KEYS | Shortcut sheet from gsettings | Read only. Enter closes rofi |
+| cheatsheet | KEYS | Every shortcut, searchable by what it does | Super+/, then type an action. Enter closes rofi |
 | power | POWER | Lock, suspend, log out, reboot, shut down | Pick a row. Power actions ask first |
 | bots | BOTS | Fleet hosts: SSH, tmuxinator, Foxglove | Pick a host, then an action |
 | emoji | EMOJI | Emoji picker by name or keyword | Type a name, Enter copies |
@@ -39,10 +40,11 @@ Super+R toggles rofi with `pkill -x rofi`. The laptop Copilot key (Shift+Super+X
 
 ## cheatsheet
 
-- Read only. Bindings come from gsettings at each open.
-- Rebinding a key updates the sheet without edits.
-- Sections: SWITCH, FOCUS, TILING, TILE MODE, WORKSPACES, WINDOW.
-- Keypad arrow copies are hidden.
+- Type what you want to do, for example `close` or `screenshot`.
+- Read only. Bindings come from gsettings at each open, so a rebind shows up by itself.
+- Sections: APPS, WINDOW, FOCUS, TILING, ARRANGE MODE, WORKSPACES, SYSTEM, SCREENSHOT, TERMINAL.
+- The rows come from `key-hints@pan.local/actions.tsv`. The [held-Super map](gnome-extensions.md#key-hints) reads the same file.
+- To add a shortcut, add a line there. Terminator's own keys are typed in by hand, so update those when you rebind them.
 
 ## power
 
@@ -115,7 +117,7 @@ Several modes copy the picked value. See the Traps box below.
 | xclip | calc, time, emoji, grab |
 | unicode-cldr-core | emoji |
 | rofi-focus extension | windows |
-| PyGObject (`gi`) | windows, grab. Not in the rice `packages.apt`, verify it is installed |
+| PyGObject (`gi`) | windows, grab, cheatsheet. Not in the rice `packages.apt`, verify it is installed |
 | terminator | run, ssh, bots |
 | tmuxinator, foxglove-studio | bots actions (optional) |
 
@@ -130,12 +132,14 @@ SELFTEST=1 ~/.config/rofi/scripts/tz.sh
 SELFTEST=1 ~/.config/rofi/scripts/bots.sh
 SELFTEST=1 ~/.config/rofi/scripts/emoji.py
 SELFTEST=1 ~/.config/rofi/scripts/grab.py
+python3 -m doctest ~/.config/rofi/scripts/keys.py
 ```
 
 - `tz.sh` checks zone aliases and UTC to IST and JST conversion.
 - `bots.sh` checks host list parsing.
 - `emoji.py` and `grab.py` run Python asserts.
-- `calc.sh`, `keys.sh`, `power.sh` and `windows.py` have no self-test.
+- `keys.py` checks how shortcuts are written. No output means it passed.
+- `calc.sh`, `power.sh` and `windows.py` have no self-test.
 
 ## Traps
 

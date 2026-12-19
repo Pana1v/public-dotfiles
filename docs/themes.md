@@ -32,7 +32,7 @@ themed files use.
 | `fg2` | Secondary text |
 | `purple2` | Light tint for labels and secondary highlights |
 | `dim2` | Muted text |
-| `dim` | Dimmest readable text |
+| `dim` | Marks, icons and rules. Too dark for small text in most palettes |
 | `tab_fg` | Inactive tab text |
 | `bright_black` | Borders and separators |
 | `accent` | Main highlight: focus outline, link underlines, active marks |
@@ -43,7 +43,7 @@ themed files use.
 
 Colour rules for every palette:
 
-- Text uses the white-to-grey roles (`fg`, `fg2`, `dim2`, `dim`, `purple2`).
+- Text uses the white-to-grey roles (`fg`, `fg2`, `dim2`, `purple2`).
 - Red is for accents, borders and state only. Never for body text.
 - Text contrast is at least 4.5:1 against its background.
 
@@ -74,6 +74,26 @@ Restart these to see new colours: Terminator, Files, Claude Code and browsers.
 
 !!! note
     The switch rewrites tracked files in the repo. Check `git diff` before you commit a switch.
+
+### Boot, login and console
+
+`switch-theme.sh` cannot write the root-owned stages. Run this after a switch:
+
+```bash
+sudo ./modules/rice/system-rice.sh
+```
+
+| Stage | What it installs | With `RICE_BACKDROP=ember` |
+|-------|------------------|----------------------------|
+| GRUB | Menu theme, Doto countdown, background | Black hole in dots |
+| Splash | Plymouth theme with a dotted bar. It empties at shutdown | `rain`, otherwise `ares-grid` |
+| Login | Greeter stylesheet, fonts and background | Still picture of the rain |
+| Console | The 16 text console colours | Same |
+
+- The sources in `files/grub`, `files/plymouth` and `files/gdm` keep Ares hexes.
+  `recolor-assets.py` recolours a copy at install.
+- The script rebuilds the initramfs and the GRUB config. Keep a live USB at hand.
+- It prints the undo steps when it finishes.
 
 ### Runtime settings
 
@@ -113,11 +133,11 @@ Tools in `modules/rice/tools/` build the assets that switches and apply runs.
 
 | Tool | Builds |
 |------|--------|
-| `blackhole.py` | Ember black hole frames, still and loop for the wallpaper and lock screen |
+| `blackhole.py` | Ember black hole in dots: wallpaper, GRUB background and lock-screen loop |
 | `folder-icons.py` | The Rice icon theme: Papirus-Dark with folders in the accent |
 | `grid.py` | Tron grid wallpaper, lock-screen frames, Plymouth pieces, X avatar |
 | `kvantum-theme.py` | The Rice Kvantum theme for Qt apps |
-| `rain.py` | Digital rain loop for the lock screen |
+| `rain.py` | Digital rain: lock-screen loop, boot splash pieces and login still |
 | `recolor-assets.py` | Recoloured boot and greeter PNGs and text assets |
 | `rice-cursors.py` | The Rice cursor theme, recoloured to the accent |
 | `vscode-theme.py` | The Rice colour theme for VS Code and Cursor |
@@ -134,6 +154,9 @@ settings and VS Code colour theme. It prints the steps it cannot automate.
       breaks the swap back.
     - A literal hex in a themed file that equals a palette hex gets swapped too.
       Keep stray hexes out of themed files.
+    - Shell CSS takes one font name. A list such as `'Doto', monospace` is rejected
+      and falls back to the system font.
+    - Yaru sets the panel colours with `!important`, so panel rules need it too.
     - The shell theme name stays `Rice`. GNOME does not reload the shell CSS when
       the name is set to the same value. Toggle the user-theme name to another
       value and back to reload it.

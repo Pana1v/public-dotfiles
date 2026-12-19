@@ -25,7 +25,7 @@ Run the module, then log out and back in. The script prints that reminder.
 Left to right, from the `gnome-shell.css` header:
 
 ```
-[01 02 ..] [machine graphs] [dot-matrix clock] [tray, system menu] [music pill]
+[01 02 ..] [machine graphs] [date, IST, CET]   [tray, system menu] [music pill]
  ws-numbers  sysmon-flair     cet-clock         tray icons           spotify-deck
 ```
 
@@ -35,21 +35,38 @@ The music pill sits at the right end of the top bar, on one line.
 
 | Extension | What it does | Where it shows |
 |-----------|--------------|----------------|
-| blackhole-live | Animated Ember black hole, GPU shader | Desktop wallpaper and GDM login dialog |
-| cet-clock | Central European time next to the date | Top bar, center box |
+| blackhole-live | Animated Ember black hole drawn in dots, GPU shader | Desktop wallpaper |
+| cet-clock | Date, local and Central European time as a matching pair. Hover shows the hour difference | Top bar center box, lock screen |
 | clip-deck | Clipboard history for text, links, colours, images and screenshots | Super+V card, pastes into the previous window |
 | conky-glass | Real blur behind conky widgets, shaped to their panels | Desktop, behind conky |
 | grid-live | Animated Tron grid, GPU shader | Desktop wallpaper and GDM login dialog |
-| power-extras | Battery time left, and reboot to UEFI Setup or Windows | Quick Settings battery, power menu |
+| key-hints | Keyboard map of the shortcuts that work right now | Hold Super for half a second |
+| power-extras | Battery time left, low-battery line, and reboot to UEFI Setup or Windows | Quick Settings battery, top bar edge, power menu |
 | rofi-focus | Raises and focuses rofi, lists windows over D-Bus | Rofi window and window switcher |
 | show-desktop | Super+D minimises all windows on the workspace, next press restores | Keyboard shortcut |
 | spotify-deck | Spotify strip with art, title, spectrum and transport | Top bar, right end, one line |
 | stay-up | Toggles always-on-top on the focused window | Keyboard shortcut, default Super+T |
 | sysmon-flair | CPU, memory, network, temperature and GPU with sparklines | Top bar, click for detail menu |
 | term-landscape | Ember black hole drawn in ASCII behind Terminator windows | Terminator windows, focused one animates |
-| ws-numbers | Clickable workspace numbers in place of Activities dots | Top bar, left box |
+| ws-numbers | Clickable workspace numbers in place of Activities dots | Top bar left box, workspace switch popup |
 
 ### Notes
+
+#### key-hints
+
+- Hold Super for half a second. Add Shift, Ctrl or Alt to see that layer. Let go to close it.
+- Shortcuts still work while the map is up. A quick tap of Super still opens the overview.
+- Keys that need a window stay dark on an empty desktop.
+- `actions.tsv` lists the shortcuts and their labels. `core.js` picks the keys that are lit brightest.
+- Bindings are read live, so a rebind shows up by itself.
+
+#### cet-clock
+
+- CET dims outside 09:00 to 18:00 in Berlin.
+
+#### power-extras
+
+- The bottom edge of the top bar turns amber at 15% battery or lower.
 
 #### spotify-deck
 
@@ -106,6 +123,14 @@ The music pill sits at the right end of the top bar, on one line.
 GNOME caches extension JavaScript for the session.
 Log out and back in to load changed `extension.js` files.
 Stylesheet-only changes reload with `gnome-extensions disable` and `enable`.
+
+## Tests
+
+```bash
+cd modules/gnome-extensions/files
+gjs -m cet-clock@pan.local/test/offset.js
+gjs -m key-hints@pan.local/test/bindings.js
+```
 
 ## Traps
 
