@@ -299,48 +299,43 @@
 }
 
 /* ── Lock screen ───────────────────────────────────────────────────── */
-/* Big mono clock with the accent glow; the live-lockscreen extension
- * draws a video behind it. Entry and buttons are pills like the shell. */
+/* A huge dot-matrix clock, top left (cet-clock@pan.local puts it there and adds
+ * the second zone); the live-lockscreen extension draws a video behind it.
+ * Entry and buttons are pills like the shell. */
 .unlock-dialog-clock .unlock-dialog-clock-time {
-  font-family: "Space Mono", sans-serif;
-  font-size: 104px;
-  font-weight: 700;
-  font-feature-settings: "tnum";
-  letter-spacing: 4px;
+  font-family: "Doto";
+  font-size: 330px;
+  font-weight: 900 !important;
   color: #b6ffb6;
-  /* program glow */
-  text-shadow: 0 0 24px #00ff41;
+  text-shadow: none;
 }
 .unlock-dialog-clock .unlock-dialog-clock-date {
-  font-family: "Space Mono", sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 6px;
-  text-transform: uppercase;
+  font-family: "Space Mono";
+  font-size: 26px;
+  font-weight: 400;
   color: #8fdc8f;
+  -tag-color: #4caf50;
 }
 .unlock-dialog-clock .unlock-dialog-clock-hint {
-  font-family: "Space Mono", monospace;
-  font-size: 11px;
-  color: #2e7d32;
+  font-family: "Space Mono";
+  font-size: 16px;
+  color: #4caf50;
+  padding: 0;
 }
 
-/* Name above the entry, avatar squared off */
+/* Name above the entry, avatar with the card corners */
 .unlock-dialog .user-widget.vertical .user-widget-label,
 .login-dialog .user-widget.vertical .user-widget-label {
-  font-family: "Space Mono", sans-serif;
-  font-size: 11px;
+  font-family: "Space Mono";
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
   color: #b6ffb6;
 }
 .unlock-dialog .user-icon,
 .login-dialog .user-icon {
-  border-radius: 0;
+  border-radius: 18px;
   border: 1px solid #00ff41;
-  /* the X avatar runs out of its frame; the glow carries it past the edge */
-  box-shadow: 0 0 28px #00ff41;
+  box-shadow: none;
   background-color: #050a05;
 }
 .unlock-dialog .user-widget.vertical,
@@ -355,8 +350,11 @@
 .unlock-dialog .user-widget.vertical .user-widget-label,
 .login-dialog .user-widget.vertical .user-widget-label { min-width: 30em; text-align: center; }
 
-.unlock-dialog .unlock-dialog-clock {
-  padding-bottom: 48px;
+.unlock-dialog-notifications-container .unlock-dialog-notification-source {
+  background-color: #071007;
+  border: 1px solid #0f2a12;
+  border-radius: 18px;
+  color: #b6ffb6;
 }
 
 /* Password entry: pill with a hairline, accent edge when focused */
