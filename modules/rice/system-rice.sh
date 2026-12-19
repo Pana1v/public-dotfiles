@@ -45,11 +45,7 @@ THEME="${THEME:-$(cat "$HERE/current-theme")}"
 BACKDROP="$(sed -n "s/^[[:space:]]*RICE_BACKDROP[[:space:]]*=[[:space:]]*[\"']\?\([a-z]*\).*/\1/p" \
     "$USER_HOME/.config/dotfiles/local.env" 2>/dev/null | tail -1)"
 BACKDROP="${BACKDROP:-grid}"
-if [ "$BACKDROP" = ember ]; then
-    LIVE=blackhole-live@pan.local; GDM_BG=grub/ember.png
-else
-    LIVE=grid-live@pan.local; GDM_BG=gdm/grid.png
-fi
+if [ "$BACKDROP" = ember ]; then SPLASH=rain; else SPLASH=ares-grid; fi
 echo "backdrop: $BACKDROP"
 [ -f "$HERE/themes/$THEME.palette" ] || { echo "no palette themes/$THEME.palette" >&2; exit 1; }
 ASSETS="$(mktemp -d)"
@@ -60,10 +56,16 @@ cp -r "$F"/grub "$F"/gdm "$F"/plymouth "$F"/avatar "$ASSETS/src/"
 python3 -I "$HERE/tools/recolor-assets.py" "$HERE/themes/ares.palette" "$HERE/themes/$THEME.palette" \
     "$ASSETS/src" "$ASSETS/out"
 F="$ASSETS/out"
-# The black hole switch-theme.sh rendered for this palette beats a hue rotation.
-EMBER_BASE="$USER_HOME/.cache/dotfiles/ember-$THEME.png"
-EMBER_STILL="$USER_HOME/.local/share/backgrounds/rice-ember-$THEME.png"
-[ -f "$EMBER_STILL" ] && cp "$EMBER_STILL" "$F/grub/ember.png"
+if [ "$BACKDROP" = ember ]; then
+    # Drawn from the palette, not recoloured. switch-theme.sh renders the hole;
+    # the repo's own ember.png (undotted) stands in when it has not run yet.
+    EMBER_GRUB="$USER_HOME/.cache/dotfiles/ember-grub-$THEME.png"
+    [ -f "$EMBER_GRUB" ] || EMBER_GRUB="$F/grub/ember.png"
+    cp "$EMBER_GRUB" "$F/grub/ares/background.png"
+    export RICE_PALETTE="$HERE/themes/$THEME.palette"
+    python3 -I "$HERE/tools/rain.py" plymouth "$F/plymouth/rain"
+    python3 -I "$HERE/tools/rain.py" still "$F/gdm/grid.png"
+fi
 echo "assets: recoloured for the $THEME palette"
 
 # ---- 1. firmware boot entries (--firmware only) -------------------------------
@@ -98,24 +100,31 @@ else
 fi
 
 # ---- 2. Plymouth ----------------------------------------------------------------
-PDIR=/usr/share/plymouth/themes/ares-grid
+PDIR=/usr/share/plymouth/themes/$SPLASH
 mkdir -p "$PDIR"
 rm -f "$PDIR"/*
-cp "$F"/plymouth/ares-grid/* "$PDIR/"
+cp "$F/plymouth/$SPLASH"/* "$PDIR/"
 readlink -f /etc/alternatives/default.plymouth > "$BK/plymouth-default.txt" || true
+# The other backdrop's splash, if this machine had it: same priority, so "undo"
+# would fall back to it instead of the vendor splash.
+for old in ares-grid rain; do
+    [ "$old" = "$SPLASH" ] && continue
+    update-alternatives --quiet --remove default.plymouth "/usr/share/plymouth/themes/$old/$old.plymouth" || true
+    rm -rf "/usr/share/plymouth/themes/$old"
+done
 update-alternatives --quiet --install /usr/share/plymouth/themes/default.plymouth \
-    default.plymouth "$PDIR/ares-grid.plymouth" 200
-update-alternatives --quiet --set default.plymouth "$PDIR/ares-grid.plymouth"
-echo "plymouth: ares-grid set, rebuilding initramfs"
+    default.plymouth "$PDIR/$SPLASH.plymouth" 200
+update-alternatives --quiet --set default.plymouth "$PDIR/$SPLASH.plymouth"
+echo "plymouth: $SPLASH set, rebuilding initramfs"
 update-initramfs -u
 
 # ---- 3. GDM ------------------------------------------------------------------------
 # Fonts the greeter needs (it cannot see ~/.local/share/fonts).
 mkdir -p /usr/local/share/fonts/rice
-cp "$USER_HOME"/.local/share/fonts/Orbitron* /usr/local/share/fonts/rice/ 2>/dev/null || true
+cp "$HERE"/../fonts-cursors/files/fonts/{Doto,SpaceMono}* /usr/local/share/fonts/rice/
 fc-cache -f /usr/local/share/fonts/rice >/dev/null
 
-# Theme: the distro GDM theme with rice.css appended and the grid image added.
+# Theme: the distro GDM theme with rice.css appended and the backdrop added.
 command -v glib-compile-resources >/dev/null || apt-get install -y libglib2.0-dev-bin
 SRC=/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource
 [ -f "$SRC" ] || SRC=/usr/share/gnome-shell/gnome-shell-theme.gresource
@@ -127,7 +136,7 @@ done
 for css in "$WORK"/gdm.css "$WORK"/*/gnome-shell*.css "$WORK"/gnome-shell*.css; do
     [ -f "$css" ] && cat "$F/gdm/rice.css" >> "$css"
 done
-cp "$F/$GDM_BG" "$WORK/rice-grid.png"
+cp "$F/gdm/grid.png" "$WORK/rice-grid.png"
 {
     echo '<?xml version="1.0" encoding="UTF-8"?><gresources><gresource prefix="/org/gnome/shell/theme">'
     (cd "$WORK" && find . -type f ! -name '*.xml' | sed 's|^\./|  <file>|; s|$|</file>|')
@@ -143,22 +152,25 @@ echo "gdm: Rice theme installed"
 
 # No Ubuntu logo on the greeter. Ubuntu's gdm profile reads one compiled file
 # built from /usr/share/gdm/dconf (which links /etc/gdm3/greeter.dconf-defaults).
-# The greeter also runs the live backdrop (system-wide copy of grid-live or
-# blackhole-live), so the login screen moves like the desktop after it.
+# On the grid backdrop the greeter also runs grid-live (a system-wide copy), so
+# the login screen moves like the desktop after it. Rain there is a still.
+LIVE=grid-live@pan.local
+if [ "$BACKDROP" = ember ]; then GREETER_EXTS="@as []"; else GREETER_EXTS="['$LIVE']"; fi
 cat > /usr/share/gdm/dconf/95-rice <<EOF
 [org/gnome/login-screen]
 logo=''
 
 [org/gnome/shell]
-enabled-extensions=['$LIVE']
+enabled-extensions=$GREETER_EXTS
 EOF
 rm -rf /usr/share/gnome-shell/extensions/{grid,blackhole}-live@pan.local
-EXT=/usr/share/gnome-shell/extensions/$LIVE
-cp -r "$HERE/../gnome-extensions/files/$LIVE" "$EXT"
-cp "$HERE/themes/$THEME.palette" "$EXT/palette"
-if [ "$BACKDROP" = ember ] && [ -f "$EMBER_BASE" ]; then cp "$EMBER_BASE" "$EXT/ember.png"; fi
-chmod -R a+rX "$EXT"
-echo "gdm: $LIVE enabled on the login screen"
+if [ "$BACKDROP" != ember ]; then
+    EXT=/usr/share/gnome-shell/extensions/$LIVE
+    cp -r "$HERE/../gnome-extensions/files/$LIVE" "$EXT"
+    cp "$HERE/themes/$THEME.palette" "$EXT/palette"
+    chmod -R a+rX "$EXT"
+fi
+echo "gdm: login screen extensions $GREETER_EXTS"
 dconf compile /var/lib/gdm3/greeter-dconf-defaults /usr/share/gdm/dconf
 
 # Avatar for the greeter list.
@@ -172,8 +184,9 @@ fi
 # (Ubuntu ships it hidden with a 0s timeout).
 {
     mkdir -p /boot/grub/themes/ares
+    # 00_header loads every .pf2 in the folder, so old fonts must not stay.
+    rm -f /boot/grub/themes/ares/*
     cp "$F"/grub/ares/* /boot/grub/themes/ares/
-    [ "$BACKDROP" = ember ] && cp "$F/grub/ember.png" /boot/grub/themes/ares/background.png
     cp /etc/default/grub "$BK/grub.default"
     set_grub() {  # set_grub KEY VALUE: replace or append in /etc/default/grub
         if grep -q "^#\?$1=" /etc/default/grub; then
@@ -187,7 +200,7 @@ fi
     set_grub GRUB_TIMEOUT 5
     set_grub GRUB_GFXMODE 1920x1200,1920x1080,auto
     # After an entry is picked GRUB drops to its terminal, which is black unless
-    # it has a background: give it the same grid frame, and hand that framebuffer
+    # it has a background: give it the same picture, and hand that framebuffer
     # to the kernel untouched, so the picture holds until the splash animates it.
     set_grub GRUB_BACKGROUND /boot/grub/themes/ares/background.png
     set_grub GRUB_GFXPAYLOAD_LINUX keep

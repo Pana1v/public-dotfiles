@@ -1,6 +1,6 @@
 /* Rice additions for the GDM login screen, appended to the distro's GDM theme
- * by system-rice.sh. Grid background and the same look as the lock screen.
- * Space Mono is user-local; the greeter falls back to JetBrains Mono. */
+ * by system-rice.sh, which also installs the fonts and draws rice-grid.png (the
+ * grid, or a still of the rain on the ember backdrop). */
 #lockDialogGroup {
   background: #0a0506 url("resource:///org/gnome/shell/theme/rice-grid.png");
   background-size: cover;
@@ -9,21 +9,17 @@
 .login-dialog { background-color: transparent; }
 .login-dialog-logo-bin { width: 0; height: 0; padding: 0; }
 .login-dialog .user-icon {
-  border-radius: 0;
+  border-radius: 18px;
   border: 1px solid #ff1f3d;
-  box-shadow: 0 0 28px #ff1f3d77;
+  box-shadow: none;
   background-color: #0a0506;
 }
 .login-dialog .user-widget-label,
 .login-dialog .login-dialog-user-list-item .user-widget-label {
-  font-family: "Space Mono", "JetBrains Mono", monospace;
+  font-family: "Space Mono";
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 1px;
   color: #ffe9eb;
-}
-.login-dialog .login-dialog-user-list-item:focus .user-icon,
-.login-dialog .login-dialog-user-list-item:hover .user-icon {
-  box-shadow: 0 0 36px #ff1f3daa;
 }
 .login-dialog-user-list-item { border-radius: 12px; }
 
@@ -34,12 +30,12 @@
 .unlock-dialog .user-widget.vertical .user-widget-label,
 .login-dialog .user-widget.vertical .user-widget-label { min-width: 30em; text-align: center; }
 .login-dialog-user-list-item:focus,
-.login-dialog-user-list-item:hover { background-color: #2a101399; }
+.login-dialog-user-list-item:hover { background-color: #2a1013; }
 .login-dialog .login-dialog-prompt-entry {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono";
   letter-spacing: 3px;
   border-radius: 99px;
-  background-color: #1a0b0dcc;
+  background-color: #1a0b0d;
   color: #ffe9eb;
   border: 1px solid #2a1013;
   box-shadow: none;
@@ -58,4 +54,4 @@
 .login-dialog .button:hover { background-color: #4a161b; }
 .login-dialog-message-error { color: #ff3b1f; }
 #panel, #panel.login-screen { background-color: transparent; }
-#panel .clock { font-family: "Space Mono", "JetBrains Mono", monospace; font-weight: 700; color: #ffe9eb; }
+#panel .clock { font-family: "Doto"; font-weight: 900; font-size: 15px; color: #ffe9eb; }
