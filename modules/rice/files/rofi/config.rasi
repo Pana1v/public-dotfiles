@@ -20,7 +20,7 @@ configuration {
     display-filebrowser: "FILES";
     /* Generic name dimmed on the same line ("Brave  Web Browser"). A second
        line overflowed the one-line row height and got clipped by the pill. */
-    drun-display-format: "{name}[<span alpha='45%'>  {generic}</span>]";
+    drun-display-format: "{name}[<span alpha='75%'>  {generic}</span>]";
 
     /* Fuzzy matching ranked by fzf's scorer. With an empty query drun still
        lists by launch history, so frequent apps stay on top. */

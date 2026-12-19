@@ -50,7 +50,7 @@
 .message .message-header { color: #4caf50; }
 .message .message-header .message-header-content .event-time {
   font-family: "Space Mono";
-  color: #2e7d32;
+  color: #4caf50;
 }
 .message .message-box .message-content .message-title { color: #b6ffb6; }
 .message .message-box .message-content .message-body { color: #8fdc8f; }
@@ -65,7 +65,7 @@
 
 /* ── Message list chrome ───────────────────────────────────────────── */
 .message-list { border-color: #0f2a12; }
-.message-list .message-list-placeholder { color: #2e7d32; }
+.message-list .message-list-placeholder { color: #4caf50; }
 
 /* ── Calendar column ───────────────────────────────────────────────── */
 .datemenu-today-button,
@@ -121,7 +121,7 @@
 }
 .calendar .calendar-month-header .pager-button,
 .calendar .calendar-day { border-radius: 99px; }
-.calendar .calendar-day-heading { color: #2e7d32; }
+.calendar .calendar-day-heading { color: #4caf50; }
 .calendar .calendar-day {
   font-family: "Space Mono";
   font-weight: normal;
@@ -244,7 +244,7 @@
   font-family: "Doto";
   font-weight: 900;
   font-size: 15px;
-  color: #2e7d32;
+  color: #4caf50;
 }
 .ws-dot {
   width: 5px;
@@ -592,7 +592,7 @@
   box-shadow: none;
 }
 .search-entry StIcon { color: #4caf50; }
-.search-entry StLabel.hint-text { color: #2e7d32; }
+.search-entry StLabel.hint-text { color: #4caf50; }
 
 /* Search results: a card of 12px rows, mono status text. */
 .search-section-content {
@@ -616,8 +616,8 @@
 .list-search-result .list-search-result-title { color: #b6ffb6; }
 .list-search-result .list-search-result-description { color: #4caf50; }
 .search-statustext {
-  font-family: "Space Mono", monospace;
-  color: #2e7d32;
+  font-family: "Space Mono";
+  color: #4caf50;
 }
 
 /* Workspace previews and window labels in the overview. */
