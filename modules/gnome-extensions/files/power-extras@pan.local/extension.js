@@ -1,10 +1,12 @@
-// Power Extras: two small additions to Quick Settings.
+// Power Extras: small additions to Quick Settings and the panel.
 //
 //   - The battery pill gets a subtitle with UPower's estimate: "2h 10m left"
 //     on battery, "46m to full" while charging.
 //   - The power menu gets "Restart to UEFI Setup" (logind allows it for the
 //     session, no root) and "Restart to Windows" (needs the helper installed
 //     by modules/rice/reboot-targets.sh; hidden until it exists).
+//   - At 15% or lower, off the charger, the panel's bottom line and the battery
+//     turn amber (classes low-battery and power-low in gnome-shell.css).
 //
 // Both restart items act at once, no confirmation dialog.
 import Gio from 'gi://Gio';
@@ -15,6 +17,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
+const LOW_PERCENT = 15;
 const WINDOWS_HELPER = '/usr/local/sbin/reboot-to-windows';
 
 function duration(seconds) {
@@ -65,6 +68,7 @@ export default class PowerExtras extends Extension {
             for (const [obj, id] of this._ids)
                 obj.disconnect(id);
             this._toggle.subtitle = null;
+            this._setLow(false);
         }
         this._items?.forEach(i => i.destroy());
         this._toggle = null;
@@ -111,8 +115,16 @@ export default class PowerExtras extends Extension {
         syncWindows();
     }
 
+    _setLow(low) {
+        const change = low ? 'add_style_class_name' : 'remove_style_class_name';
+        Main.panel[change]('low-battery');
+        Main.panel.statusArea.quickSettings._system[change]('power-low');
+    }
+
     _syncEta() {
         const proxy = this._toggle?._proxy;
+        this._setLow(!!proxy?.IsPresent && proxy.State === UPower.DeviceState.DISCHARGING &&
+            proxy.Percentage <= LOW_PERCENT);
         if (!proxy || !proxy.IsPresent) {
             if (this._toggle)
                 this._toggle.subtitle = null;

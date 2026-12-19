@@ -225,6 +225,11 @@
 .cet-card-diff { color: #4caf50; }
 #panel .panel-button.clock-display .messages-indicator { color: #00ff41; }
 
+/* Battery at 15% or lower, off the charger (power-extras@pan.local). */
+#panel.low-battery { box-shadow: inset 0 -1px 0 #c6ff00; }
+#panel #panelRight .power-low .system-status-icon,
+#panel #panelRight .power-low StLabel { color: #c6ff00 !important; }
+
 /* Tray icons in the conky "faint" tone so the clock and numbers lead. */
 #panel #panelRight .panel-button,
 #panel #panelRight .system-status-icon { color: #66ff99 !important; }
