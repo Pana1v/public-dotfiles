@@ -1,0 +1,6 @@
+{
+  "uuid": "key-hints@pan.local",
+  "name": "Key Hints",
+  "description": "Hold Super for half a second to see a keyboard map of the shortcuts that work right now. Add Shift, Ctrl or Alt to see those.",
+  "shell-version": ["46", "47", "48", "49", "50"]
+}

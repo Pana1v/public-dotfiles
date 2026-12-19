@@ -1,0 +1,73 @@
+# Every shortcut worth showing, for two readers: the map on held Super (this
+# extension) and the searchable list on Super+/ (rofi/scripts/keys.py).
+# Keys are looked up live, so a rebind shows up by itself; an unbound row hides.
+#
+# Tab-separated: group, schema, key, flags, map label (10 characters), description
+#   key    ending in -N stands for 1 to 9
+#   schema "-" means the key column is the shortcut itself (Terminator's own keys)
+#   flags  w = only useful with a window focused
+APPS	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding	rofi-super-r		launcher	Open the launcher
+APPS	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding	rofi-keys		all keys	Search every shortcut (this list)
+APPS	org.gnome.shell.keybindings	toggle-application-view		apps	App grid
+APPS	org.gnome.settings-daemon.plugins.media-keys	www		browser	Browser
+APPS	org.gnome.settings-daemon.plugins.media-keys	home		files	Files (home folder)
+APPS	org.gnome.settings-daemon.plugins.media-keys	terminal		terminal	New terminal
+APPS	org.gnome.settings-daemon.plugins.media-keys	email		mail	Mail
+APPS	org.gnome.shell.extensions.clip-deck	toggle		clipboard	Clipboard history
+APPS	org.gnome.shell.keybindings	switch-to-application-N		app N	Open or focus dock app N
+APPS	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding	openwhispr		dictate	Dictation on or off
+APPS	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding	openwhispr-agent		agent	Dictation agent
+WINDOW	org.gnome.desktop.wm.keybindings	close	w	close	Close the window
+WINDOW	org.gnome.desktop.wm.keybindings	toggle-maximized	w	maximise	Maximise or restore the window
+WINDOW	org.gnome.desktop.wm.keybindings	minimize	w	minimise	Minimise the window
+WINDOW	org.gnome.desktop.wm.keybindings	show-desktop		desktop	Show the desktop
+WINDOW	org.gnome.desktop.wm.keybindings	always-on-top	w	on top	Keep the window on top
+WINDOW	org.gnome.desktop.wm.keybindings	toggle-on-all-workspaces	w	everywhere	Show the window on every workspace
+WINDOW	org.gnome.desktop.wm.keybindings	switch-applications		switch	Switch apps
+WINDOW	org.gnome.desktop.wm.keybindings	switch-windows		windows	Switch windows
+WINDOW	org.gnome.desktop.wm.keybindings	switch-group	w	same app	Switch windows of this app
+FOCUS	org.gnome.shell.extensions.pop-shell	focus-left	w	left	Focus the window on the left
+FOCUS	org.gnome.shell.extensions.pop-shell	focus-down	w	down	Focus the window below
+FOCUS	org.gnome.shell.extensions.pop-shell	focus-up	w	up	Focus the window above
+FOCUS	org.gnome.shell.extensions.pop-shell	focus-right	w	right	Focus the window on the right
+TILING	org.gnome.shell.extensions.pop-shell	toggle-tiling		tiling	Tiling on or off
+TILING	org.gnome.shell.extensions.pop-shell	toggle-floating	w	float	Float or tile this window
+TILING	org.gnome.shell.extensions.pop-shell	tile-orientation	w	turn split	Turn the split: side by side or stacked
+TILING	org.gnome.shell.extensions.pop-shell	tile-enter	w	arrange	Arrange mode: move, swap and resize with keys
+ARRANGE MODE	org.gnome.shell.extensions.pop-shell	tile-move-left			Move (any arrow)
+ARRANGE MODE	org.gnome.shell.extensions.pop-shell	tile-swap-left			Swap (any arrow)
+ARRANGE MODE	org.gnome.shell.extensions.pop-shell	tile-resize-left			Resize (any arrow)
+ARRANGE MODE	org.gnome.shell.extensions.pop-shell	toggle-stacking			Stack windows as tabs
+ARRANGE MODE	org.gnome.shell.extensions.pop-shell	tile-accept			Apply
+ARRANGE MODE	org.gnome.shell.extensions.pop-shell	tile-reject			Cancel
+WORKSPACES	org.gnome.desktop.wm.keybindings	switch-to-workspace-N		go to N	Go to workspace N
+WORKSPACES	org.gnome.desktop.wm.keybindings	move-to-workspace-N	w	send to N	Move the window to workspace N
+WORKSPACES	org.gnome.desktop.wm.keybindings	switch-to-workspace-left		previous	Previous workspace
+WORKSPACES	org.gnome.desktop.wm.keybindings	switch-to-workspace-right		next	Next workspace
+WORKSPACES	org.gnome.desktop.wm.keybindings	move-to-workspace-left	w	send left	Move the window one workspace left
+WORKSPACES	org.gnome.desktop.wm.keybindings	move-to-workspace-right	w	send right	Move the window one workspace right
+WORKSPACES	org.gnome.desktop.wm.keybindings	switch-to-workspace-1		first	First workspace
+WORKSPACES	org.gnome.desktop.wm.keybindings	switch-to-workspace-last		last	Last workspace
+WORKSPACES	org.gnome.shell.extensions.pop-shell	pop-workspace-up	w	send up	Move the window one workspace up
+WORKSPACES	org.gnome.shell.extensions.pop-shell	pop-workspace-down	w	send down	Move the window one workspace down
+WORKSPACES	org.gnome.shell.extensions.pop-shell	pop-monitor-left	w	monitor ←	Move the window to the left screen
+WORKSPACES	org.gnome.shell.extensions.pop-shell	pop-monitor-right	w	monitor →	Move the window to the right screen
+SYSTEM	org.gnome.shell.keybindings	toggle-quick-settings		settings	Quick settings
+SYSTEM	org.gnome.shell.keybindings	toggle-message-tray		alerts	Notifications and calendar
+SYSTEM	org.gnome.shell.keybindings	focus-active-notification		read alert	Focus the open notification
+SYSTEM	org.gnome.settings-daemon.plugins.media-keys	screensaver		lock	Lock the screen
+SYSTEM	org.gnome.settings-daemon.plugins.media-keys	logout		log out	Log out
+SYSTEM	org.gnome.mutter.keybindings	switch-monitor		displays	Switch display layout
+SYSTEM	org.gnome.desktop.wm.keybindings	switch-input-source		keyboard	Next keyboard layout
+SYSTEM	org.gnome.desktop.wm.keybindings	panel-run-dialog		run	Run a command
+SCREENSHOT	org.gnome.shell.keybindings	show-screenshot-ui			Screenshot: pick an area, window or screen
+SCREENSHOT	org.gnome.shell.keybindings	screenshot			Screenshot of the whole screen
+SCREENSHOT	org.gnome.shell.keybindings	screenshot-window			Screenshot of the window
+SCREENSHOT	org.gnome.shell.keybindings	show-screen-recording-ui			Record the screen
+TERMINAL	-	<Alt>h			Focus the pane left (Alt+h j k l for all four)
+TERMINAL	-	<Control><Shift>e			Split side by side
+TERMINAL	-	<Control><Shift>o			Split top and bottom
+TERMINAL	-	<Control><Shift>x			Zoom this pane, and back
+TERMINAL	-	<Control><Shift>w			Close this pane
+TERMINAL	-	<Control><Shift>t			New tab
+TERMINAL	-	<Alt>1			Go to tab 1 (Alt+1 to Alt+9)

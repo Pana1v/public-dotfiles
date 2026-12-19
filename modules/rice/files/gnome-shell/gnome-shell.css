@@ -821,3 +821,30 @@
 .screenshot-ui-capture-button:focus .screenshot-ui-capture-button-circle { background-color: #00ff41; }
 .screenshot-ui-capture-button:cast .screenshot-ui-capture-button-circle { background-color: #ff3b3b; }
 
+/* ── Keyboard map on held Super (key-hints@pan.local) ──────────────── */
+/* Live keys are lit; core ones (actions.tsv) are lit brighter. */
+.key-hints-dim { background-color: #010301; }
+.key-hints {
+  background-color: #071007;
+  border: 1px solid #0f2a12;
+  border-radius: 18px;
+  padding: 30px;
+  spacing: 10px;
+  font-family: "Space Mono";
+}
+.key-hints-row { spacing: 10px; }
+.key-cell {
+  border: 1px solid #0a1a0b;
+  border-radius: 12px;
+  background-color: #050a05;
+  padding: 10px;
+  spacing: 8px;
+}
+.key-name { font-size: 19px; font-weight: 700; color: #4caf50; }
+.key-action { font-size: 13px; color: #8fdc8f; }
+.key-cell.live { background-color: #0f2a12; border-color: #1f5c25; }
+.key-cell.live .key-name { color: #b6ffb6; }
+.key-cell.core { background-color: #14451a; border-color: #4caf50; }
+.key-cell.core .key-action { color: #b6ffb6; }
+.key-cell.held { background-color: #00ff41; border-color: #00ff41; }
+.key-cell.held .key-name { color: #000000; }
