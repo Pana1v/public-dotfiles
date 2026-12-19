@@ -7,16 +7,20 @@
 #      reads load options as the path of the next loader, fails on the junk,
 #      then falls back to grubx64.efi. Recreate that entry without the blob and
 #      put a clean "The Grid" entry first.
-#   2. Plymouth: the "Ares Grid" splash (moving grid) instead of the vendor logo.
-#      Steps 2-4 recolour their assets for the machine's palette (RICE_THEME).
-#   3. GDM: no Ubuntu logo, grid background, lock-screen styling, X avatar.
-#   4. GRUB: grid background (no stray L line), menu at the panel's 1920x1200.
-#   Steps 3-4 use the black hole instead of the grid when RICE_BACKDROP=ember.
+#   2. Plymouth: a moving splash instead of the vendor logo.
+#   3. GDM: no Ubuntu logo, lock-screen styling, X avatar.
+#   4. GRUB: dotted countdown and menu at the panel's 1920x1200.
+#   5. Text console: the palette's 16 colours.
+#   Steps 2-5 follow the machine's palette (RICE_THEME) and RICE_BACKDROP:
+#     grid   Tron grid on all three (live on the greeter)
+#     ember  faint dotted black hole in GRUB, rain in the splash and greeter
 #
 # Step 1 rewrites firmware boot entries for one specific HP laptop, so it only
-# runs with --firmware. Steps 2-4 are safe on any machine.
+# runs with --firmware. Steps 2-5 are safe on any machine.
 #
-#   sudo ./system-rice.sh              splash, greeter / lock screen, GRUB theme
+# Root's copies do not follow switch-theme.sh: run this again after a switch.
+#
+#   sudo ./system-rice.sh              splash, greeter, GRUB theme, console
 #   sudo ./system-rice.sh --firmware   also step 1
 #
 # Backups land in /root/rice-backup-<timestamp>/.
@@ -207,8 +211,24 @@ fi
     update-grub
 }
 
+# ---- 5. Text console -------------------------------------------------------------------
+# /etc/vtrgb holds three lines (red, green, blue) of 16 values; setvtrgb.service
+# loads it at boot. Same order as the terminal palette.
+VTRGB=/etc/console-setup/vtrgb.rice
+python3 -I - "$HERE/themes/$THEME.palette" > "$VTRGB" <<'PY'
+import sys
+p = dict(l.split()[:2] for l in open(sys.argv[1]) if len(l.split()) >= 2 and l.split()[1].startswith("#"))
+roles = ("black red ansi_green yellow ansi_blue magenta ansi_cyan fg2 "
+         "dim2 red ansi_green yellow ansi_blue magenta ansi_cyan fg").split()
+for i in (1, 3, 5):
+    print(",".join(str(int(p[r][i:i + 2], 16)) for r in roles))
+PY
+update-alternatives --quiet --install /etc/vtrgb vtrgb "$VTRGB" 20
+update-alternatives --quiet --set vtrgb "$VTRGB"
+echo "console: $THEME colours"
+
 echo
 echo "done. Reboot to see the splash and greeter."
-echo "undo: update-alternatives --auto default.plymouth; update-alternatives --auto gdm-theme.gresource;"
+echo "undo: update-alternatives --remove default.plymouth $PDIR/$SPLASH.plymouth; update-alternatives --remove gdm-theme.gresource /usr/share/gnome-shell/theme/Rice/gnome-shell-theme.gresource; update-alternatives --remove vtrgb $VTRGB;"
 echo "      cp $BK/grub.default /etc/default/grub && update-grub;"
-echo "      rm -r /usr/share/gdm/dconf/95-rice /usr/share/gnome-shell/extensions/$LIVE; dconf compile /var/lib/gdm3/greeter-dconf-defaults /usr/share/gdm/dconf; update-initramfs -u"
+echo "      rm -rf /usr/share/gdm/dconf/95-rice /usr/share/gnome-shell/extensions/$LIVE; dconf compile /var/lib/gdm3/greeter-dconf-defaults /usr/share/gdm/dconf; update-initramfs -u"

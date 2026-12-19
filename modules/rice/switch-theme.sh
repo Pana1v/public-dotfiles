@@ -321,3 +321,4 @@ if [ -x "$HOME/.spicetify/spicetify" ]; then
 fi
 
 echo "now on $TARGET. Restart Terminator, Files, Claude Code and your browsers to see their new colors."
+echo "GRUB, the boot splash, the login screen and the text console are root's copies: sudo $MOD/system-rice.sh"
