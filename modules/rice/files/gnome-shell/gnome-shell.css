@@ -56,6 +56,27 @@
 .message .message-box .message-content .message-body { color: #8fdc8f; }
 .message .message-box .message-icon.message-themed-icon { border-radius: 99px; }
 
+/* Plain buttons in popups: Yaru greys become the plate fill. */
+.button,
+.icon-button,
+.quick-settings .icon-button,
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .pager-button,
+.message .message-header .message-expand-button,
+.message .message-header .message-close-button,
+.message-notification-group .message-collapse-button {
+  background-color: #0a1a0b;
+  color: #b6ffb6;
+}
+.button:hover,
+.icon-button:hover,
+.quick-settings .icon-button:hover,
+.calendar .calendar-month-header .calendar-month-label:hover,
+.calendar .calendar-month-header .pager-button:hover,
+.message .message-header .message-expand-button:hover,
+.message .message-header .message-close-button:hover,
+.message-notification-group .message-collapse-button:hover { background-color: #14451a; }
+
 /* Round buttons inside messages and the list controls. */
 .message .message-header .message-expand-button,
 .message .message-header .message-close-button,
@@ -97,7 +118,6 @@
   font-family: "Space Mono";
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1px;
   color: #4caf50;
 }
 .events-button .events-box .events-title,
@@ -112,6 +132,13 @@
 .weather-button .weather-box .weather-grid .weather-forecast-time {
   font-family: "Space Mono";
 }
+.world-clocks-button .world-clocks-grid .world-clocks-time {
+  font-family: "Doto";
+  font-size: 18px;
+  font-weight: 900;
+  color: #b6ffb6;
+}
+.world-clocks-button .world-clocks-grid .world-clocks-timezone { color: #4caf50; }
 
 /* Month grid: round day cells, today a solid accent dot. */
 .calendar .calendar-month-header .calendar-month-label {
@@ -125,9 +152,15 @@
 .calendar .calendar-day {
   font-family: "Space Mono";
   font-weight: normal;
+  background-color: transparent;
+  color: #b6ffb6;
 }
-.calendar .calendar-day.calendar-weekend { color: #4caf50; }
-.calendar .calendar-day.calendar-other-month { color: #2e7d32; }
+.calendar .calendar-day:hover { background-color: #0f2a12; }
+.calendar .calendar-day:focus,
+.calendar .calendar-day:selected { background-color: #14451a; }
+.calendar .calendar-day-heading { background-color: transparent; }
+.calendar .calendar-day.calendar-weekend { color: #8fdc8f; }
+.calendar .calendar-day.calendar-other-month { color: #4caf50; }
 .calendar .calendar-day.calendar-today,
 .calendar .calendar-day.calendar-today:hover {
   background-color: #00ff41 !important;
@@ -670,3 +703,101 @@
 
 /* Unread dot in the accent. */
 #panel .panel-button.clock-display .messages-indicator { color: #00ff41; }
+
+/* ── Dialogs: password, power off, run, logout ─────────────────────── */
+.modal-dialog {
+  background-color: #071007;
+  border: 1px solid #0f2a12;
+  border-radius: 18px;
+  box-shadow: none;
+  padding: 28px;
+  color: #8fdc8f;
+}
+.message-dialog-content .message-dialog-title,
+.dialog-list .dialog-list-title {
+  font-family: "Space Mono";
+  font-size: 18px;
+  font-weight: 700;
+  color: #b6ffb6;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button {
+  border-radius: 99px;
+  background-color: #0f2a12;
+  color: #b6ffb6;
+  border: 1px solid #0f2a12;
+  font-weight: 600;
+  transition-duration: 120ms;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover { background-color: #14451a; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus:hover {
+  background-color: #14451a;
+  border-color: #00ff41;
+  box-shadow: none !important;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:insensitive { color: #4caf50; }
+.modal-dialog StEntry {
+  font-family: "Space Mono";
+  border-radius: 99px;
+  background-color: #0a1a0b;
+  color: #b6ffb6;
+  border: 1px solid #0f2a12;
+  box-shadow: none;
+  padding: 10px 18px;
+  caret-color: #00ff41;
+  selection-background-color: #14451a;
+  selected-color: #b6ffb6;
+}
+.modal-dialog StEntry:focus { border-color: #00ff41; box-shadow: none !important; }
+.prompt-dialog .prompt-dialog-error-label,
+.end-session-dialog .end-session-dialog-battery-warning {
+  color: #c6ff00;
+  background-color: #0a1a0b;
+  border-radius: 12px;
+}
+.prompt-dialog .prompt-dialog-info-label { color: #8fdc8f; background-color: #0a1a0b; border-radius: 12px; }
+.run-dialog .run-dialog-description { color: #4caf50; }
+
+/* ── Alt-Tab, workspace popup, screenshot panel ────────────────────── */
+.switcher-list,
+.workspace-switcher,
+.screenshot-ui-panel,
+.resize-popup {
+  background-color: #071007;
+  border: 1px solid #0f2a12;
+  border-radius: 18px;
+  box-shadow: none;
+  color: #8fdc8f;
+}
+.switcher-list { padding: 14px; font-family: "Space Mono"; }
+.switcher-list .item-box {
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #071007;
+  color: #8fdc8f;
+}
+.switcher-list .item-box:selected,
+.switcher-list .item-box:selected:hover {
+  background-color: #14451a;
+  border-color: #00ff41;
+  color: #b6ffb6;
+}
+.switcher-list .thumbnail { border-radius: 12px; }
+.switcher-list .separator { background: #14451a; }
+.switcher-arrow { border-color: #00ff41; color: #00ff41; }
+
+.screenshot-ui-type-button {
+  background-color: #071007;
+  border-radius: 12px;
+  color: #8fdc8f;
+}
+.screenshot-ui-type-button:hover { background-color: #0f2a12; color: #b6ffb6; }
+.screenshot-ui-type-button:checked,
+.screenshot-ui-type-button:checked:hover { background-color: #14451a; color: #b6ffb6; }
+.screenshot-ui-capture-button { border-color: #b6ffb6; }
+.screenshot-ui-capture-button .screenshot-ui-capture-button-circle { background-color: #b6ffb6; }
+.screenshot-ui-capture-button:hover .screenshot-ui-capture-button-circle,
+.screenshot-ui-capture-button:focus .screenshot-ui-capture-button-circle { background-color: #00ff41; }
+.screenshot-ui-capture-button:cast .screenshot-ui-capture-button-circle { background-color: #ff3b3b; }
+
