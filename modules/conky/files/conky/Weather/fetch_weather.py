@@ -25,6 +25,14 @@ def desc(entry: dict) -> str:
     return entry["weatherDesc"][0]["value"].strip()
 
 
+def clock24(text):
+    """'06:35 PM' -> '18:35'; polar days say "No sunrise", kept as they are."""
+    try:
+        return datetime.strptime(text, "%I:%M %p").strftime("%H:%M")
+    except ValueError:
+        return text
+
+
 def main() -> None:
     req = urllib.request.Request(URL, headers={"User-Agent": "curl/8"})
     try:
@@ -55,7 +63,7 @@ def main() -> None:
         f"{now['humidity']}\t{now['windspeedKmph']}\t{rain_now}"
     )
     astro = days[0]["astronomy"][0]
-    print(f"S\t{astro['sunrise']}\t{astro['sunset']}")
+    print(f"S\t{clock24(astro['sunrise'])}\t{clock24(astro['sunset'])}")
 
     for hour, h in slots[1:HOURLY_SLOTS + 1]:
         print(f"H\t{hour:02d}:00\t{h['tempC']}\t{h['chanceofrain']}")
