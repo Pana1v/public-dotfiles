@@ -3,7 +3,8 @@
  * dark tinted cards, 18px popovers, 12px rows, 99px pills for
  * toggles and buttons, hairline edges, Space Mono labels, accent red for
  * state, no shadows. Hexes are palette roles. St ignores 8-digit (alpha) hex, so
- * every colour is plain 6-digit, which switch-theme.sh recolours. */
+ * every colour is plain 6-digit, which switch-theme.sh recolours. It also
+ * rejects a font-family list and falls back to the system font: one name only. */
 @import url("base.css");
 
 /* ── Cards: banners, the drawer, menus, quick settings, OSD ────────── */
@@ -140,10 +141,11 @@
  * Left to right: workspaces (01 02 ..), machine (dotted graphs), the
  * dot-matrix clock, then tray icons and the system menu. Buttons have no
  * box; hover lays a card behind them, an open menu lights red. */
+/* !important: Yaru forces its own grey on these. */
 #panel {
-  background-color: #050a05;
+  background-color: #050a05 !important;
   box-shadow: inset 0 -1px 0 #0a1a0b;
-  font-family: "Space Mono", monospace;
+  font-family: "Space Mono";
   font-weight: normal;
 }
 #panel .panel-button {
@@ -159,7 +161,7 @@
 
 /* Clock: dot-matrix, like the conky big numerals. */
 #panel .panel-button.clock-display .clock {
-  font-family: "Doto", "Space Mono", monospace;
+  font-family: "Doto";
   font-weight: 900;
   font-size: 15px;
   color: #b6ffb6;
@@ -169,8 +171,10 @@
 #panel .panel-button.clock-display .messages-indicator { color: #00ff41; }
 
 /* Tray icons in the conky "faint" tone so the clock and numbers lead. */
-#panel #panelRight .panel-button { color: #66ff99; }
-#panel #panelRight .panel-button:hover { color: #b6ffb6; }
+#panel #panelRight .panel-button,
+#panel #panelRight .system-status-icon { color: #66ff99 !important; }
+#panel #panelRight .panel-button:hover,
+#panel #panelRight .panel-button:hover .system-status-icon { color: #b6ffb6 !important; }
 
 /* Music strip: a small conky card. */
 #panel .spotify-deck-indicator {
@@ -237,7 +241,7 @@
 }
 .ws-number-box { spacing: 5px; }
 .ws-label {
-  font-family: "Doto", "Space Mono", monospace;
+  font-family: "Doto";
   font-weight: 900;
   font-size: 15px;
   color: #2e7d32;
@@ -336,7 +340,7 @@
 /* Password entry: pill with a hairline, accent edge when focused */
 .unlock-dialog .login-dialog-prompt-entry,
 .login-dialog .login-dialog-prompt-entry {
-  font-family: "Space Mono", monospace;
+  font-family: "Space Mono";
   font-size: 13px;
   letter-spacing: 3px;
   border-radius: 99px;
@@ -355,13 +359,13 @@
 }
 .unlock-dialog .login-dialog-prompt-label,
 .login-dialog .login-dialog-prompt-label {
-  font-family: "Space Mono", sans-serif;
+  font-family: "Space Mono";
   color: #4caf50;
 }
 
 /* Status line: wrong password is an error, so red; the rest stays grey */
 .login-dialog-message {
-  font-family: "Space Mono", sans-serif;
+  font-family: "Space Mono";
   color: #4caf50;
 }
 .login-dialog-message-warning,
@@ -399,7 +403,7 @@
 .osd-window .osd-monitor-label { color: #00ff41; }
 .osd-window .number-label,
 .osd-window StLabel {
-  font-family: "Space Mono", sans-serif;
+  font-family: "Space Mono";
   font-weight: 700;
   letter-spacing: 1px;
   color: #b6ffb6;
@@ -466,7 +470,7 @@
 
 /* Battery estimate under the percentage (power-extras@pan.local). */
 .power-item .quick-toggle-subtitle {
-  font-family: "Space Mono", monospace;
+  font-family: "Space Mono";
   font-size: 10px;
   color: #4caf50;
 }
@@ -548,7 +552,7 @@
 }
 .app-folder-dialog .folder-name-container .folder-name-label,
 .app-folder-dialog .folder-name-container .folder-name-entry {
-  font-family: "Space Mono", sans-serif;
+  font-family: "Space Mono";
   font-weight: 700;
   letter-spacing: 3px;
   color: #b6ffb6;
@@ -580,7 +584,7 @@
   caret-color: #00ff41;
   selection-background-color: #14451a;
   selected-color: #b6ffb6;
-  font-family: "Space Mono", monospace;
+  font-family: "Space Mono";
 }
 .search-entry:hover { background-color: #0f2a12; }
 .search-entry:focus {
@@ -626,7 +630,7 @@
   border-radius: 99px !important;
   background-color: #071007;
   color: #b6ffb6;
-  font-family: "Space Mono", monospace;
+  font-family: "Space Mono";
   font-size: 11px;
   border: 1px solid #0f2a12;
 }
