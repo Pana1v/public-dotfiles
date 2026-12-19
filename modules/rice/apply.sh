@@ -69,6 +69,9 @@ for dir in gtk-3.0 gtk-4.0; do
     done
 done
 run gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Manrope Bold 10'
+gset org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 10'
+# Yaru's sounds ship with Ubuntu; elsewhere keep what is there.
+[ ! -d /usr/share/sounds/Yaru ] || gset org.gnome.desktop.sound theme-name Yaru
 
 # Shell theme "Rice": the distro's dark shell theme plus the conky HUD look on
 # notifications. gnome-shell.css imports base.css, written here per machine

@@ -282,7 +282,8 @@
 /* Fill, text and radius come from dynamic-music-pill gsettings. */
 .pill-body,
 .music-pill-expanded {
-  border-image: url("brackets.svg") 12;
+  border: 1px solid #0f2a12;
+  border-image: none;
 }
 .music-pill-expanded .expanded-title { font-family: "Space Mono"; letter-spacing: 1px; }
 .music-pill-expanded .progress-time { font-family: "Space Mono"; }

@@ -162,7 +162,7 @@ if [ -d "$PILL_SCHEMAS" ]; then
     pill custom-text-color "$(rgb fg)"
     pill popup-follow-custom-bg true
     pill popup-follow-custom-text true
-    pill border-radius 0
+    pill border-radius 14
     pill popup-follow-radius true
     pill show-pill-border false
     pill target-container 3
