@@ -9,7 +9,7 @@
      icon  Brave                                 (lit row)
      icon  Files
      . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-     APPS  WINDOWS  RUN  CALC  FILES  KEYS  POWER    ESC
+     APPS  WINDOWS  RUN  CALC  FILES  KEYS  POWER   Super+/ keys
 */
 * {
     card:      #071007ff;
@@ -136,7 +136,7 @@ element {
     spacing:       14px;
     border:        1px;
     border-color:  transparent;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 element-icon {
     size:           24px;
@@ -191,12 +191,13 @@ button {
     text-color: @dim;
 }
 button selected {
+    background-color: transparent;
     text-color:   @fg;
     border:       0 0 2px 0;
     border-color: @accent;
 }
 textbox-hint {
-    str:            "TAB  MODE    ESC  CLOSE";
+    str:            "Super+/ keys";
     expand:         false;
     vertical-align: 0.5;
     font:           "Space Mono 9";

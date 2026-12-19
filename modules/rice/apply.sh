@@ -232,7 +232,7 @@ add_rofi_key() {
     run gsettings set "$key" name "$2"
     # Toggle: a second press closes rofi. Without this rofi's pidfile lock just
     # makes the new launch exit, so the key seems dead while a menu is open.
-    run gsettings set "$key" command "sh -c 'pkill -x rofi || env -u WAYLAND_DISPLAY rofi -show drun -normal-window'"
+    run gsettings set "$key" command "sh -c 'pkill -x rofi || env -u WAYLAND_DISPLAY rofi -show $4 -normal-window'"
     run gsettings set "$key" binding "$3"
     local keys
     keys="$(gsettings get $MEDIA_KEYS custom-keybindings)"
@@ -240,8 +240,10 @@ add_rofi_key() {
         run gsettings set $MEDIA_KEYS custom-keybindings "$(python3 -c 'import ast,sys; print(ast.literal_eval(sys.argv[1].replace("@as ", "")) + [sys.argv[2]])' "$keys" "$path")"
     fi
 }
-add_rofi_key rofi 'Rofi launcher' '<Shift><Super>XF86TouchpadOff'
-add_rofi_key rofi-super-r 'Rofi launcher (Super+R)' '<Super>r'
+add_rofi_key rofi 'Rofi launcher' '<Shift><Super>XF86TouchpadOff' drun
+add_rofi_key rofi-super-r 'Rofi launcher (Super+R)' '<Super>r' drun
+# Every shortcut, searchable. pop-shell's launcher gave up this key (gnome module).
+add_rofi_key rofi-keys 'Rofi shortcut list' '<Super>slash' cheatsheet
 
 # ── Qt apps (Dolphin) ──────────────────────────────────────────────────────
 # GNOME does not theme Qt apps; qt5ct feeds them the palette and icon theme.
