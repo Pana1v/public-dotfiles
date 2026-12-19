@@ -2,8 +2,24 @@ import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {MonitorWorkspaceSwitcherPopup} from 'resource:///org/gnome/shell/ui/workspaceSwitcherPopup.js';
+
+// Conky-card numbering: a "lit" dot, then 01, 02 ...
+function numberBox(i, dot, labelClass = '') {
+    const box = new St.BoxLayout({style_class: 'ws-number-box'});
+    if (dot)
+        box.add_child(new St.Widget({style_class: 'ws-dot', y_align: Clutter.ActorAlign.CENTER}));
+    const label = new St.Label({
+        text: String(i + 1).padStart(2, '0'),
+        style_class: labelClass,
+        y_align: Clutter.ActorAlign.CENTER,
+    });
+    label.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+    box.add_child(label);
+    return box;
+}
 
 // Top-left of the panel, numbered like the conky cards:  * 01  02  03
 //   active    red dot + bright number
@@ -13,6 +29,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 // Click a number to go there, click the active one for the overview,
 // scroll over the strip to step through workspaces.
 // The Activities button is hidden, not removed; Super still opens the overview.
+// The popup shown on a workspace switch gets the same dot and numbers.
 export default class WsNumbersExtension extends Extension {
     enable() {
         this._activities = Main.panel.statusArea.activities.container;
@@ -34,9 +51,21 @@ export default class WsNumbersExtension extends Extension {
             [wm, wm.connect('active-workspace-changed', () => this._sync())],
         ];
         this._rebuild();
+
+        this._injections = new InjectionManager();
+        this._injections.overrideMethod(MonitorWorkspaceSwitcherPopup.prototype, 'redisplay',
+            original => function (active) {
+                original.call(this, active);
+                this._list.get_children().forEach((cell, i) => {
+                    cell.child = numberBox(i, i === active);
+                });
+            });
     }
 
     disable() {
+        this._injections.clear();
+        this._injections = null;
+
         for (const [obj, id] of [...this._signals, ...this._wsSignals])
             obj.disconnect(id);
         this._signals = this._wsSignals = null;
@@ -61,22 +90,8 @@ export default class WsNumbersExtension extends Extension {
                 [ws, ws.connect('window-added', () => this._sync())],
                 [ws, ws.connect('window-removed', () => this._sync())]);
 
-            // Conky-card numbering: a red "lit" dot, then 01, 02 ...
-            const content = new St.BoxLayout({style_class: 'ws-number-box'});
-            content.add_child(new St.Widget({
-                style_class: 'ws-dot',
-                y_align: Clutter.ActorAlign.CENTER,
-            }));
-            const label = new St.Label({
-                text: String(i + 1).padStart(2, '0'),
-                style_class: 'ws-label',
-                y_align: Clutter.ActorAlign.CENTER,
-            });
-            label.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
-            content.add_child(label);
-
             const button = new St.Button({
-                child: content,
+                child: numberBox(i, true, 'ws-label'),
                 style_class: 'ws-number',
                 accessible_name: `Workspace ${i + 1}`,
                 y_align: Clutter.ActorAlign.CENTER,
