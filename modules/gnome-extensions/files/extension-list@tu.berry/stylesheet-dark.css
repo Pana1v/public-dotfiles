@@ -7,19 +7,19 @@
 }
 
 .extension-list-label:state-error {
-  color: #c01c28;
+  color: #ff3b3b;
 }
 
 .extension-list-label:state-update {
-  color: #26a269;
+  color: #00e639;
 }
 
 .extension-list-label:state-outdated {
-  color: #cd9309;
+  color: #c6ff00;
 }
 
 .extension-list-label:state-ignored {
-  color: #a8a8aa;
+  color: #4caf50;
 }
 
 .extension-list-label:focus {

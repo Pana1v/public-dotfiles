@@ -118,7 +118,7 @@ class Sparkline extends St.DrawingArea {
         };
 
         const {r, g, b} = this._colorFn(this.latest);
-        const unlit = palette().select ?? {r: 74, g: 22, b: 27};
+        const unlit = palette().select;
         const dot = (c, row) => {
             cr.newSubPath();
             cr.arc(x0 + c * PITCH, y0 - row * PITCH, R, 0, 2 * Math.PI);

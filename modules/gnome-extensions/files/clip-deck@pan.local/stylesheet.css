@@ -13,7 +13,7 @@
   border-radius: 18px;
   background-color: #071007;
   border: 1px solid #0f2a12;
-  font-family: "Space Mono", monospace;
+  font-family: "Space Mono";
   font-size: 10pt;
   color: #b6ffb6;
   spacing: 0;
@@ -39,15 +39,15 @@
   selected-color: #b6ffb6;
 }
 .cd-entry:focus { background-color: transparent; border: none; box-shadow: none; }
-.cd-entry StLabel.hint-text { color: #2e7d32; }
+.cd-entry StLabel.hint-text { color: #4caf50; }
 
 /* ── Filter tabs: lit tab is white with a red underline ── */
 .cd-tabs { spacing: 4px; padding: 0 0 10px 0; }
 .cd-tab { border-radius: 99px; padding: 3px 10px; }
 .cd-tab:hover { background-color: #0a1a0b; }
 .cd-tab-box { spacing: 7px; }
-.cd-tab-name { font-size: 9pt; font-weight: bold; color: #2e7d32; }
-.cd-tab-count { font-family: "Doto", "Space Mono", monospace; font-weight: 500; font-size: 11pt; color: #2e7d32; }
+.cd-tab-name { font-size: 9pt; font-weight: bold; color: #4caf50; }
+.cd-tab-count { font-family: "Doto"; font-weight: 500; font-size: 11pt; color: #4caf50; }
 .cd-tab:hover .cd-tab-name { color: #b6ffb6; }
 .cd-tab:checked { background-color: #0a1a0b; border-bottom: 2px solid #00ff41; }
 .cd-tab:checked .cd-tab-name { color: #b6ffb6; }
@@ -60,7 +60,7 @@
 .cd-body { spacing: 18px; padding: 10px 0; }
 .cd-list-scroll { width: 430px; min-width: 430px; max-width: 430px; }
 .cd-list { spacing: 1px; padding-right: 6px; }
-.cd-empty { color: #2e7d32; padding: 12px; }
+.cd-empty { color: #4caf50; padding: 12px; }
 
 .cd-row { border-radius: 10px; padding: 6px 10px; }
 .cd-row:hover { background-color: #0a1a0b; }
@@ -70,17 +70,17 @@
 }
 .cd-row-box { spacing: 10px; }
 .cd-idx {
-  font-family: "Doto", "Space Mono", monospace;
+  font-family: "Doto";
   font-weight: 500;
   font-size: 11pt;
-  color: #2e7d32;
+  color: #4caf50;
   min-width: 20px;
 }
 .cd-row:selected .cd-idx { color: #b6ffb6; }
 .cd-tag {
   font-size: 8pt;
   font-weight: bold;
-  color: #2e7d32;
+  color: #4caf50;
   min-width: 40px;
 }
 .cd-row:selected .cd-tag { color: #66ff99; }
@@ -109,7 +109,7 @@
   border-radius: 99px;
   background-color: #00ff41;
 }
-.cd-age { font-size: 8pt; color: #2e7d32; min-width: 28px; text-align: right; }
+.cd-age { font-size: 8pt; color: #4caf50; min-width: 28px; text-align: right; }
 
 /* ── Preview: the selected clip at full size ── */
 .cd-preview {
@@ -121,7 +121,7 @@
 }
 .cd-preview-meta { font-size: 8pt; font-weight: bold; color: #66ff99; }
 .cd-preview-text { font-size: 10pt; color: #b6ffb6; }
-.cd-code { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 9pt; color: #8fdc8f; }
+.cd-code { font-family: "JetBrains Mono"; font-size: 9pt; color: #8fdc8f; }
 .cd-preview-image {
   border-radius: 6px;
   background-color: #000000;
@@ -132,7 +132,7 @@
 .cd-hex { spacing: 10px; }
 .cd-hex-swatch { border-radius: 12px; border: 1px solid #0f2a12; }
 .cd-hex-value {
-  font-family: "Doto", "Space Mono", monospace;
+  font-family: "Doto";
   font-weight: 500;
   font-size: 22pt;
   color: #b6ffb6;
@@ -142,4 +142,4 @@
 .cd-hints { spacing: 16px; padding: 10px 2px 0 2px; }
 .cd-hint { spacing: 5px; }
 .cd-hint-key { font-size: 8pt; font-weight: bold; color: #66ff99; }
-.cd-hint-what { font-size: 8pt; color: #2e7d32; }
+.cd-hint-what { font-size: 8pt; color: #4caf50; }

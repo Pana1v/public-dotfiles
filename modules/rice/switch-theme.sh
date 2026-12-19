@@ -45,6 +45,7 @@ if [ "$TARGET" != "$CURRENT" ]; then
         "$DOTFILES"/modules/gnome-extensions/files/sysmon-flair@pan.local/stylesheet.css
         "$DOTFILES"/modules/gnome-extensions/files/sysmon-flair@pan.local/brackets-sm.svg
         "$DOTFILES"/modules/gnome-extensions/files/clip-deck@pan.local/stylesheet.css
+        "$DOTFILES"/modules/gnome-extensions/files/extension-list@tu.berry/stylesheet-dark.css
         "$DOTFILES"/modules/gnome-extensions/files/spotify-deck@pan.local/stylesheet.css
         "$DOTFILES"/modules/cli-tools/files/yazi/theme.toml
         "$DOTFILES"/modules/cli-tools/files/bat/themes/Ares.tmTheme
