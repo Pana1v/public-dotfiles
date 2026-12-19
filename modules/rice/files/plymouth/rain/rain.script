@@ -1,0 +1,113 @@
+# Rain boot splash. Each column drops one strip of glyphs, a whole cell at a
+# time. The strips, bar and prompt are drawn by tools/rain.py for the palette;
+# system-rice.sh does that at install. The colour below is the Ares bg.
+
+Window.SetBackgroundTopColor(0.04, 0.02, 0.024);
+Window.SetBackgroundBottomColor(0.04, 0.02, 0.024);
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+CELL = Math.Int(24 * H / 1200);
+TRAIL = 22;
+STEP = 3;                                   # refreshes per cell (50 Hz)
+
+for (i = 0; i < 8; i++)
+    strip_img[i] = Image("strip" + i + ".png").Scale(CELL, CELL * TRAIL);
+
+COLS = Math.Int(W / CELL) + 1;
+SPAN = Math.Int(H / CELL) + TRAIL + 1;      # cells from just above to just below
+for (c = 0; c < COLS; c++) {
+    drops[c].sprite = Sprite(strip_img[Math.Int(Math.Random() * 7.99)]);
+    drops[c].sprite.SetX(c * CELL);
+    drops[c].sprite.SetZ(-50);
+    drops[c].row = Math.Int(Math.Random() * SPAN);
+    drops[c].every = STEP * (1 + Math.Int(Math.Random() * 2.99));
+    # Quiet behind the bar and prompt.
+    off = (c * CELL - W / 2) / W;
+    if (off < 0) off = 0 - off;
+    drops[c].sprite.SetOpacity(Math.Clamp((off - 0.1) / 0.15, 0.12, 1));
+}
+
+# ---- progress: a dotted bar, emptying on the way down ------------------------
+track_img = Image("track.png");
+bar_img = Image("bar.png");
+BAR_W = bar_img.GetWidth();
+BAR_X = W / 2 - BAR_W / 2;
+track = Sprite(track_img);
+track.SetPosition(BAR_X, H / 2, 10);
+bar = Sprite();
+bar.SetPosition(BAR_X, H / 2, 11);
+
+fun show_progress(p) {
+    w = Math.Int(BAR_W * Math.Clamp(p, 0, 1) / 6) * 6;   # whole dots
+    if (w < 6) {
+        bar.SetOpacity(0);
+    } else {
+        bar.SetImage(bar_img.Crop(0, 0, w, bar_img.GetHeight()));
+        bar.SetOpacity(1);
+    }
+}
+
+mode = Plymouth.GetMode();
+leaving = 0;
+if (mode == "shutdown" || mode == "reboot") leaving = 1;
+
+tick = 0;
+fun refresh_callback() {
+    global.tick = global.tick + 1;
+    for (c = 0; c < COLS; c++) {
+        if (global.tick % drops[c].every == 0) {
+            drops[c].row = drops[c].row + 1;
+            if (drops[c].row >= SPAN) drops[c].row = 0;
+            drops[c].sprite.SetY((drops[c].row - TRAIL) * CELL);
+        }
+    }
+    # shortcut: shutdown reports no progress, so the bar empties over 5 s.
+    if (leaving) show_progress(1 - global.tick / 250);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun progress_callback(duration, p) {
+    if (!leaving) show_progress(p);
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+# ---- password prompt (disk unlock) -------------------------------------------
+prompt_img = Image("prompt.png");
+dot_img = Image("dot.png");
+prompt = Sprite();
+prompt.SetZ(20);
+
+fun display_normal_callback() {
+    prompt.SetOpacity(0);
+    for (i = 0; dots[i]; i++) dots[i].SetOpacity(0);
+}
+
+fun display_password_callback(text, count) {
+    prompt.SetImage(prompt_img);
+    prompt.SetX(W / 2 - prompt_img.GetWidth() / 2);
+    prompt.SetY(H / 2 - 110);
+    prompt.SetOpacity(1);
+    for (i = 0; dots[i]; i++) dots[i].SetOpacity(0);
+    n = count;
+    if (n > 24) n = 24;
+    for (i = 0; i < n; i++) {
+        if (!dots[i]) { dots[i] = Sprite(dot_img); dots[i].SetZ(20); }
+        dots[i].SetX(W / 2 - n * 9 + i * 18);
+        dots[i].SetY(H / 2 - 50);
+        dots[i].SetOpacity(1);
+    }
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+# ---- messages -----------------------------------------------------------------
+message = Sprite();
+message.SetZ(20);
+fun message_callback(text) {
+    img = Image.Text(text, 1, 0.91, 0.92);
+    message.SetImage(img);
+    message.SetX(W / 2 - img.GetWidth() / 2);
+    message.SetY(H - 40);
+}
+Plymouth.SetMessageFunction(message_callback);

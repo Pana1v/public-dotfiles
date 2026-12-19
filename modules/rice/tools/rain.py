@@ -2,7 +2,8 @@
 """Digital rain for the lock screen: one seamless loop of falling glyph columns.
 
     rain.py frames DIR [W H N]     writes DIR/f000.png ... (N frames, default 240)
-    rain.py still OUT.png [W H]    one frame, for previews
+    rain.py still OUT.png [W H]    one frame (login screen background)
+    rain.py plymouth DIR           the boot splash's pieces: falling strips, bar, prompt
 
 Glyphs sit on a fixed grid; each column has a few drops whose bright heads fall
 an exact whole number of loop lengths over the N frames, so frame N wraps to
@@ -23,6 +24,7 @@ GLYPHS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇ�
 CELL = 24          # px per glyph cell at 1200 high; scales with the image height
 TRAIL = 22         # glyphs lit behind each head
 SEED = 1999
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../fonts-cursors/files/fonts")
 
 
 def palette():
@@ -115,9 +117,39 @@ class Rain:
         return Image.composite(dark, img, self.veil)
 
 
+def plymouth(out):
+    """Pieces for plymouth/rain/rain.script, at 1200 high (the script scales them)."""
+    os.makedirs(out, exist_ok=True)
+    rain = Rain(1920, 1200, 240)
+    rnd = random.Random(SEED)
+    for i in range(8):
+        strip = Image.new("RGB", (CELL, CELL * TRAIL), rain.bg)
+        for k in range(TRAIL):   # k = 0 is the bright head, at the bottom
+            lv = rain.levels if k == 0 else int((rain.levels - 1) * (1 - k / TRAIL))
+            strip.paste(rain.sprites[rnd.choice(GLYPHS), lv], (0, CELL * (TRAIL - 1 - k)))
+        strip.save(os.path.join(out, f"strip{i}.png"))
+    for name, colour in (("track", mix(rain.bg, rain.accent, 0.3)), ("bar", rain.accent)):
+        im = Image.new("RGBA", (360 * 4, 4 * 4), rain.accent + (0,))
+        d = ImageDraw.Draw(im)
+        for x in range(0, 360, 6):
+            d.ellipse([(x + 0.4) * 4, 0.4 * 4, (x + 3.6) * 4, 3.6 * 4], fill=colour + (255,))
+        im.resize((360, 4), Image.LANCZOS).save(os.path.join(out, f"{name}.png"))
+    # The initramfs has no fonts: the prompt is a picture.
+    font = ImageFont.truetype(os.path.join(FONTS, "SpaceMono-Regular.ttf"), 22)
+    im = Image.new("RGBA", (200, 32), rain.fg + (0,))
+    ImageDraw.Draw(im).text((100, 16), "Password", font=font, fill=rain.fg, anchor="mm")
+    im.save(os.path.join(out, "prompt.png"))
+    dot = Image.new("RGBA", (40, 40), rain.fg + (0,))
+    ImageDraw.Draw(dot).ellipse((0, 0, 39, 39), fill=rain.fg)
+    dot.resize((10, 10), Image.LANCZOS).save(os.path.join(out, "dot.png"))
+
+
 def main(argv):
-    if len(argv) < 3 or argv[1] not in ("frames", "still"):
+    if len(argv) < 3 or argv[1] not in ("frames", "still", "plymouth"):
         sys.exit(__doc__)
+    if argv[1] == "plymouth":
+        plymouth(argv[2])
+        return
     w = int(argv[3]) if len(argv) > 4 else 1920
     h = int(argv[4]) if len(argv) > 4 else 1200
     if argv[1] == "still":

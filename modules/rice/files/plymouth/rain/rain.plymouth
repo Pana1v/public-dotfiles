@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Rain
+Description=Falling glyphs with a dotted progress bar (dotfiles rice)
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/rain
+ScriptFile=/usr/share/plymouth/themes/rain/rain.script
